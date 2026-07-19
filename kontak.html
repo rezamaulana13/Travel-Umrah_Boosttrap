@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>Kontak Kami — Rihlah Umrah</title>
+  <meta name="description" content="Hubungi Rihlah Umrah, kantor pusat Banyuwangi, cabang Surabaya & Jakarta, chat WhatsApp, atau isi form kontak untuk konsultasi paket umrah.">
+
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@400;500;600;700&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+  <style>
+    :root{
+      --emerald-950:#0A2E22; --emerald-900:#0E3B2C; --emerald-800:#145C3F; --emerald-700:#1B7A52;
+      --gold-500:#C9A227; --gold-400:#DFC35C; --ivory-50:#FAF7EF; --ivory-100:#F2ECDC;
+      --clay-600:#A65A34; --ink-900:#1C2420; --ink-600:#4B564F;
+      --font-display:'Reem Kufi', sans-serif; --font-body:'Plus Jakarta Sans', sans-serif;
+    }
+    *{ box-sizing:border-box; }
+    body{ font-family:var(--font-body); color:var(--ink-900); background:var(--ivory-50); -webkit-font-smoothing:antialiased; }
+    h1,h2,h3,h4,.font-display{ font-family:var(--font-display); letter-spacing:.01em; }
+    a{ text-decoration:none; }
+
+    .eyebrow{ font-family:var(--font-body); font-weight:700; font-size:.72rem; letter-spacing:.18em; text-transform:uppercase; color:var(--gold-500); display:inline-flex; align-items:center; gap:.5rem; }
+    .eyebrow::before{ content:""; width:22px; height:1px; background:var(--gold-500); display:inline-block; }
+
+    .topbar{ background:var(--emerald-950); color:var(--ivory-100); font-size:.82rem; padding:.4rem 0; }
+    .topbar a{ color:var(--ivory-100); opacity:.85; }
+    .topbar a:hover{ opacity:1; color:var(--gold-400); }
+    .navbar-rihlah{ background:var(--ivory-50); padding:.9rem 0; border-bottom:1px solid rgba(10,46,34,.08); }
+    .navbar-rihlah .brand-mark{ display:flex; align-items:center; gap:.55rem; font-family:var(--font-display); font-size:1.5rem; color:var(--emerald-950); }
+    .navbar-rihlah .nav-link{ color:var(--ink-900); font-weight:600; font-size:.95rem; margin:0 .7rem; }
+    .navbar-rihlah .nav-link.active, .navbar-rihlah .nav-link:hover{ color:var(--emerald-800); }
+    .btn-gold{ background:var(--gold-500); border:1px solid var(--gold-500); color:var(--emerald-950); font-weight:700; padding:.6rem 1.3rem; border-radius:6px; transition:.2s; }
+    .btn-gold:hover{ background:var(--gold-400); color:var(--emerald-950); }
+    .btn-outline-emerald{ border:1px solid var(--emerald-800); color:var(--emerald-900); font-weight:700; padding:.6rem 1.3rem; border-radius:6px; transition:.2s; }
+    .btn-outline-emerald:hover{ background:var(--emerald-900); color:#fff; }
+
+    .page-banner{ background:radial-gradient(120% 160% at 85% 0%, var(--emerald-800) 0%, var(--emerald-950) 55%); color:var(--ivory-50); position:relative; overflow:hidden; padding:3.6rem 0 3rem; }
+    .page-banner::before{ content:""; position:absolute; inset:0; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%23DFC35C' stroke-width='0.6' opacity='0.12'%3E%3Cpath d='M60 6l10 20-10 20-10-20z'/%3E%3Cpath d='M6 60l20-10 20 10-20 10z'/%3E%3Cpath d='M114 60l-20-10-20 10 20 10z'/%3E%3Cpath d='M60 114l10-20-10-20-10 20z'/%3E%3C/g%3E%3C/svg%3E"); background-size:220px; pointer-events:none; }
+    .page-banner .breadcrumb{ position:relative; z-index:2; font-size:.85rem; }
+    .page-banner .breadcrumb a{ color:rgba(250,247,239,.7); }
+    .page-banner .breadcrumb a:hover{ color:var(--gold-400); }
+    .page-banner .breadcrumb .active{ color:var(--gold-400); }
+    .page-banner h1{ position:relative; z-index:2; font-size:clamp(2rem,3.4vw,2.7rem); margin:.6rem 0 .7rem; }
+    .page-banner p{ position:relative; z-index:2; color:rgba(250,247,239,.8); max-width:600px; }
+
+    .section{ padding:3.8rem 0; }
+    .section-title{ max-width:640px; margin-bottom:2.2rem; }
+    .section-title h2{ font-size:clamp(1.6rem,2.4vw,2.1rem); margin:.5rem 0 .8rem; }
+    .section-title p{ color:var(--ink-600); }
+
+    /* Quick contact chips */
+    .quick-contact-wrap{ padding:2rem 0 0; }
+    .quick-contact{ display:flex; flex-wrap:wrap; gap:1rem; }
+    .quick-chip{ flex:1 1 220px; background:#fff; border-radius:14px; padding:1.3rem; display:flex; gap:1rem; align-items:center; box-shadow:0 25px 50px -30px rgba(10,46,34,.4); border:1px solid rgba(10,46,34,.06); }
+    .quick-chip .icon-wrap{ width:46px; height:46px; border-radius:12px; background:var(--ivory-100); display:flex; align-items:center; justify-content:center; color:var(--emerald-800); font-size:1.25rem; flex-shrink:0; }
+    .quick-chip strong{ display:block; font-size:.9rem; }
+    .quick-chip span{ font-size:.82rem; color:var(--ink-600); }
+    .quick-chip.wa .icon-wrap{ background:#DFF5E6; color:#1EBE5D; }
+
+    /* Office cards */
+    .office-card{ background:#fff; border:1px solid rgba(10,46,34,.08); border-radius:16px; overflow:hidden; height:100%; }
+    .office-body{ padding:1.4rem; }
+    .office-body .badge-pusat{ font-size:.68rem; font-weight:700; background:var(--gold-500); color:var(--emerald-950); padding:.2rem .6rem; border-radius:999px; margin-bottom:.6rem; display:inline-block; }
+    .office-body h4{ font-size:1.1rem; margin-bottom:.6rem; }
+    .office-body p{ color:var(--ink-600); font-size:.87rem; margin-bottom:.4rem; display:flex; gap:.5rem; }
+    .office-body p i{ color:var(--emerald-800); margin-top:.15rem; }
+
+    /* Form */
+    .contact-panel{ background:#fff; border-radius:20px; padding:2.2rem; border:1px solid rgba(10,46,34,.08); }
+    .contact-panel .form-label{ font-size:.85rem; font-weight:700; color:var(--ink-900); }
+    .contact-panel .form-control, .contact-panel .form-select{ border-radius:8px; border:1px solid rgba(10,46,34,.18); padding:.6rem .8rem; }
+    .contact-panel .form-control:focus, .contact-panel .form-select:focus{ border-color:var(--emerald-700); box-shadow:0 0 0 .2rem rgba(20,92,63,.15); }
+
+    .contact-side{ background:var(--emerald-950); color:var(--ivory-100); border-radius:20px; padding:2.2rem; height:100%; }
+    .contact-side .contact-item{ display:flex; gap:.9rem; margin-bottom:1.3rem; }
+    .contact-side .contact-item i{ font-size:1.2rem; color:var(--gold-400); margin-top:.15rem; }
+    .contact-side .contact-item span{ display:block; font-size:.9rem; color:rgba(250,247,239,.8); }
+    .wa-btn{ display:inline-flex; align-items:center; gap:.6rem; background:#25D366; color:#fff; font-weight:700; padding:.75rem 1.4rem; border-radius:10px; margin-top:.5rem; }
+    .wa-btn:hover{ background:#1EBE5D; color:#fff; }
+    .social-row a{ width:38px; height:38px; border-radius:50%; border:1px solid rgba(250,247,239,.25); display:inline-flex; align-items:center; justify-content:center; margin-right:.5rem; color:var(--ivory-100); }
+    .social-row a:hover{ background:rgba(250,247,239,.1); color:var(--gold-400); }
+
+    footer.site-footer{ background:var(--emerald-950); color:rgba(250,247,239,.75); padding:3.5rem 0 1.5rem; }
+    footer.site-footer h5{ color:#fff; font-family:var(--font-display); margin-bottom:1rem; }
+    footer.site-footer a{ color:rgba(250,247,239,.75); }
+    footer.site-footer a:hover{ color:var(--gold-400); }
+    footer.site-footer .social-links a{ width:36px; height:36px; border-radius:50%; border:1px solid rgba(250,247,239,.25); display:inline-flex; align-items:center; justify-content:center; margin-right:.5rem; }
+    .footer-bottom{ border-top:1px solid rgba(250,247,239,.12); margin-top:2.5rem; padding-top:1.3rem; font-size:.82rem; text-align:center; }
+
+    /* Map embed */
+    .map-embed{ aspect-ratio:16/9; }
+    .map-embed iframe{ width:100%; height:100%; border:0; display:block; }
+
+    /* Form success message */
+    .form-success{ text-align:center; padding:2.4rem 1rem; }
+    .form-success .check-circle{ width:64px; height:64px; border-radius:50%; background:var(--ivory-100); color:var(--emerald-800); display:flex; align-items:center; justify-content:center; font-size:2rem; margin:0 auto 1.2rem; }
+    .form-success h4{ font-size:1.15rem; margin-bottom:.6rem; }
+    .form-success p{ color:var(--ink-600); font-size:.9rem; margin-bottom:1.4rem; }
+  </style>
+</head>
+
+<body>
+
+  <div class="topbar">
+    <div class="container d-flex justify-content-between align-items-center flex-wrap gap-2">
+      <div class="d-flex gap-3">
+        <a href="tel:+6287865503625"><i class="bi bi-telephone-fill me-1"></i>+62 878 6550 3625</a>
+        <a href="mailto:purwoasriofficial@gmail.com" class="d-none d-md-inline"><i class="bi bi-envelope-fill me-1"></i>purwoasriofficial@gmail.com</a>
+      </div>
+      <div class="d-flex align-items-center gap-3">
+        <span class="d-none d-sm-inline"><i class="bi bi-patch-check-fill me-1" style="color:var(--gold-400)"></i>Izin Resmi PPIU Kemenag No. 551/2019</span>
+        <a href="https://wa.me/6287865503625" target="_blank"><i class="bi bi-whatsapp me-1"></i>Chat Admin</a>
+      </div>
+    </div>
+  </div>
+
+  <nav class="navbar navbar-expand-lg navbar-rihlah sticky-top">
+    <div class="container">
+      <a href="index.html" class="brand-mark">
+        Rihlah <span style="color:var(--gold-500)">Umrah</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMain"><span class="navbar-toggler-icon"></span></button>
+      <div class="collapse navbar-collapse" id="navMain">
+        <ul class="navbar-nav ms-auto align-items-lg-center">
+          <li class="nav-item"><a class="nav-link" href="index.html#beranda">Beranda</a></li>
+          <li class="nav-item"><a class="nav-link" href="tentang-kami.html">Tentang Kami</a></li>
+          <li class="nav-item"><a class="nav-link" href="paket-umrah.html">Paket Umrah</a></li>
+          <li class="nav-item"><a class="nav-link" href="galeri.html">Galeri</a></li>
+          <li class="nav-item"><a class="nav-link" href="blog.html">Blog</a></li>
+          <li class="nav-item"><a class="nav-link" href="syarat-faq.html">Syarat & FAQ</a></li>
+          <li class="nav-item"><a class="nav-link active" href="kontak.html">Kontak</a></li>
+          <li class="nav-item ms-lg-2 mt-2 mt-lg-0"><a class="btn btn-gold" href="daftar.html">Daftar Sekarang</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <section class="page-banner">
+    <div class="container">
+      <nav class="breadcrumb mb-0"><a href="index.html">Beranda</a> <span class="mx-1">/</span> <span class="active">Kontak</span></nav>
+      <h1>Hubungi Rihlah Umrah</h1>
+      <p>Punya pertanyaan seputar paket, jadwal, atau dokumen? Tim kami siap membantu lewat WhatsApp, telepon, atau kunjungan langsung ke kantor.</p>
+    </div>
+  </section>
+
+  <div class="quick-contact-wrap">
+    <div class="container">
+    <div class="quick-contact">
+      <a href="https://wa.me/6287865503625" target="_blank" class="quick-chip wa">
+        <div class="icon-wrap"><i class="bi bi-whatsapp"></i></div>
+        <div><strong>WhatsApp</strong><span>+62 878 6550 3625</span></div>
+      </a>
+      <a href="tel:+6287865503625" class="quick-chip">
+        <div class="icon-wrap"><i class="bi bi-telephone-fill"></i></div>
+        <div><strong>Telepon</strong><span>+62 878 6550 3625</span></div>
+      </a>
+      <a href="mailto:purwoasriofficial@gmail.com" class="quick-chip">
+        <div class="icon-wrap"><i class="bi bi-envelope-fill"></i></div>
+        <div><strong>Email</strong><span>purwoasriofficial@gmail.com</span></div>
+      </a>
+      <div class="quick-chip">
+        <div class="icon-wrap"><i class="bi bi-clock-fill"></i></div>
+        <div><strong>Jam Layanan</strong><span>Sen–Sab, 08.00–20.00 WIB</span></div>
+      </div>
+    </div>
+    </div>
+  </div>
+
+  <!-- Kantor -->
+  <section class="section">
+    <div class="container">
+      <div class="section-title">
+        <span class="eyebrow">Lokasi Kami</span>
+        <h2>Kantor Pusat & Cabang</h2>
+        <p>Silakan mampir langsung untuk konsultasi tatap muka, atau tetap terhubung lewat WhatsApp bila lebih praktis.</p>
+      </div>
+      <div class="row g-4">
+        <div class="col-lg-4">
+          <div class="office-card">
+            <div class="map-embed"><iframe src="https://www.google.com/maps?q=Jl.+Tegalsari+Kidul,+Banyuwangi&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Peta Kantor Banyuwangi"></iframe></div>
+            <div class="office-body">
+              <span class="badge-pusat">Kantor Pusat</span>
+              <h4>Banyuwangi</h4>
+              <p><i class="bi bi-geo-alt"></i>Jl. Tegalsari Kidul No. 123, Banyuwangi 68484</p>
+              <p><i class="bi bi-telephone"></i>+62 878 6550 3625</p>
+              <p><i class="bi bi-clock"></i>Senin–Sabtu, 08.00–20.00 WIB</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-4">
+          <div class="office-card">
+            <div class="map-embed"><iframe src="https://www.google.com/maps?q=Jl.+Dharmahusada+Indah,+Surabaya&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Peta Kantor Surabaya"></iframe></div>
+            <div class="office-body">
+              <h4>Surabaya</h4>
+              <p><i class="bi bi-geo-alt"></i>Jl. Dharmahusada Indah No. 45, Surabaya 60115</p>
+              <p><i class="bi bi-telephone"></i>+62 878 6550 3625</p>
+              <p><i class="bi bi-clock"></i>Senin–Sabtu, 09.00–19.00 WIB</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-4">
+          <div class="office-card">
+            <div class="map-embed"><iframe src="https://www.google.com/maps?q=Jl.+Radin+Inten+II,+Jakarta+Timur&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Peta Kantor Jakarta"></iframe></div>
+            <div class="office-body">
+              <h4>Jakarta</h4>
+              <p><i class="bi bi-geo-alt"></i>Jl. Radin Inten II No. 8, Jakarta Timur 13440</p>
+              <p><i class="bi bi-telephone"></i>+62 878 6550 3625</p>
+              <p><i class="bi bi-clock"></i>Senin–Sabtu, 09.00–19.00 WIB</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Form kontak -->
+  <section id="form-kontak" class="section pt-0">
+    <div class="container">
+      <div class="row g-5">
+        <div class="col-lg-7">
+          <div class="section-title">
+            <span class="eyebrow">Kirim Pesan</span>
+            <h2>Ada Pertanyaan? Tulis di Sini</h2>
+            <p>Isi form berikut, tim kami akan membalas dalam 1x24 jam pada hari kerja.</p>
+          </div>
+          <div class="contact-panel">
+            <form id="contactForm">
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <label class="form-label">Nama Lengkap</label>
+                  <input type="text" class="form-control" placeholder="Nama Anda" required>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">No. WhatsApp</label>
+                  <input type="tel" class="form-control" placeholder="08xx xxxx xxxx" required>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">Email (opsional)</label>
+                  <input type="email" class="form-control" placeholder="nama@email.com">
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">Topik</label>
+                  <select class="form-select">
+                    <option>Tanya Paket Umrah</option>
+                    <option>Tanya Jadwal Keberangkatan</option>
+                    <option>Tanya Dokumen & Persyaratan</option>
+                    <option>Keluhan / Masukan</option>
+                    <option>Lainnya</option>
+                  </select>
+                </div>
+                <div class="col-12">
+                  <label class="form-label">Pesan</label>
+                  <textarea class="form-control" rows="4" placeholder="Tuliskan pertanyaan atau kebutuhan Anda di sini..."></textarea>
+                </div>
+                <div class="col-12">
+                  <button type="submit" class="btn btn-gold w-100 py-2">Kirim Pesan</button>
+                </div>
+              </div>
+            </form>
+
+            <div class="form-success d-none" id="formSuccess">
+              <div class="check-circle"><i class="bi bi-check-lg"></i></div>
+              <h4>Terima kasih!</h4>
+              <p>Pertanyaan Anda sedang disampaikan ke admin. Tim kami akan membalas melalui WhatsApp atau email dalam 1x24 jam.</p>
+              <button type="button" class="btn btn-outline-emerald" id="formSuccessReset"><i class="bi bi-arrow-counterclockwise me-2"></i>Kirim Pesan Lain</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-5">
+          <div class="contact-side">
+            <span class="eyebrow" style="color:var(--gold-400)">Respon Cepat</span>
+            <h3 class="mt-2 mb-3" style="color:#fff; font-size:1.4rem;">Lebih Suka Chat Langsung?</h3>
+            <p style="color:rgba(250,247,239,.75); font-size:.92rem;">Admin kami online setiap hari kerja dan siap menjawab pertanyaan seputar paket, jadwal, atau simulasi cicilan tanpa perlu menunggu balasan email.</p>
+            <a href="https://wa.me/6287865503625" target="_blank" class="wa-btn"><i class="bi bi-whatsapp fs-5"></i>Chat via WhatsApp</a>
+
+            <hr style="border-color:rgba(250,247,239,.15); margin:2rem 0;">
+
+            <div class="contact-item">
+              <i class="bi bi-geo-alt-fill"></i>
+              <div><strong style="color:#fff;">Kantor Pusat</strong><span>Jl. Tegalsari Kidul No. 123, Banyuwangi 68484</span></div>
+            </div>
+            <div class="contact-item">
+              <i class="bi bi-envelope-fill"></i>
+              <div><strong style="color:#fff;">Email</strong><span>purwoasriofficial@gmail.com</span></div>
+            </div>
+            <div class="contact-item">
+              <i class="bi bi-question-circle-fill"></i>
+              <div><strong style="color:#fff;">Sebelum bertanya</strong><span>Cek dulu <a href="syarat-faq.html" style="color:var(--gold-400); text-decoration:underline;">halaman FAQ</a>, mungkin jawabannya sudah ada.</span></div>
+            </div>
+
+            <div class="social-row mt-3">
+              <a href="#"><i class="bi bi-instagram"></i></a>
+              <a href="#"><i class="bi bi-facebook"></i></a>
+              <a href="#"><i class="bi bi-youtube"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-4 col-md-6">
+          <div style="color:#fff; display:flex; align-items:center; gap:.55rem; font-family:var(--font-display); font-size:1.4rem;">
+            Rihlah Umrah
+          </div>
+          <p class="mt-3" style="font-size:.9rem;">Penyelenggara Perjalanan Ibadah Umrah resmi (PPIU),  melayani jamaah dengan bimbingan penuh dari persiapan hingga pulang ke Tanah Air.</p>
+          <div class="social-links mt-3">
+            <a href="#"><i class="bi bi-instagram"></i></a>
+            <a href="#"><i class="bi bi-facebook"></i></a>
+            <a href="#"><i class="bi bi-youtube"></i></a>
+            <a href="#"><i class="bi bi-whatsapp"></i></a>
+          </div>
+        </div>
+        <div class="col-lg-2 col-md-6">
+          <h5>Navigasi</h5>
+          <div class="d-flex flex-column gap-2">
+            <a href="index.html#beranda">Beranda</a>
+            <a href="tentang-kami.html">Tentang Kami</a>
+            <a href="paket-umrah.html">Paket Umrah</a>
+            <a href="galeri.html">Galeri</a>
+            <a href="blog.html">Blog</a>
+            <a href="syarat-faq.html">Syarat & FAQ</a>
+            <a href="kontak.html">Kontak</a>
+          </div>
+        </div>
+        <div class="col-lg-3 col-md-6">
+          <h5>Paket Populer</h5>
+          <div class="d-flex flex-column gap-2">
+            <a href="paket-umrah.html">Umrah Reguler 9 Hari</a>
+            <a href="detail-paket.html">Umrah Reguler 12 Hari</a>
+            <a href="paket-umrah.html">Umrah Plus Dubai</a>
+            <a href="paket-umrah.html">Umrah Plus Turki</a>
+          </div>
+        </div>
+        <div class="col-lg-3 col-md-6">
+          <h5>Kontak</h5>
+          <p style="font-size:.9rem;"><i class="bi bi-geo-alt me-2"></i>Jl. Tegalsari Kidul No. 123, Banyuwangi</p>
+          <p style="font-size:.9rem;"><i class="bi bi-telephone me-2"></i>+62 878 6550 3625</p>
+          <p style="font-size:.9rem;"><i class="bi bi-envelope me-2"></i>purwoasriofficial@gmail.com</p>
+        </div>
+      </div>
+      <div class="footer-bottom">© 2026 Rihlah Umrah. Seluruh hak cipta dilindungi. Izin PPIU Kemenag RI No. 551/2019.</div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    (function(){
+      const form = document.getElementById('contactForm');
+      const successBox = document.getElementById('formSuccess');
+      const resetBtn = document.getElementById('formSuccessReset');
+
+      form.addEventListener('submit', function(e){
+        e.preventDefault();
+        if(!form.checkValidity()){
+          form.reportValidity();
+          return;
+        }
+        form.classList.add('d-none');
+        successBox.classList.remove('d-none');
+        successBox.scrollIntoView({ behavior:'smooth', block:'center' });
+      });
+
+      resetBtn.addEventListener('click', function(){
+        form.reset();
+        successBox.classList.add('d-none');
+        form.classList.remove('d-none');
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,725 +1,362 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 
 <head>
   <meta charset="utf-8">
   <meta content="width=device-width, initial-scale=1.0" name="viewport">
-  <title>Blog - Travely Bootstrap Template</title>
-  <meta name="description" content="">
-  <meta name="keywords" content="">
+  <title>Blog & Artikel — Rihlah Umrah</title>
+  <meta name="description" content="Tips persiapan umrah, panduan manasik, dan cerita jamaah dari Rihlah Umrah, bekal sebelum Anda berangkat ke Tanah Suci.">
 
-  <!-- Favicons -->
-  <link href="assets/img/favicon.png" rel="icon">
-  <link href="assets/img/apple-touch-icon.png" rel="apple-touch-icon">
-
-  <!-- Fonts -->
   <link href="https://fonts.googleapis.com" rel="preconnect">
   <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Raleway:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@400;500;600;700&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
 
-  <!-- Vendor CSS Files -->
-  <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
-  <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
-  <link href="assets/vendor/aos/aos.css" rel="stylesheet">
-  <link href="assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
-  <link href="assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
 
-  <!-- Main CSS File -->
-  <link href="assets/css/main.css" rel="stylesheet">
+  <style>
+    :root{
+      --emerald-950:#0A2E22; --emerald-900:#0E3B2C; --emerald-800:#145C3F; --emerald-700:#1B7A52;
+      --gold-500:#C9A227; --gold-400:#DFC35C; --ivory-50:#FAF7EF; --ivory-100:#F2ECDC;
+      --clay-600:#A65A34; --ink-900:#1C2420; --ink-600:#4B564F;
+      --font-display:'Reem Kufi', sans-serif; --font-body:'Plus Jakarta Sans', sans-serif;
+    }
+    *{ box-sizing:border-box; }
+    body{ font-family:var(--font-body); color:var(--ink-900); background:var(--ivory-50); -webkit-font-smoothing:antialiased; }
+    h1,h2,h3,h4,.font-display{ font-family:var(--font-display); letter-spacing:.01em; }
+    a{ text-decoration:none; }
 
-  <!-- =======================================================
-  * Template Name: Travely
-  * Template URL: https://bootstrapmade.com/travely-bootstrap-travel-template/
-  * Updated: Mar 05 2026 with Bootstrap v5.3.8
-  * Author: BootstrapMade.com
-  * License: https://bootstrapmade.com/license/
-  ======================================================== -->
+    .eyebrow{ font-family:var(--font-body); font-weight:700; font-size:.72rem; letter-spacing:.18em; text-transform:uppercase; color:var(--gold-500); display:inline-flex; align-items:center; gap:.5rem; }
+    .eyebrow::before{ content:""; width:22px; height:1px; background:var(--gold-500); display:inline-block; }
+
+    .topbar{ background:var(--emerald-950); color:var(--ivory-100); font-size:.82rem; padding:.4rem 0; }
+    .topbar a{ color:var(--ivory-100); opacity:.85; }
+    .topbar a:hover{ opacity:1; color:var(--gold-400); }
+    .navbar-rihlah{ background:var(--ivory-50); padding:.9rem 0; border-bottom:1px solid rgba(10,46,34,.08); }
+    .navbar-rihlah .brand-mark{ display:flex; align-items:center; gap:.55rem; font-family:var(--font-display); font-size:1.5rem; color:var(--emerald-950); }
+    .navbar-rihlah .nav-link{ color:var(--ink-900); font-weight:600; font-size:.95rem; margin:0 .7rem; }
+    .navbar-rihlah .nav-link.active, .navbar-rihlah .nav-link:hover{ color:var(--emerald-800); }
+    .btn-gold{ background:var(--gold-500); border:1px solid var(--gold-500); color:var(--emerald-950); font-weight:700; padding:.6rem 1.3rem; border-radius:6px; transition:.2s; }
+    .btn-gold:hover{ background:var(--gold-400); color:var(--emerald-950); }
+    .btn-outline-emerald{ border:1px solid var(--emerald-800); color:var(--emerald-900); font-weight:700; padding:.6rem 1.3rem; border-radius:6px; transition:.2s; }
+    .btn-outline-emerald:hover{ background:var(--emerald-900); color:#fff; }
+
+    .page-banner{ background:radial-gradient(120% 160% at 85% 0%, var(--emerald-800) 0%, var(--emerald-950) 55%); color:var(--ivory-50); position:relative; overflow:hidden; padding:3.6rem 0 3rem; }
+    .page-banner::before{ content:""; position:absolute; inset:0; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%23DFC35C' stroke-width='0.6' opacity='0.12'%3E%3Cpath d='M60 6l10 20-10 20-10-20z'/%3E%3Cpath d='M6 60l20-10 20 10-20 10z'/%3E%3Cpath d='M114 60l-20-10-20 10 20 10z'/%3E%3Cpath d='M60 114l10-20-10-20-10 20z'/%3E%3C/g%3E%3C/svg%3E"); background-size:220px; pointer-events:none; }
+    .page-banner .breadcrumb{ position:relative; z-index:2; font-size:.85rem; }
+    .page-banner .breadcrumb a{ color:rgba(250,247,239,.7); }
+    .page-banner .breadcrumb a:hover{ color:var(--gold-400); }
+    .page-banner .breadcrumb .active{ color:var(--gold-400); }
+    .page-banner h1{ position:relative; z-index:2; font-size:clamp(2rem,3.4vw,2.7rem); margin:.6rem 0 .7rem; }
+    .page-banner p{ position:relative; z-index:2; color:rgba(250,247,239,.8); max-width:600px; }
+
+    .section{ padding:3.6rem 0; }
+
+    /* Featured article */
+    .featured-article{ background:#fff; border-radius:20px; overflow:hidden; border:1px solid rgba(10,46,34,.08); display:flex; flex-wrap:wrap; margin-bottom:2.6rem; box-shadow:0 25px 55px -35px rgba(10,46,34,.4); }
+    .featured-article .fa-img{ flex:1 1 420px; min-height:280px; }
+    .featured-article .fa-img img{ width:100%; height:100%; object-fit:cover; display:block; }
+    .featured-article .fa-body{ flex:1 1 360px; padding:2rem; display:flex; flex-direction:column; justify-content:center; }
+    .cat-tag{ display:inline-block; font-size:.72rem; font-weight:700; background:var(--ivory-100); color:var(--emerald-800); padding:.3rem .8rem; border-radius:999px; margin-bottom:.9rem; text-transform:uppercase; letter-spacing:.03em; width:fit-content; }
+    .featured-article h2{ font-size:1.5rem; margin-bottom:.8rem; }
+    .featured-article p.excerpt{ color:var(--ink-600); font-size:.95rem; margin-bottom:1.2rem; }
+    .post-meta{ display:flex; gap:1.2rem; font-size:.8rem; color:var(--ink-600); }
+    .post-meta span{ display:flex; align-items:center; gap:.4rem; }
+
+    /* Filter */
+    .filter-bar{ display:flex; flex-wrap:wrap; gap:.5rem; margin-bottom:2.2rem; }
+    .chip{ border:1px solid rgba(10,46,34,.18); background:#fff; color:var(--ink-900); border-radius:999px; padding:.4rem 1rem; font-size:.85rem; font-weight:600; cursor:pointer; transition:.15s; }
+    .chip:hover{ border-color:var(--emerald-700); }
+    .chip.active{ background:var(--emerald-900); border-color:var(--emerald-900); color:#fff; }
+
+    /* Article cards */
+    .article-card{ background:#fff; border-radius:16px; overflow:hidden; border:1px solid rgba(10,46,34,.08); height:100%; display:flex; flex-direction:column; transition:.25s; }
+    .article-card:hover{ transform:translateY(-5px); box-shadow:0 25px 50px -25px rgba(10,46,34,.3); }
+    .article-card .art-img{ aspect-ratio:16/10; overflow:hidden; }
+    .article-card .art-img img{ width:100%; height:100%; object-fit:cover; }
+    .article-card .art-body{ padding:1.3rem; display:flex; flex-direction:column; flex:1; }
+    .article-card h5{ font-size:1.02rem; margin:.3rem 0 .6rem; line-height:1.35; }
+    .article-card p{ color:var(--ink-600); font-size:.87rem; margin-bottom:1rem; flex:1; }
+    .article-card .read-more{ font-size:.85rem; font-weight:700; color:var(--emerald-800); display:inline-flex; align-items:center; gap:.3rem; }
+
+    /* Newsletter */
+    .newsletter-box{ background:var(--emerald-950); color:var(--ivory-50); border-radius:20px; padding:2.4rem; display:flex; flex-wrap:wrap; align-items:center; gap:1.5rem; justify-content:space-between; margin-top:3rem; }
+    .newsletter-box h4{ color:#fff; font-size:1.2rem; margin-bottom:.4rem; }
+    .newsletter-box p{ color:rgba(250,247,239,.75); font-size:.88rem; margin:0; max-width:380px; }
+    .newsletter-box form{ display:flex; gap:.6rem; flex:1 1 320px; max-width:420px; }
+    .newsletter-box input{ flex:1; border-radius:8px; border:none; padding:.7rem .9rem; font-size:.88rem; }
+
+    footer.site-footer{ background:var(--emerald-950); color:rgba(250,247,239,.75); padding:3.5rem 0 1.5rem; }
+    footer.site-footer h5{ color:#fff; font-family:var(--font-display); margin-bottom:1rem; }
+    footer.site-footer a{ color:rgba(250,247,239,.75); }
+    footer.site-footer a:hover{ color:var(--gold-400); }
+    footer.site-footer .social-links a{ width:36px; height:36px; border-radius:50%; border:1px solid rgba(250,247,239,.25); display:inline-flex; align-items:center; justify-content:center; margin-right:.5rem; }
+    .footer-bottom{ border-top:1px solid rgba(250,247,239,.12); margin-top:2.5rem; padding-top:1.3rem; font-size:.82rem; text-align:center; }
+  </style>
 </head>
 
-<body class="blog-page">
+<body>
 
-  <header id="header" class="header d-flex align-items-center fixed-top">
-    <div class="header-container container-fluid container-xl position-relative d-flex align-items-center justify-content-between">
-
-      <a href="index.html" class="logo d-flex align-items-center me-auto me-xl-0">
-        <!-- Uncomment the line below if you also wish to use an image logo -->
-        <!-- <img src="assets/img/logo.webp" alt=""> -->
-        <h1 class="sitename">Travely</h1>
-      </a>
-
-      <nav id="navmenu" class="navmenu">
-        <ul>
-          <li><a href="index.html">Home</a></li>
-          <li><a href="about.html">About</a></li>
-          <li><a href="destinations.html">Destinations</a></li>
-          <li><a href="tours.html">Tours</a></li>
-          <li><a href="gallery.html">Gallery</a></li>
-          <li><a href="blog.html" class="active">Blog</a></li>
-          <li class="dropdown"><a href="#"><span>More Pages</span> <i class="bi bi-chevron-down toggle-dropdown"></i></a>
-            <ul>
-              <li><a href="destination-details.html">Destination Details</a></li>
-              <li><a href="tour-details.html">Tour Details</a></li>
-              <li><a href="booking.html">Booking</a></li>
-              <li><a href="testimonials">Testimonials</a></li>
-              <li><a href="faq.html">Frequently Asked Questions</a></li>
-              <li><a href="blog-details.html">Blog Details</a></li>
-              <li><a href="terms.html">Terms</a></li>
-              <li><a href="privacy.html">Privacy</a></li>
-              <li><a href="404.html">404</a></li>
-            </ul>
-          </li>
-          <li class="dropdown"><a href="#"><span>Dropdown</span> <i class="bi bi-chevron-down toggle-dropdown"></i></a>
-            <ul>
-              <li><a href="#">Dropdown 1</a></li>
-              <li class="dropdown"><a href="#"><span>Deep Dropdown</span> <i class="bi bi-chevron-down toggle-dropdown"></i></a>
-                <ul>
-                  <li><a href="#">Deep Dropdown 1</a></li>
-                  <li><a href="#">Deep Dropdown 2</a></li>
-                  <li><a href="#">Deep Dropdown 3</a></li>
-                  <li><a href="#">Deep Dropdown 4</a></li>
-                  <li><a href="#">Deep Dropdown 5</a></li>
-                </ul>
-              </li>
-              <li><a href="#">Dropdown 2</a></li>
-              <li><a href="#">Dropdown 3</a></li>
-              <li><a href="#">Dropdown 4</a></li>
-            </ul>
-          </li>
-          <li><a href="contact.html">Contact</a></li>
-        </ul>
-        <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
-      </nav>
-
-      <a class="btn-getstarted" href="index.html#about">Get Started</a>
-
+  <div class="topbar">
+    <div class="container d-flex justify-content-between align-items-center flex-wrap gap-2">
+      <div class="d-flex gap-3">
+        <a href="tel:+6287865503625"><i class="bi bi-telephone-fill me-1"></i>+62 878 6550 3625</a>
+        <a href="mailto:purwoasriofficial@gmail.com" class="d-none d-md-inline"><i class="bi bi-envelope-fill me-1"></i>purwoasriofficial@gmail.com</a>
+      </div>
+      <div class="d-flex align-items-center gap-3">
+        <span class="d-none d-sm-inline"><i class="bi bi-patch-check-fill me-1" style="color:var(--gold-400)"></i>Izin Resmi PPIU Kemenag No. 551/2019</span>
+        <a href="https://wa.me/6287865503625" target="_blank"><i class="bi bi-whatsapp me-1"></i>Chat Admin</a>
+      </div>
     </div>
-  </header>
+  </div>
 
-  <main class="main">
-
-    <!-- Page Title -->
-    <div class="page-title dark-background" data-aos="fade" style="background-image: url(assets/img/travel/showcase-7.webp);">
-      <div class="container position-relative">
-        <h1>Blog</h1>
-        <p>Esse dolorum voluptatum ullam est sint nemo et est ipsa porro placeat quibusdam quia assumenda numquam molestias.</p>
-        <nav class="breadcrumbs">
-          <ol>
-            <li><a href="index.html">Home</a></li>
-            <li class="current">Blog</li>
-          </ol>
-        </nav>
-      </div>
-    </div><!-- End Page Title -->
-
-    <!-- Blog Hero Section -->
-    <section id="blog-hero" class="blog-hero section">
-
-      <div class="container" data-aos="fade-up" data-aos-delay="100">
-
-        <!-- Featured Article - Horizontal Split -->
-        <div class="row g-0 highlight-article align-items-center mb-5" data-aos="fade-up">
-          <div class="col-lg-7 order-lg-2">
-            <div class="highlight-image">
-              <img src="assets/img/blog/blog-hero-3.webp" alt="Featured article" class="img-fluid">
-            </div>
-          </div>
-          <div class="col-lg-5 order-lg-1">
-            <div class="highlight-body">
-              <div class="meta-info">
-                <span class="label">Politics</span>
-                <span class="separator">|</span>
-                <span class="timestamp">11/08/2024</span>
-              </div>
-              <h2 class="headline">
-                <a href="#">Navigating Global Market Shifts Through Adaptive Policy Frameworks</a>
-              </h2>
-              <p class="summary">Consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam quis nostrud exercitation ullamco.</p>
-              <div class="byline">
-                <img src="assets/img/person/person-f-7.webp" alt="Author" class="author-avatar">
-                <div>
-                  <a href="#" class="author-name">Catherine Blake</a>
-                  <span class="read-time"><i class="bi bi-clock"></i> 6 min read</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div><!-- End Featured Article -->
-
-        <!-- Editorial Articles Row -->
-        <div class="row g-4 mb-5">
-          <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="100">
-            <article class="editorial-card">
-              <span class="card-number">01</span>
-              <div class="card-image">
-                <img src="assets/img/blog/blog-post-5.webp" alt="Article" class="img-fluid" loading="lazy">
-              </div>
-              <div class="card-body">
-                <span class="label">Technology</span>
-                <h3 class="card-headline"><a href="#">Advancing Cloud Infrastructure for Enterprise Solutions</a></h3>
-                <div class="byline">
-                  <span>by</span> <a href="#">Marcus Webb</a>
-                </div>
-              </div>
-            </article>
-          </div>
-
-          <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="200">
-            <article class="editorial-card">
-              <span class="card-number">02</span>
-              <div class="card-image">
-                <img src="assets/img/blog/blog-post-7.webp" alt="Article" class="img-fluid" loading="lazy">
-              </div>
-              <div class="card-body">
-                <span class="label">Finance</span>
-                <h3 class="card-headline"><a href="#">Reshaping Investment Portfolios Amid Economic Uncertainty</a></h3>
-                <div class="byline">
-                  <span>by</span> <a href="#">Diana Pearson</a>
-                </div>
-              </div>
-            </article>
-          </div>
-
-          <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="300">
-            <article class="editorial-card">
-              <span class="card-number">03</span>
-              <div class="card-image">
-                <img src="assets/img/blog/blog-post-3.webp" alt="Article" class="img-fluid" loading="lazy">
-              </div>
-              <div class="card-body">
-                <span class="label">Science</span>
-                <h3 class="card-headline"><a href="#">Pioneering Breakthroughs in Renewable Energy Research</a></h3>
-                <div class="byline">
-                  <span>by</span> <a href="#">Oliver Grant</a>
-                </div>
-              </div>
-            </article>
-          </div>
-
-          <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="400">
-            <article class="editorial-card">
-              <span class="card-number">04</span>
-              <div class="card-image">
-                <img src="assets/img/blog/blog-post-9.webp" alt="Article" class="img-fluid" loading="lazy">
-              </div>
-              <div class="card-body">
-                <span class="label">Health</span>
-                <h3 class="card-headline"><a href="#">Exploring Preventive Healthcare Models for Modern Living</a></h3>
-                <div class="byline">
-                  <span>by</span> <a href="#">Lauren Hayes</a>
-                </div>
-              </div>
-            </article>
-          </div>
-        </div><!-- End Editorial Articles -->
-
-        <!-- Tabbed News Section -->
-        <div class="tabbed-news" data-aos="fade-up" data-aos-delay="100">
-          <ul class="nav nav-tabs" role="tablist">
-            <li class="nav-item" role="presentation">
-              <button class="nav-link active" data-bs-toggle="tab" data-bs-target="#blog-hero-tab-1" type="button">Editor's Picks</button>
-            </li>
-            <li class="nav-item" role="presentation">
-              <button class="nav-link" data-bs-toggle="tab" data-bs-target="#blog-hero-tab-2" type="button">Most Popular</button>
-            </li>
-            <li class="nav-item" role="presentation">
-              <button class="nav-link" data-bs-toggle="tab" data-bs-target="#blog-hero-tab-3" type="button">Recent Updates</button>
-            </li>
-          </ul>
-
-          <div class="tab-content">
-            <!-- Editor's Picks -->
-            <div class="tab-pane fade show active" id="blog-hero-tab-1">
-              <div class="row g-4">
-                <div class="col-lg-6">
-                  <article class="list-article">
-                    <div class="row g-3 align-items-center">
-                      <div class="col-4">
-                        <img src="assets/img/blog/blog-post-square-1.webp" alt="Post" class="img-fluid" loading="lazy">
-                      </div>
-                      <div class="col-8">
-                        <span class="label">Innovation</span>
-                        <h4><a href="#">Unlocking Growth Potential with Machine Learning Applications</a></h4>
-                        <div class="byline">by <a href="#">Thomas Mitchell</a> <span class="timestamp">09/12/2024</span></div>
-                      </div>
-                    </div>
-                  </article>
-
-                  <article class="list-article">
-                    <div class="row g-3 align-items-center">
-                      <div class="col-4">
-                        <img src="assets/img/blog/blog-post-square-3.webp" alt="Post" class="img-fluid" loading="lazy">
-                      </div>
-                      <div class="col-8">
-                        <span class="label">Travel</span>
-                        <h4><a href="#">Curating Authentic Experiences in Emerging Destinations</a></h4>
-                        <div class="byline">by <a href="#">Hannah Foster</a> <span class="timestamp">07/25/2024</span></div>
-                      </div>
-                    </div>
-                  </article>
-
-                  <article class="list-article">
-                    <div class="row g-3 align-items-center">
-                      <div class="col-4">
-                        <img src="assets/img/blog/blog-post-square-9.webp" alt="Post" class="img-fluid" loading="lazy">
-                      </div>
-                      <div class="col-8">
-                        <span class="label">Strategy</span>
-                        <h4><a href="#">Aligning Corporate Vision with Sustainable Development Goals</a></h4>
-                        <div class="byline">by <a href="#">Derek Sullivan</a> <span class="timestamp">06/03/2024</span></div>
-                      </div>
-                    </div>
-                  </article>
-                </div>
-
-                <div class="col-lg-6">
-                  <article class="list-article">
-                    <div class="row g-3 align-items-center">
-                      <div class="col-4">
-                        <img src="assets/img/blog/blog-post-square-5.webp" alt="Post" class="img-fluid" loading="lazy">
-                      </div>
-                      <div class="col-8">
-                        <span class="label">Culture</span>
-                        <h4><a href="#">Fostering Inclusive Workplaces Through Progressive Policies</a></h4>
-                        <div class="byline">by <a href="#">Natalie Cross</a> <span class="timestamp">04/18/2024</span></div>
-                      </div>
-                    </div>
-                  </article>
-
-                  <article class="list-article">
-                    <div class="row g-3 align-items-center">
-                      <div class="col-4">
-                        <img src="assets/img/blog/blog-post-square-7.webp" alt="Post" class="img-fluid" loading="lazy">
-                      </div>
-                      <div class="col-8">
-                        <span class="label">Design</span>
-                        <h4><a href="#">Building Resilient Organizations in Volatile Markets</a></h4>
-                        <div class="byline">by <a href="#">Rachel Kim</a> <span class="timestamp">05/30/2024</span></div>
-                      </div>
-                    </div>
-                  </article>
-
-                  <article class="list-article">
-                    <div class="row g-3 align-items-center">
-                      <div class="col-4">
-                        <img src="assets/img/blog/blog-post-square-4.webp" alt="Post" class="img-fluid" loading="lazy">
-                      </div>
-                      <div class="col-8">
-                        <span class="label">Politics</span>
-                        <h4><a href="#">Evaluating Fiscal Policy Impacts on Regional Growth Corridors</a></h4>
-                        <div class="byline">by <a href="#">James Whitfield</a> <span class="timestamp">08/14/2024</span></div>
-                      </div>
-                    </div>
-                  </article>
-                </div>
-              </div>
-            </div><!-- End Editor's Picks -->
-
-            <!-- Most Popular -->
-            <div class="tab-pane fade" id="blog-hero-tab-2">
-              <div class="row g-4">
-                <div class="col-lg-6">
-                  <article class="list-article">
-                    <div class="row g-3 align-items-center">
-                      <div class="col-4">
-                        <img src="assets/img/blog/blog-post-square-2.webp" alt="Post" class="img-fluid" loading="lazy">
-                      </div>
-                      <div class="col-8">
-                        <span class="label">Marketing</span>
-                        <h4><a href="#">Crafting Compelling Brand Narratives for Digital Audiences</a></h4>
-                        <div class="byline">by <a href="#">Samantha Reed</a> <span class="timestamp">08/14/2024</span></div>
-                      </div>
-                    </div>
-                  </article>
-
-                  <article class="list-article">
-                    <div class="row g-3 align-items-center">
-                      <div class="col-4">
-                        <img src="assets/img/blog/blog-post-square-4.webp" alt="Post" class="img-fluid" loading="lazy">
-                      </div>
-                      <div class="col-8">
-                        <span class="label">Education</span>
-                        <h4><a href="#">Transforming Learning Outcomes with Adaptive Technologies</a></h4>
-                        <div class="byline">by <a href="#">Patrick Owens</a> <span class="timestamp">05/29/2024</span></div>
-                      </div>
-                    </div>
-                  </article>
-
-                  <article class="list-article">
-                    <div class="row g-3 align-items-center">
-                      <div class="col-4">
-                        <img src="assets/img/blog/blog-post-square-10.webp" alt="Post" class="img-fluid" loading="lazy">
-                      </div>
-                      <div class="col-8">
-                        <span class="label">Wellness</span>
-                        <h4><a href="#">Integrating Mindfulness Practices into Corporate Environments</a></h4>
-                        <div class="byline">by <a href="#">Fiona Blake</a> <span class="timestamp">03/11/2024</span></div>
-                      </div>
-                    </div>
-                  </article>
-                </div>
-
-                <div class="col-lg-6">
-                  <article class="list-article">
-                    <div class="row g-3 align-items-center">
-                      <div class="col-4">
-                        <img src="assets/img/blog/blog-post-square-6.webp" alt="Post" class="img-fluid" loading="lazy">
-                      </div>
-                      <div class="col-8">
-                        <span class="label">Lifestyle</span>
-                        <h4><a href="#">Designing Sustainable Habits for a Balanced Daily Routine</a></h4>
-                        <div class="byline">by <a href="#">Megan Torres</a> <span class="timestamp">10/07/2024</span></div>
-                      </div>
-                    </div>
-                  </article>
-
-                  <article class="list-article">
-                    <div class="row g-3 align-items-center">
-                      <div class="col-4">
-                        <img src="assets/img/blog/blog-post-square-8.webp" alt="Post" class="img-fluid" loading="lazy">
-                      </div>
-                      <div class="col-8">
-                        <span class="label">Sports</span>
-                        <h4><a href="#">Analyzing Performance Metrics in Professional Athletics</a></h4>
-                        <div class="byline">by <a href="#">Jason Burke</a> <span class="timestamp">02/11/2024</span></div>
-                      </div>
-                    </div>
-                  </article>
-
-                  <article class="list-article">
-                    <div class="row g-3 align-items-center">
-                      <div class="col-4">
-                        <img src="assets/img/blog/blog-post-square-1.webp" alt="Post" class="img-fluid" loading="lazy">
-                      </div>
-                      <div class="col-8">
-                        <span class="label">Finance</span>
-                        <h4><a href="#">Decoding Emerging Trends in Decentralized Finance Ecosystems</a></h4>
-                        <div class="byline">by <a href="#">Evan Cartwright</a> <span class="timestamp">01/19/2024</span></div>
-                      </div>
-                    </div>
-                  </article>
-                </div>
-              </div>
-            </div><!-- End Most Popular -->
-
-            <!-- Recent Updates -->
-            <div class="tab-pane fade" id="blog-hero-tab-3">
-              <div class="row g-4">
-                <div class="col-lg-6">
-                  <article class="list-article">
-                    <div class="row g-3 align-items-center">
-                      <div class="col-4">
-                        <img src="assets/img/blog/blog-post-square-8.webp" alt="Post" class="img-fluid" loading="lazy">
-                      </div>
-                      <div class="col-8">
-                        <span class="label">Environment</span>
-                        <h4><a href="#">Addressing Urban Sustainability Challenges with Smart Design</a></h4>
-                        <div class="byline">by <a href="#">Claire Dawson</a> <span class="timestamp">12/01/2024</span></div>
-                      </div>
-                    </div>
-                  </article>
-
-                  <article class="list-article">
-                    <div class="row g-3 align-items-center">
-                      <div class="col-4">
-                        <img src="assets/img/blog/blog-post-square-10.webp" alt="Post" class="img-fluid" loading="lazy">
-                      </div>
-                      <div class="col-8">
-                        <span class="label">Business</span>
-                        <h4><a href="#">Redefining Customer Engagement Through Omnichannel Strategies</a></h4>
-                        <div class="byline">by <a href="#">Vincent Graham</a> <span class="timestamp">11/19/2024</span></div>
-                      </div>
-                    </div>
-                  </article>
-
-                  <article class="list-article">
-                    <div class="row g-3 align-items-center">
-                      <div class="col-4">
-                        <img src="assets/img/blog/blog-post-square-6.webp" alt="Post" class="img-fluid" loading="lazy">
-                      </div>
-                      <div class="col-8">
-                        <span class="label">Science</span>
-                        <h4><a href="#">Harnessing Quantum Computing for Next-Generation Problem Solving</a></h4>
-                        <div class="byline">by <a href="#">Liam Barrett</a> <span class="timestamp">10/22/2024</span></div>
-                      </div>
-                    </div>
-                  </article>
-                </div>
-
-                <div class="col-lg-6">
-                  <article class="list-article">
-                    <div class="row g-3 align-items-center">
-                      <div class="col-4">
-                        <img src="assets/img/blog/blog-post-square-3.webp" alt="Post" class="img-fluid" loading="lazy">
-                      </div>
-                      <div class="col-8">
-                        <span class="label">Technology</span>
-                        <h4><a href="#">Integrating Cybersecurity Protocols into Enterprise Workflows</a></h4>
-                        <div class="byline">by <a href="#">Rebecca Stone</a> <span class="timestamp">01/22/2025</span></div>
-                      </div>
-                    </div>
-                  </article>
-
-                  <article class="list-article">
-                    <div class="row g-3 align-items-center">
-                      <div class="col-4">
-                        <img src="assets/img/blog/blog-post-square-2.webp" alt="Post" class="img-fluid" loading="lazy">
-                      </div>
-                      <div class="col-8">
-                        <span class="label">Leadership</span>
-                        <h4><a href="#">Cultivating Visionary Leadership in Distributed Teams</a></h4>
-                        <div class="byline">by <a href="#">Adrian Cole</a> <span class="timestamp">03/05/2025</span></div>
-                      </div>
-                    </div>
-                  </article>
-
-                  <article class="list-article">
-                    <div class="row g-3 align-items-center">
-                      <div class="col-4">
-                        <img src="assets/img/blog/blog-post-square-5.webp" alt="Post" class="img-fluid" loading="lazy">
-                      </div>
-                      <div class="col-8">
-                        <span class="label">Innovation</span>
-                        <h4><a href="#">Leveraging AI Solutions for Business Process Automation</a></h4>
-                        <div class="byline">by <a href="#">Isabella Clark</a> <span class="timestamp">02/17/2025</span></div>
-                      </div>
-                    </div>
-                  </article>
-                </div>
-              </div>
-            </div><!-- End Recent Updates -->
-          </div>
-        </div><!-- End Tabbed News -->
-
-      </div>
-
-    </section><!-- /Blog Hero Section -->
-
-    <!-- Blog Posts Section -->
-    <section id="blog-posts" class="blog-posts section">
-
-      <!-- Section Title -->
-      <div class="container section-title" data-aos="fade-up">
-        <h2>Blog Posts</h2>
-        <p>Necessitatibus eius consequatur ex aliquid fuga eum quidem sint consectetur velit</p>
-      </div><!-- End Section Title -->
-
-      <div class="container" data-aos="fade-up" data-aos-delay="100">
-
-        <div class="row gy-4">
-
-          <div class="col-lg-7" data-aos="fade-right" data-aos-delay="150">
-            <article class="featured-post position-relative">
-              <div class="featured-img">
-                <img src="assets/img/blog/blog-post-7.webp" class="img-fluid" loading="lazy" alt="">
-              </div>
-              <div class="featured-content">
-                <span class="category-badge">Technology</span>
-                <h3 class="post-title">Voluptatem accusantium doloremque laudantium totam rem aperiam eaque ipsa</h3>
-                <div class="post-meta">
-                  <span><i class="bi bi-person-circle"></i> Sarah Mitchell</span>
-                  <span><i class="bi bi-calendar3"></i> 08 November</span>
-                </div>
-                <a href="blog-details.html" class="readmore stretched-link">Explore Article <i class="bi bi-arrow-right-circle"></i></a>
-              </div>
-            </article>
-          </div><!-- End Featured Post -->
-
-          <div class="col-lg-5" data-aos="fade-left" data-aos-delay="200">
-            <article class="secondary-post position-relative h-100">
-              <div class="secondary-img">
-                <img src="assets/img/blog/blog-post-10.webp" class="img-fluid" loading="lazy" alt="">
-              </div>
-              <div class="secondary-content">
-                <span class="category-badge">Lifestyle</span>
-                <h3 class="post-title">Sed ut perspiciatis unde omnis iste natus error sit voluptatem</h3>
-                <div class="post-meta">
-                  <span><i class="bi bi-person-circle"></i> James Rivera</span>
-                  <span><i class="bi bi-calendar3"></i> 25 April</span>
-                </div>
-                <a href="blog-details.html" class="readmore stretched-link">Explore Article <i class="bi bi-arrow-right-circle"></i></a>
-              </div>
-            </article>
-          </div><!-- End Secondary Post -->
-
-          <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="250">
-            <article class="compact-post position-relative">
-              <div class="compact-img">
-                <img src="assets/img/blog/blog-post-8.webp" class="img-fluid" loading="lazy" alt="">
-                <span class="category-badge">Finance</span>
-              </div>
-              <div class="compact-content">
-                <div class="post-meta">
-                  <span><i class="bi bi-calendar3"></i> 14 July</span>
-                </div>
-                <h3 class="post-title">Nemo enim ipsam voluptatem quia voluptas aspernatur aut</h3>
-                <a href="blog-details.html" class="readmore stretched-link">Discover More <i class="bi bi-arrow-right"></i></a>
-              </div>
-            </article>
-          </div><!-- End Compact Post -->
-
-          <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="300">
-            <article class="compact-post position-relative">
-              <div class="compact-img">
-                <img src="assets/img/blog/blog-post-9.webp" class="img-fluid" loading="lazy" alt="">
-                <span class="category-badge">Wellness</span>
-              </div>
-              <div class="compact-content">
-                <div class="post-meta">
-                  <span><i class="bi bi-calendar3"></i> 02 October</span>
-                </div>
-                <h3 class="post-title">Ut enim ad minima veniam quis nostrum exercitationem ullam</h3>
-                <a href="blog-details.html" class="readmore stretched-link">Discover More <i class="bi bi-arrow-right"></i></a>
-              </div>
-            </article>
-          </div><!-- End Compact Post -->
-
-          <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="350">
-            <article class="compact-post position-relative">
-              <div class="compact-img">
-                <img src="assets/img/blog/blog-post-3.webp" class="img-fluid" loading="lazy" alt="">
-                <span class="category-badge">Science</span>
-              </div>
-              <div class="compact-content">
-                <div class="post-meta">
-                  <span><i class="bi bi-calendar3"></i> 21 January</span>
-                </div>
-                <h3 class="post-title">Quis autem vel eum iure reprehenderit qui ea voluptate velit</h3>
-                <a href="blog-details.html" class="readmore stretched-link">Discover More <i class="bi bi-arrow-right"></i></a>
-              </div>
-            </article>
-          </div><!-- End Compact Post -->
-
-          <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="400">
-            <article class="compact-post position-relative">
-              <div class="compact-img">
-                <img src="assets/img/blog/blog-post-4.webp" class="img-fluid" loading="lazy" alt="">
-                <span class="category-badge">Culture</span>
-              </div>
-              <div class="compact-content">
-                <div class="post-meta">
-                  <span><i class="bi bi-calendar3"></i> 30 May</span>
-                </div>
-                <h3 class="post-title">At vero eos et accusamus et iusto odio dignissimos ducimus blanditiis</h3>
-                <a href="blog-details.html" class="readmore stretched-link">Discover More <i class="bi bi-arrow-right"></i></a>
-              </div>
-            </article>
-          </div><!-- End Compact Post -->
-
-        </div>
-
-      </div>
-
-    </section><!-- /Blog Posts Section -->
-
-    <!-- Pagination 2 Section -->
-    <section id="pagination-2" class="pagination-2 section">
-
-      <div class="container">
-
-        <div class="pagination-wrapper" data-aos="fade-up" data-aos-delay="100">
-          <div class="row align-items-center">
-            <div class="col-md-4" data-aos="fade-right" data-aos-delay="150">
-              <p class="results-info">Displaying <strong>11-20</strong> of <strong>97</strong> results</p>
-            </div><!-- End Results Info -->
-
-            <div class="col-md-8" data-aos="fade-left" data-aos-delay="200">
-              <nav class="page-nav d-flex justify-content-md-end justify-content-center">
-                <a href="#" class="nav-btn prev-btn"><i class="bi bi-arrow-left"></i> Previous</a>
-                <ul class="page-numbers">
-                  <li><a href="#">1</a></li>
-                  <li><a href="#" class="active">2</a></li>
-                  <li><a href="#">3</a></li>
-                  <li><a href="#">4</a></li>
-                  <li class="ellipsis"><span>…</span></li>
-                  <li><a href="#">10</a></li>
-                </ul>
-                <a href="#" class="nav-btn next-btn">Next <i class="bi bi-arrow-right"></i></a>
-              </nav><!-- End Page Nav -->
-            </div>
-          </div>
-        </div><!-- End Pagination Wrapper -->
-
-      </div>
-
-    </section><!-- /Pagination 2 Section -->
-
-  </main>
-
-  <footer id="footer" class="footer dark-background">
-
+  <nav class="navbar navbar-expand-lg navbar-rihlah sticky-top">
     <div class="container">
-      <div class="row gy-3">
-        <div class="col-lg-3 col-md-6 d-flex">
-          <i class="bi bi-geo-alt icon"></i>
-          <div class="address">
-            <h4>Address</h4>
-            <p>A108 Adam Street</p>
-            <p>New York, NY 535022</p>
-            <p></p>
-          </div>
+      <a href="index.html" class="brand-mark">
+        Rihlah <span style="color:var(--gold-500)">Umrah</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMain"><span class="navbar-toggler-icon"></span></button>
+      <div class="collapse navbar-collapse" id="navMain">
+        <ul class="navbar-nav ms-auto align-items-lg-center">
+          <li class="nav-item"><a class="nav-link" href="index.html#beranda">Beranda</a></li>
+          <li class="nav-item"><a class="nav-link" href="tentang-kami.html">Tentang Kami</a></li>
+          <li class="nav-item"><a class="nav-link" href="paket-umrah.html">Paket Umrah</a></li>
+          <li class="nav-item"><a class="nav-link" href="galeri.html">Galeri</a></li>
+          <li class="nav-item"><a class="nav-link active" href="blog.html">Blog</a></li>
+          <li class="nav-item"><a class="nav-link" href="syarat-faq.html">Syarat & FAQ</a></li>
+          <li class="nav-item"><a class="nav-link" href="kontak.html">Kontak</a></li>
+          <li class="nav-item ms-lg-2 mt-2 mt-lg-0"><a class="btn btn-gold" href="daftar.html">Daftar Sekarang</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
 
+  <section class="page-banner">
+    <div class="container">
+      <nav class="breadcrumb mb-0"><a href="index.html">Beranda</a> <span class="mx-1">/</span> <span class="active">Blog</span></nav>
+      <h1>Blog & Artikel Umrah</h1>
+      <p>Panduan persiapan, doa-doa penting, dan cerita jamaah, bekal Anda sebelum melangkah ke Tanah Suci.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+
+      <div class="featured-article">
+        <div class="fa-img"><img src="https://picsum.photos/seed/blog-featured/700/500" alt="Checklist Persiapan Umrah Pertama Kali"></div>
+        <div class="fa-body">
+          <span class="cat-tag">Persiapan Umrah</span>
+          <h2>Checklist Lengkap untuk Jamaah yang Berangkat Umrah Pertama Kali</h2>
+          <p class="excerpt">Dari dokumen wajib, barang bawaan, hingga persiapan fisik dan mental,  panduan ini merangkum semua yang perlu disiapkan agar ibadah umrah pertama Anda berjalan lancar.</p>
+          <div class="post-meta">
+            <span><i class="bi bi-calendar3"></i>12 Juli 2026</span>
+            <span><i class="bi bi-clock"></i>6 menit baca</span>
+          </div>
+          <a href="blog-detail.html" class="btn-gold mt-3" style="width:fit-content;">Baca Selengkapnya</a>
+        </div>
+      </div>
+
+      <div class="filter-bar" id="blogFilter">
+        <span class="chip active" data-cat="semua">Semua</span>
+        <span class="chip" data-cat="persiapan">Persiapan Umrah</span>
+        <span class="chip" data-cat="manasik">Doa & Manasik</span>
+        <span class="chip" data-cat="tips">Tips Perjalanan</span>
+        <span class="chip" data-cat="cerita">Cerita Jamaah</span>
+      </div>
+
+      <div class="row g-4" id="blogGrid">
+
+        <div class="col-md-6 col-lg-4 blog-item" data-cat="manasik">
+          <div class="article-card">
+            <div class="art-img"><img src="https://picsum.photos/seed/blog-doa-talbiyah/400/260" alt="Bacaan Talbiyah dan Maknanya"></div>
+            <div class="art-body">
+              <span class="cat-tag">Doa & Manasik</span>
+              <h5>Bacaan Talbiyah dan Maknanya bagi Jamaah Umrah</h5>
+              <p>Memahami lafal dan makna talbiyah agar setiap ucapan yang dilantunkan sejak ihram lebih meresap di hati.</p>
+              <a href="blog-detail.html" class="read-more">Baca Selengkapnya <i class="bi bi-arrow-right"></i></a>
+            </div>
+          </div>
         </div>
 
-        <div class="col-lg-3 col-md-6 d-flex">
-          <i class="bi bi-telephone icon"></i>
-          <div>
-            <h4>Contact</h4>
-            <p>
-              <strong>Phone:</strong> <span>+1 5589 55488 55</span><br>
-              <strong>Email:</strong> <span>info@example.com</span><br>
-            </p>
+        <div class="col-md-6 col-lg-4 blog-item" data-cat="tips">
+          <div class="article-card">
+            <div class="art-img"><img src="https://picsum.photos/seed/blog-koper/400/260" alt="Tips Packing Umrah"></div>
+            <div class="art-body">
+              <span class="cat-tag">Tips Perjalanan</span>
+              <h5>Tips Packing Praktis agar Koper Tidak Kelebihan Bagasi</h5>
+              <p>Barang wajib dibawa, barang yang sebaiknya ditinggal, dan cara menata koper agar perjalanan lebih ringkas.</p>
+              <a href="blog-detail.html" class="read-more">Baca Selengkapnya <i class="bi bi-arrow-right"></i></a>
+            </div>
           </div>
         </div>
 
-        <div class="col-lg-3 col-md-6 d-flex">
-          <i class="bi bi-clock icon"></i>
-          <div>
-            <h4>Opening Hours</h4>
-            <p>
-              <strong>Mon-Sat:</strong> <span>11AM - 23PM</span><br>
-              <strong>Sunday</strong>: <span>Closed</span>
-            </p>
+        <div class="col-md-6 col-lg-4 blog-item" data-cat="cerita">
+          <div class="article-card">
+            <div class="art-img"><img src="https://picsum.photos/seed/blog-cerita-lansia/400/260" alt="Cerita Jamaah Lansia"></div>
+            <div class="art-body">
+              <span class="cat-tag">Cerita Jamaah</span>
+              <h5>Kisah Haji Suto, Berangkat Umrah di Usia 72 Tahun</h5>
+              <p>Bagaimana pendampingan penuh dari tim Rihlah Umrah membuat perjalanan ibadah tetap nyaman meski di usia senja.</p>
+              <a href="blog-detail.html" class="read-more">Baca Selengkapnya <i class="bi bi-arrow-right"></i></a>
+            </div>
           </div>
         </div>
 
-        <div class="col-lg-3 col-md-6">
-          <h4>Follow Us</h4>
-          <div class="social-links d-flex">
-            <a href="#" class="twitter"><i class="bi bi-twitter-x"></i></a>
-            <a href="#" class="facebook"><i class="bi bi-facebook"></i></a>
-            <a href="#" class="instagram"><i class="bi bi-instagram"></i></a>
-            <a href="#" class="linkedin"><i class="bi bi-linkedin"></i></a>
+        <div class="col-md-6 col-lg-4 blog-item" data-cat="persiapan">
+          <div class="article-card">
+            <div class="art-img"><img src="https://picsum.photos/seed/blog-vaksin/400/260" alt="Panduan Vaksin Meningitis"></div>
+            <div class="art-body">
+              <span class="cat-tag">Persiapan Umrah</span>
+              <h5>Panduan Lengkap Vaksin Meningitis untuk Jamaah Umrah</h5>
+              <p>Kapan waktu ideal vaksin, di mana bisa mendapatkannya, dan apa yang perlu disiapkan sebelum suntik.</p>
+              <a href="blog-detail.html" class="read-more">Baca Selengkapnya <i class="bi bi-arrow-right"></i></a>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4 blog-item" data-cat="manasik">
+          <div class="article-card">
+            <div class="art-img"><img src="https://picsum.photos/seed/blog-tawaf/400/260" alt="Tata Cara Tawaf"></div>
+            <div class="art-body">
+              <span class="cat-tag">Doa & Manasik</span>
+              <h5>Tata Cara Tawaf yang Benar Sesuai Sunnah</h5>
+              <p>Urutan putaran, doa di setiap sudut, dan hal-hal yang membatalkan tawaf yang wajib diketahui jamaah.</p>
+              <a href="blog-detail.html" class="read-more">Baca Selengkapnya <i class="bi bi-arrow-right"></i></a>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4 blog-item" data-cat="tips">
+          <div class="article-card">
+            <div class="art-img"><img src="https://picsum.photos/seed/blog-cuaca/400/260" alt="Cuaca Mekah dan Madinah"></div>
+            <div class="art-body">
+              <span class="cat-tag">Tips Perjalanan</span>
+              <h5>Menyesuaikan Diri dengan Cuaca Mekah & Madinah</h5>
+              <p>Perbedaan suhu ekstrem siang dan malam, serta cara menjaga kondisi tubuh tetap fit selama beribadah.</p>
+              <a href="blog-detail.html" class="read-more">Baca Selengkapnya <i class="bi bi-arrow-right"></i></a>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4 blog-item" data-cat="cerita">
+          <div class="article-card">
+            <div class="art-img"><img src="https://picsum.photos/seed/blog-cerita-keluarga/400/260" alt="Cerita Umrah Sekeluarga"></div>
+            <div class="art-body">
+              <span class="cat-tag">Cerita Jamaah</span>
+              <h5>Umrah Sekeluarga: Momen yang Tak Terlupakan</h5>
+              <p>Pengalaman keluarga Pak Bambang membawa tiga generasi berangkat umrah bersama dalam satu rombongan.</p>
+              <a href="blog-detail.html" class="read-more">Baca Selengkapnya <i class="bi bi-arrow-right"></i></a>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4 blog-item" data-cat="persiapan">
+          <div class="article-card">
+            <div class="art-img"><img src="https://picsum.photos/seed/blog-fisik/400/260" alt="Persiapan Fisik Umrah"></div>
+            <div class="art-body">
+              <span class="cat-tag">Persiapan Umrah</span>
+              <h5>5 Latihan Fisik Ringan Sebelum Berangkat Umrah</h5>
+              <p>Persiapan stamina sederhana agar kuat berjalan kaki dan tawaf tanpa mudah kelelahan di Tanah Suci.</p>
+              <a href="blog-detail.html" class="read-more">Baca Selengkapnya <i class="bi bi-arrow-right"></i></a>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4 blog-item" data-cat="manasik">
+          <div class="article-card">
+            <div class="art-img"><img src="https://picsum.photos/seed/blog-sai/400/260" alt="Tata Cara Sa'i"></div>
+            <div class="art-body">
+              <span class="cat-tag">Doa & Manasik</span>
+              <h5>Makna di Balik Sa'i antara Shafa dan Marwah</h5>
+              <p>Kisah Siti Hajar yang menjadi latar sejarah sa'i, serta adab dan doa yang dianjurkan selama pelaksanaannya.</p>
+              <a href="blog-detail.html" class="read-more">Baca Selengkapnya <i class="bi bi-arrow-right"></i></a>
+            </div>
           </div>
         </div>
 
       </div>
-    </div>
 
-    <div class="container copyright text-center mt-4">
-      <p>© <span>Copyright</span> <strong class="px-1 sitename">Travely</strong> <span>All Rights Reserved</span></p>
-    </div>
+      <p id="blogEmpty" class="text-center mt-4 d-none" style="color:var(--ink-600)">
+        <i class="bi bi-emoji-frown me-2"></i>Belum ada artikel di kategori ini.
+      </p>
 
+      <div class="newsletter-box">
+        <div>
+          <h4>Dapatkan Tips Persiapan Umrah Langsung ke Email</h4>
+          <p>Kami kirim artikel baru & info jadwal keberangkatan setiap bulan, tanpa spam.</p>
+        </div>
+        <form>
+          <input type="email" placeholder="Alamat email Anda" required>
+          <button type="submit" class="btn btn-gold">Langganan</button>
+        </form>
+      </div>
+
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-4 col-md-6">
+          <div style="color:#fff; display:flex; align-items:center; gap:.55rem; font-family:var(--font-display); font-size:1.4rem;">
+            Rihlah Umrah
+          </div>
+          <p class="mt-3" style="font-size:.9rem;">Penyelenggara Perjalanan Ibadah Umrah resmi (PPIU), melayani jamaah dengan bimbingan penuh dari persiapan hingga pulang ke Tanah Air.</p>
+          <div class="social-links mt-3">
+            <a href="#"><i class="bi bi-instagram"></i></a>
+            <a href="#"><i class="bi bi-facebook"></i></a>
+            <a href="#"><i class="bi bi-youtube"></i></a>
+            <a href="#"><i class="bi bi-whatsapp"></i></a>
+          </div>
+        </div>
+        <div class="col-lg-2 col-md-6">
+          <h5>Navigasi</h5>
+          <div class="d-flex flex-column gap-2">
+            <a href="index.html">Beranda</a>
+            <a href="tentang-kami.html">Tentang Kami</a>
+            <a href="paket-umrah.html">Paket Umrah</a>
+            <a href="galeri.html">Galeri</a>
+            <a href="blog.html">Blog</a>
+            <a href="syarat-faq.html">Syarat & FAQ</a>
+            <a href="kontak.html">Kontak</a>
+          </div>
+        </div>
+        <div class="col-lg-3 col-md-6">
+          <h5>Paket Populer</h5>
+          <div class="d-flex flex-column gap-2">
+            <a href="paket-umrah.html">Umrah Reguler 9 Hari</a>
+            <a href="detail-paket.html">Umrah Reguler 12 Hari</a>
+            <a href="paket-umrah.html">Umrah Plus Dubai</a>
+            <a href="paket-umrah.html">Umrah Plus Turki</a>
+          </div>
+        </div>
+        <div class="col-lg-3 col-md-6">
+          <h5>Kontak</h5>
+          <p style="font-size:.9rem;"><i class="bi bi-geo-alt me-2"></i>Jl. Tegalsari Kidul No. 123, Banyuwangi</p>
+          <p style="font-size:.9rem;"><i class="bi bi-telephone me-2"></i>+62 878 6550 3625</p>
+          <p style="font-size:.9rem;"><i class="bi bi-envelope me-2"></i>purwoasriofficial@gmail.com</p>
+        </div>
+      </div>
+      <div class="footer-bottom">© 2026 Rihlah Umrah. Seluruh hak cipta dilindungi. Izin PPIU Kemenag RI No. 551/2019.</div>
+    </div>
   </footer>
 
-  <!-- Scroll Top -->
-  <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
-
-  <!-- Preloader -->
-  <div id="preloader"></div>
-
-  <!-- Vendor JS Files -->
-  <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
-  <script src="assets/vendor/php-email-form/validate.js"></script>
-  <script src="assets/vendor/aos/aos.js"></script>
-  <script src="assets/vendor/swiper/swiper-bundle.min.js"></script>
-  <script src="assets/vendor/purecounter/purecounter_vanilla.js"></script>
-  <script src="assets/vendor/imagesloaded/imagesloaded.pkgd.min.js"></script>
-  <script src="assets/vendor/isotope-layout/isotope.pkgd.min.js"></script>
-  <script src="assets/vendor/glightbox/js/glightbox.min.js"></script>
-
-  <!-- Main JS File -->
-  <script src="assets/js/main.js"></script>
-
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    document.querySelectorAll('#blogFilter .chip').forEach(chip=>{
+      chip.addEventListener('click', ()=>{
+        document.querySelectorAll('#blogFilter .chip').forEach(c=>c.classList.remove('active'));
+        chip.classList.add('active');
+        const cat = chip.dataset.cat;
+        let visible = 0;
+        document.querySelectorAll('.blog-item').forEach(item=>{
+          const show = (cat === 'semua' || item.dataset.cat === cat);
+          item.style.display = show ? '' : 'none';
+          if(show) visible++;
+        });
+        document.getElementById('blogEmpty').classList.toggle('d-none', visible !== 0);
+      });
+    });
+  </script>
 </body>
-
 </html>

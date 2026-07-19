@@ -1,1138 +1,976 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 
 <head>
   <meta charset="utf-8">
   <meta content="width=device-width, initial-scale=1.0" name="viewport">
-  <title>Index - Travely Bootstrap Template</title>
-  <meta name="description" content="">
-  <meta name="keywords" content="">
-
-  <!-- Favicons -->
-  <link href="assets/img/favicon.png" rel="icon">
-  <link href="assets/img/apple-touch-icon.png" rel="apple-touch-icon">
+  <title>Rihlah Umrah — Bimbingan Perjalanan Ibadah ke Tanah Suci</title>
+  <meta name="description" content="Rihlah Umrah menghadirkan paket umrah reguler & plus dengan pembimbing berpengalaman, hotel dekat Masjidil Haram & Nabawi, serta harga transparan.">
 
   <!-- Fonts -->
   <link href="https://fonts.googleapis.com" rel="preconnect">
   <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
-  <link
-    href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Raleway:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
-    rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@400;500;600;700&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
 
-  <!-- Vendor CSS Files -->
-  <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
-  <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
-  <link href="assets/vendor/aos/aos.css" rel="stylesheet">
-  <link href="assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
-  <link href="assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
+  <!-- Bootstrap & Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
 
-  <!-- Main CSS File -->
-  <link href="assets/css/main.css" rel="stylesheet">
+  <style>
+    :root{
+      --emerald-950:#0A2E22;
+      --emerald-900:#0E3B2C;
+      --emerald-800:#145C3F;
+      --emerald-700:#1B7A52;
+      --gold-500:#C9A227;
+      --gold-400:#DFC35C;
+      --ivory-50:#FAF7EF;
+      --ivory-100:#F2ECDC;
+      --clay-600:#A65A34;
+      --ink-900:#1C2420;
+      --ink-600:#4B564F;
+      --font-display:'Reem Kufi', sans-serif;
+      --font-body:'Plus Jakarta Sans', sans-serif;
+    }
 
-  <!-- =======================================================
-  * Template Name: Travely
-  * Template URL: https://bootstrapmade.com/travely-bootstrap-travel-template/
-  * Updated: Mar 05 2026 with Bootstrap v5.3.8
-  * Author: BootstrapMade.com
-  * License: https://bootstrapmade.com/license/
-  ======================================================== -->
+    *{ box-sizing:border-box; }
+
+    body{
+      font-family:var(--font-body);
+      color:var(--ink-900);
+      background:var(--ivory-50);
+      -webkit-font-smoothing:antialiased;
+    }
+
+    h1,h2,h3,h4,.font-display{
+      font-family:var(--font-display);
+      letter-spacing:.01em;
+    }
+
+    a{ text-decoration:none; }
+
+    .eyebrow{
+      font-family:var(--font-body);
+      font-weight:700;
+      font-size:.72rem;
+      letter-spacing:.18em;
+      text-transform:uppercase;
+      color:var(--gold-500);
+      display:inline-flex;
+      align-items:center;
+      gap:.5rem;
+    }
+    .eyebrow::before{
+      content:"";
+      width:22px;
+      height:1px;
+      background:var(--gold-500);
+      display:inline-block;
+    }
+
+    /* ---------- Star pattern divider (signature motif) ---------- */
+    .star-divider{
+      height:34px;
+      background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='34' viewBox='0 0 56 34'%3E%3Cg fill='none' stroke='%23C9A227' stroke-width='1' opacity='0.55'%3E%3Cpath d='M14 4l3.5 6-3.5 6-3.5-6z'/%3E%3Cpath d='M42 4l3.5 6-3.5 6-3.5-6z'/%3E%3Cpath d='M28 21l3.5 6-3.5 6-3.5-6z'/%3E%3C/g%3E%3C/svg%3E");
+      background-repeat:repeat-x;
+      background-position:center;
+    }
+
+    /* ---------- Navbar ---------- */
+    .topbar{
+      background:var(--emerald-950);
+      color:var(--ivory-100);
+      font-size:.82rem;
+      padding:.4rem 0;
+    }
+    .topbar a{ color:var(--ivory-100); opacity:.85; }
+    .topbar a:hover{ opacity:1; color:var(--gold-400); }
+
+    .navbar-rihlah{
+      background:var(--ivory-50);
+      padding:.9rem 0;
+      border-bottom:1px solid rgba(10,46,34,.08);
+    }
+    .navbar-rihlah .brand-mark{
+      display:flex; align-items:center; gap:.55rem;
+      font-family:var(--font-display);
+      font-size:1.5rem;
+      color:var(--emerald-950);
+    }
+    .navbar-rihlah .brand-mark svg{ flex-shrink:0; }
+    .navbar-rihlah .nav-link{
+      color:var(--ink-900);
+      font-weight:600;
+      font-size:.95rem;
+      margin:0 .7rem;
+    }
+    .navbar-rihlah .nav-link.active,
+    .navbar-rihlah .nav-link:hover{ color:var(--emerald-800); }
+
+    .btn-gold{
+      background:var(--gold-500);
+      border:1px solid var(--gold-500);
+      color:var(--emerald-950);
+      font-weight:700;
+      padding:.6rem 1.3rem;
+      border-radius:6px;
+      transition:.2s;
+    }
+    .btn-gold:hover{ background:var(--gold-400); color:var(--emerald-950); }
+
+    .btn-outline-emerald{
+      border:1px solid var(--emerald-800);
+      color:var(--emerald-900);
+      font-weight:700;
+      padding:.6rem 1.3rem;
+      border-radius:6px;
+      transition:.2s;
+    }
+    .btn-outline-emerald:hover{ background:var(--emerald-900); color:#fff; }
+
+    /* ---------- Hero (arch signature) ---------- */
+    .hero{
+      background:radial-gradient(120% 140% at 15% 0%, var(--emerald-800) 0%, var(--emerald-950) 55%);
+      color:var(--ivory-50);
+      position:relative;
+      overflow:hidden;
+      padding:5.5rem 0 3rem;
+    }
+    .hero::before{
+      content:"";
+      position:absolute; inset:0;
+      background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%23DFC35C' stroke-width='0.6' opacity='0.12'%3E%3Cpath d='M60 6l10 20-10 20-10-20z'/%3E%3Cpath d='M6 60l20-10 20 10-20 10z'/%3E%3Cpath d='M114 60l-20-10-20 10 20 10z'/%3E%3Cpath d='M60 114l10-20-10-20-10 20z'/%3E%3C/g%3E%3C/svg%3E");
+      background-size:220px;
+      pointer-events:none;
+    }
+    .hero-copy{ position:relative; z-index:2; }
+    .hero h1{
+      font-size:clamp(2.1rem, 4vw, 3.1rem);
+      line-height:1.15;
+      margin-bottom:1rem;
+    }
+    .hero p.lead{
+      color:rgba(250,247,239,.82);
+      max-width:520px;
+      font-size:1.05rem;
+    }
+
+    /* arch image frame */
+    .arch-frame{
+      position:relative;
+      width:100%;
+      max-width:360px;
+      margin:0 auto;
+      aspect-ratio:3/4;
+      border-radius:180px 180px 12px 12px;
+      overflow:hidden;
+      border:6px solid var(--gold-500);
+      box-shadow:0 30px 60px -20px rgba(0,0,0,.55);
+    }
+    .arch-frame img{
+      width:100%; height:100%; object-fit:cover;
+    }
+    .arch-badge{
+      position:absolute;
+      bottom:-18px; left:50%; transform:translateX(-50%);
+      background:var(--ivory-50);
+      color:var(--emerald-950);
+      border-radius:12px;
+      padding:.7rem 1.1rem;
+      box-shadow:0 12px 24px -10px rgba(0,0,0,.35);
+      display:flex; gap:.6rem; align-items:center;
+      white-space:nowrap;
+      font-size:.85rem;
+      font-weight:700;
+      z-index:3;
+    }
+    .arch-badge i{ color:var(--gold-500); font-size:1.3rem; }
+
+    .hero-stats{
+      display:flex; flex-wrap:wrap; gap:1.6rem;
+      margin-top:2.4rem;
+      position:relative; z-index:2;
+    }
+    .hero-stats .stat b{
+      display:block; font-family:var(--font-display);
+      font-size:1.5rem; color:var(--gold-400);
+    }
+    .hero-stats .stat span{ font-size:.82rem; color:rgba(250,247,239,.75); }
+
+    /* ---------- Section shells ---------- */
+    .section{ padding:4.5rem 0; }
+    .section-dark{ background:var(--emerald-950); color:var(--ivory-100); }
+    .section-title{ max-width:640px; margin-bottom:2.6rem; }
+    .section-title h2{ font-size:clamp(1.7rem,2.6vw,2.3rem); margin:.5rem 0 .8rem; }
+    .section-title p{ color:var(--ink-600); }
+    .section-dark .section-title p{ color:rgba(250,247,239,.75); }
+
+    /* ---------- Trust cards ---------- */
+    .trust-card{
+      background:#fff;
+      border:1px solid rgba(10,46,34,.08);
+      border-radius:14px;
+      padding:1.8rem;
+      height:100%;
+      transition:.25s;
+    }
+    .trust-card:hover{ transform:translateY(-4px); box-shadow:0 20px 40px -22px rgba(10,46,34,.25); }
+    .trust-card .icon-wrap{
+      width:52px; height:52px; border-radius:12px;
+      background:var(--ivory-100);
+      display:flex; align-items:center; justify-content:center;
+      color:var(--emerald-800); font-size:1.4rem;
+      margin-bottom:1rem;
+    }
+    .trust-card h4{ font-size:1.05rem; margin-bottom:.5rem; }
+    .trust-card p{ color:var(--ink-600); font-size:.92rem; margin:0; }
+
+    .legal-strip{
+      background:var(--ivory-100);
+      border-radius:14px;
+      padding:1.4rem 1.8rem;
+      display:flex; align-items:center; gap:1rem;
+      margin-top:2.2rem;
+      font-size:.9rem;
+      color:var(--ink-900);
+    }
+    .legal-strip i{ font-size:1.6rem; color:var(--emerald-800); }
+
+    /* ---------- Filter bar ---------- */
+    .filter-bar{
+      background:#fff;
+      border:1px solid rgba(10,46,34,.1);
+      border-radius:16px;
+      padding:1.4rem;
+      margin-bottom:2.4rem;
+      box-shadow:0 20px 45px -30px rgba(10,46,34,.35);
+    }
+    .filter-group-label{
+      font-size:.72rem; font-weight:700; letter-spacing:.08em;
+      text-transform:uppercase; color:var(--ink-600); margin-bottom:.5rem;
+    }
+    .chip{
+      border:1px solid rgba(10,46,34,.18);
+      background:#fff;
+      color:var(--ink-900);
+      border-radius:999px;
+      padding:.4rem 1rem;
+      font-size:.85rem;
+      font-weight:600;
+      margin:.2rem .35rem .2rem 0;
+      cursor:pointer;
+      transition:.15s;
+    }
+    .chip:hover{ border-color:var(--emerald-700); }
+    .chip.active{
+      background:var(--emerald-900);
+      border-color:var(--emerald-900);
+      color:#fff;
+    }
+
+    /* ---------- Package cards ---------- */
+    .pkg-card{
+      background:#fff;
+      border-radius:16px;
+      overflow:hidden;
+      border:1px solid rgba(10,46,34,.08);
+      height:100%;
+      display:flex; flex-direction:column;
+      transition:.25s;
+    }
+    .pkg-card:hover{ transform:translateY(-5px); box-shadow:0 25px 50px -25px rgba(10,46,34,.35); }
+    .pkg-img{ position:relative; aspect-ratio:4/3; overflow:hidden; }
+    .pkg-img img{ width:100%; height:100%; object-fit:cover; }
+    .pkg-badge{
+      position:absolute; top:.9rem; left:.9rem;
+      background:var(--gold-500); color:var(--emerald-950);
+      font-size:.72rem; font-weight:700;
+      padding:.3rem .7rem; border-radius:999px;
+      text-transform:uppercase; letter-spacing:.04em;
+    }
+    .pkg-badge.plus{ background:var(--emerald-900); color:#fff; }
+    .pkg-body{ padding:1.3rem; display:flex; flex-direction:column; flex:1; }
+    .pkg-price{ font-family:var(--font-display); font-size:1.3rem; color:var(--emerald-900); }
+    .pkg-price small{ font-family:var(--font-body); font-size:.72rem; color:var(--ink-600); font-weight:600; }
+    .pkg-meta{ list-style:none; padding:0; margin:.7rem 0; font-size:.85rem; color:var(--ink-600); }
+    .pkg-meta li{ display:flex; align-items:center; gap:.5rem; margin-bottom:.35rem; }
+    .pkg-meta i{ color:var(--emerald-800); }
+    .pkg-hotel{ font-size:.82rem; color:var(--ink-600); margin-bottom:1rem; }
+    .pkg-hotel b{ color:var(--ink-900); }
+    .pkg-cta{ margin-top:auto; display:flex; gap:.5rem; }
+    .pkg-cta .btn{ flex:1; font-size:.85rem; padding:.55rem .6rem; }
+
+    /* ---------- Schedule ---------- */
+    .schedule-row{
+      display:flex; align-items:center; justify-content:space-between;
+      padding:1rem 1.3rem;
+      border:1px solid rgba(10,46,34,.1);
+      border-radius:12px;
+      background:#fff;
+      margin-bottom:.8rem;
+      flex-wrap:wrap; gap:.6rem;
+    }
+    .schedule-date{
+      display:flex; align-items:center; gap:.8rem;
+      font-weight:700; color:var(--emerald-900);
+    }
+    .schedule-date .date-box{
+      background:var(--emerald-950); color:var(--gold-400);
+      border-radius:10px; width:52px; height:52px;
+      display:flex; flex-direction:column; align-items:center; justify-content:center;
+      font-family:var(--font-display); line-height:1;
+    }
+    .schedule-date .date-box span{ font-size:.62rem; font-weight:600; color:var(--ivory-100); }
+    .seat-tag{
+      font-size:.78rem; font-weight:700; padding:.25rem .7rem; border-radius:999px;
+    }
+    .seat-tag.open{ background:#E3F3EA; color:var(--emerald-800); }
+    .seat-tag.limited{ background:#FBEFE0; color:var(--clay-600); }
+
+    /* ---------- Testimonials ---------- */
+    .review-card{
+      background:#fff; border-radius:16px; padding:1.8rem;
+      border:1px solid rgba(10,46,34,.08); height:100%;
+    }
+    .review-card i.quote{ color:var(--gold-500); font-size:1.6rem; }
+    .review-card p{ color:var(--ink-900); margin:.8rem 0 1.1rem; font-size:.95rem; }
+    .review-person{ display:flex; align-items:center; gap:.7rem; }
+    .review-person img{ width:44px; height:44px; border-radius:50%; object-fit:cover; }
+    .review-person h6{ margin:0; font-size:.92rem; }
+    .review-person span{ font-size:.78rem; color:var(--ink-600); }
+
+    /* ---------- Booking / Contact ---------- */
+    .booking-panel{
+      background:var(--ivory-50);
+      border-radius:20px;
+      padding:2.2rem;
+      border:1px solid rgba(10,46,34,.08);
+    }
+    .booking-panel .form-label{ font-size:.85rem; font-weight:700; color:var(--ink-900); }
+    .booking-panel .form-control, .booking-panel .form-select{
+      border-radius:8px; border:1px solid rgba(10,46,34,.18); padding:.6rem .8rem;
+    }
+    .booking-panel .form-control:focus, .booking-panel .form-select:focus{
+      border-color:var(--emerald-700); box-shadow:0 0 0 .2rem rgba(20,92,63,.15);
+    }
+
+    .contact-side{ color:var(--ivory-100); }
+    .contact-side .contact-item{ display:flex; gap:.9rem; margin-bottom:1.3rem; }
+    .contact-side .contact-item i{ font-size:1.2rem; color:var(--gold-400); margin-top:.15rem; }
+    .contact-side .contact-item span{ display:block; font-size:.9rem; color:rgba(250,247,239,.8); }
+    .wa-btn{
+      display:inline-flex; align-items:center; gap:.6rem;
+      background:#25D366; color:#fff; font-weight:700;
+      padding:.75rem 1.4rem; border-radius:10px; margin-top:.5rem;
+    }
+    .wa-btn:hover{ background:#1EBE5D; color:#fff; }
+
+    /* ---------- Footer ---------- */
+    footer.site-footer{ background:var(--emerald-950); color:rgba(250,247,239,.75); padding:3.5rem 0 1.5rem; }
+    footer.site-footer h5{ color:#fff; font-family:var(--font-display); margin-bottom:1rem; }
+    footer.site-footer a{ color:rgba(250,247,239,.75); }
+    footer.site-footer a:hover{ color:var(--gold-400); }
+    footer.site-footer .social-links a{
+      width:36px; height:36px; border-radius:50%; border:1px solid rgba(250,247,239,.25);
+      display:inline-flex; align-items:center; justify-content:center; margin-right:.5rem;
+    }
+    .footer-bottom{ border-top:1px solid rgba(250,247,239,.12); margin-top:2.5rem; padding-top:1.3rem; font-size:.82rem; text-align:center; }
+
+    @media (max-width:991px){
+      .arch-frame{ margin-top:2.5rem; max-width:300px; }
+    }
+  </style>
 </head>
 
-<body class="index-page">
+<body>
 
-  <header id="header" class="header d-flex align-items-center fixed-top">
-    <div
-      class="header-container container-fluid container-xl position-relative d-flex align-items-center justify-content-between">
-
-      <a href="index.html" class="logo d-flex align-items-center me-auto me-xl-0">
-        <!-- Uncomment the line below if you also wish to use an image logo -->
-        <!-- <img src="assets/img/logo.webp" alt=""> -->
-        <h1 class="sitename">Travely</h1>
-      </a>
-
-      <nav id="navmenu" class="navmenu">
-        <ul>
-          <li><a href="index.html" class="active">Beranda</a></li>
-          <li><a href="about.html">About</a></li>
-          <li><a href="destinations.html">Destinasi</a></li>
-          <li><a href="tours.html">Tours</a></li>
-          <li><a href="gallery.html">Gallery</a></li>
-          <li><a href="blog.html">Blog</a></li>
-          <li class="dropdown"><a href="#"><span>More Pages</span> <i
-                class="bi bi-chevron-down toggle-dropdown"></i></a>
-            <ul>
-              <li><a href="destination-details.html">Destination Details</a></li>
-              <li><a href="tour-details.html">Tour Details</a></li>
-              <li><a href="booking.html">Booking</a></li>
-              <li><a href="testimonials">Testimonials</a></li>
-              <li><a href="faq.html">Frequently Asked Questions</a></li>
-              <li><a href="blog-details.html">Blog Details</a></li>
-              <li><a href="terms.html">Terms</a></li>
-              <li><a href="privacy.html">Privacy</a></li>
-              <li><a href="404.html">404</a></li>
-            </ul>
-          </li>
-          <li class="dropdown"><a href="#"><span>Dropdown</span> <i class="bi bi-chevron-down toggle-dropdown"></i></a>
-            <ul>
-              <li><a href="#">Dropdown 1</a></li>
-              <li class="dropdown"><a href="#"><span>Deep Dropdown</span> <i
-                    class="bi bi-chevron-down toggle-dropdown"></i></a>
-                <ul>
-                  <li><a href="#">Deep Dropdown 1</a></li>
-                  <li><a href="#">Deep Dropdown 2</a></li>
-                  <li><a href="#">Deep Dropdown 3</a></li>
-                  <li><a href="#">Deep Dropdown 4</a></li>
-                  <li><a href="#">Deep Dropdown 5</a></li>
-                </ul>
-              </li>
-              <li><a href="#">Dropdown 2</a></li>
-              <li><a href="#">Dropdown 3</a></li>
-              <li><a href="#">Dropdown 4</a></li>
-            </ul>
-          </li>
-          <li><a href="contact.html">Contact</a></li>
-        </ul>
-        <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
-      </nav>
-
-      <a class="btn-getstarted" href="index.html#about">Get Started</a>
-
+  <!-- Top utility bar -->
+  <div class="topbar">
+    <div class="container d-flex justify-content-between align-items-center flex-wrap gap-2">
+      <div class="d-flex gap-3">
+        <a href="tel:+6287865503625"><i class="bi bi-telephone-fill me-1"></i>+62 878 6550 3625</a>
+        <a href="mailto:purwoasriofficial@gmail.com" class="d-none d-md-inline"><i class="bi bi-envelope-fill me-1"></i>purwoasriofficial@gmail.com</a>
+      </div>
+      <div class="d-flex align-items-center gap-3">
+        <span class="d-none d-sm-inline"><i class="bi bi-patch-check-fill me-1" style="color:var(--gold-400)"></i>Izin Resmi PPIU Kemenag No. 551/2019</span>
+        <a href="kontak.html"><i class="bi bi-whatsapp me-1"></i>Chat Admin</a>
+      </div>
     </div>
-  </header>
+  </div>
 
-  <main class="main">
-
-    <!-- Travel Hero Section -->
-    <section id="travel-hero" class="travel-hero section dark-background">
-
-      <div class="container" data-aos="fade-up" data-aos-delay="100">
-
-        <div class="row justify-content-center text-center">
-          <div class="col-lg-8">
-            <div class="hero-content" data-aos="zoom-in" data-aos-delay="200">
-              <span class="badge-tag"><i class="bi bi-compass"></i> Travel & Umroh</span>
-              <h1>Jelajahi Bumi<br>Raih Langit</h1>
-              <p>Dari keindahan ciptaan-Nya di berbagai penjuru dunia, hingga ketenangan hati dalam setiap langkah
-                ibadah. Kami hadirkan pengalaman perjalanan yang sempurna untuk dunia dan akhiratmu.</p>
-              <div class="d-flex justify-content-center gap-3 mt-4">
-                <a href="destinations.html" class="btn-explore"><i class="bi bi-arrow-right-circle me-2"></i>Begin Your
-                  Trip</a>
-                <a href="tours.html" class="btn-browse">Browse Packages</a>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="row justify-content-center mt-5">
-          <div class="col-xl-10 col-lg-12">
-            <div class="search-bar" data-aos="fade-up" data-aos-delay="300">
-              <form action="" method="post">
-                <div class="row g-2 align-items-end">
-                  <div class="col-lg col-md-6">
-                    <label for="destination">Destination</label>
-                    <div class="input-icon">
-                      <i class="bi bi-geo-alt"></i>
-                      <input type="text" name="destination" id="destination" class="form-control"
-                        placeholder="Where to?" required="">
-                    </div>
-                  </div>
-                  <div class="col-lg col-md-6">
-                    <label for="check-in">Arrival Date</label>
-                    <div class="input-icon">
-                      <i class="bi bi-calendar-event"></i>
-                      <input type="date" name="checkin" id="check-in" class="form-control" required="">
-                    </div>
-                  </div>
-                  <div class="col-lg col-md-6">
-                    <label for="check-out">Departure Date</label>
-                    <div class="input-icon">
-                      <i class="bi bi-calendar-check"></i>
-                      <input type="date" name="checkout" id="check-out" class="form-control" required="">
-                    </div>
-                  </div>
-                  <div class="col-lg-auto col-md-3 col-6">
-                    <label for="adults">Adults</label>
-                    <input type="number" name="adults" id="adults" class="form-control" min="1" max="20" value="2"
-                      required="">
-                  </div>
-                  <div class="col-lg-auto col-md-3 col-6">
-                    <label for="children">Children</label>
-                    <input type="number" name="children" id="children" class="form-control" min="0" max="20" value="0">
-                  </div>
-                  <div class="col-lg-auto col-md-12">
-                    <button type="submit" class="btn-search"><i class="bi bi-search me-2"></i>Find Tours</button>
-                  </div>
-                </div>
-              </form>
-            </div>
-          </div>
-        </div>
-
-        <div class="row justify-content-center mt-4">
-          <div class="col-xl-10 col-lg-12">
-            <div class="stats-row" data-aos="fade-up" data-aos-delay="400">
-              <div class="stat-item">
-                <i class="bi bi-geo-alt-fill"></i>
-                <span><strong>120+</strong> Destinations</span>
-              </div>
-              <div class="stat-item">
-                <i class="bi bi-people-fill"></i>
-                <span><strong>45K+</strong> Travelers</span>
-              </div>
-              <div class="stat-item">
-                <i class="bi bi-star-fill"></i>
-                <span><strong>4.9</strong> Rating</span>
-              </div>
-              <div class="stat-item">
-                <i class="bi bi-award-fill"></i>
-                <span><strong>15+</strong> Awards</span>
-              </div>
-            </div>
-          </div>
-        </div>
-
-      </div>
-
-    </section><!-- /Travel Hero Section -->
-
-    <!-- Why Us Section -->
-    <section id="why-us" class="why-us section">
-
-      <div class="container" data-aos="fade-up" data-aos-delay="100">
-
-        <!-- About Area -->
-        <div class="row g-5 align-items-center intro-area">
-
-          <!-- Image Column -->
-          <div class="col-lg-5" data-aos="fade-right" data-aos-delay="200">
-            <div class="image-block">
-              <img src="assets/img/travel/showcase-7.webp" alt="Explore the World" class="img-fluid">
-              <div class="experience-tag">
-                <i class="bi bi-trophy-fill"></i>
-                <div>
-                  <strong>10+ Tahun</strong>
-                  <span>Melayani Perjalanan Dunia & Akhirat</span>
-                </div>
-              </div>
-            </div>
-          </div><!-- End Image Column -->
-
-          <!-- Content Column -->
-          <div class="col-lg-7" data-aos="fade-left" data-aos-delay="300">
-            <div class="intro-content">
-              <span class="label-tag">About Us</span>
-              <h3>Mewujudkan Perjalanan Dunia & Ibadah yang Bermakna</h3>
-              <p>Kami hadir sebagai mitra terpercaya untuk mewujudkan perjalanan wisata dan ibadah umroh yang tak
-                terlupakan. Dengan pengalaman bertahun-tahun, kami memahami bahwa setiap perjalanan memiliki makna
-                tersendiri—baik untuk menikmati keindahan ciptaan-Nya maupun untuk mendekatkan diri kepada-Nya.</p>
-              <p>Dari destinasi wisata eksotis di dalam dan luar negeri, hingga rangkaian ibadah umroh yang khusyuk dan
-                nyaman, kami merancang setiap paket dengan detail dan perhatian penuh. Kepuasan serta keamanan Anda
-                adalah prioritas utama kami.</p>
-
-              <div class="highlight-points">
-                <div class="row g-3">
-                  <div class="col-sm-6">
-                    <div class="point-item">
-                      <i class="bi bi-check2-square"></i>
-                      <span>Tenaga profesional berpengalaman di bidang travel & umroh</span>
-                    </div>
-                  </div>
-                  <div class="col-sm-6">
-                    <div class="point-item">
-                      <i class="bi bi-check2-square"></i>
-                      <span>Paket wisata & ibadah yang dapat disesuaikan dengan kebutuhan</span>
-                    </div>
-                  </div>
-                  <div class="col-sm-6">
-                    <div class="point-item">
-                      <i class="bi bi-check2-square"></i>
-                      <span>Pendampingan 24 jam selama perjalanan Anda</span>
-                    </div>
-                  </div>
-                  <div class="col-sm-6">
-                    <div class="point-item">
-                      <i class="bi bi-check2-square"></i>
-                      <span>Garansi harga terbaik untuk semua paket perjalanan</span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <div class="review-strip">
-                <img src="assets/img/travel/misc-square-14.webp" alt="Traveler" class="img-fluid">
-                <div class="review-info">
-                  <div class="stars">
-                    <i class="bi bi-star-fill"></i>
-                    <i class="bi bi-star-fill"></i>
-                    <i class="bi bi-star-fill"></i>
-                    <i class="bi bi-star-fill"></i>
-                    <i class="bi bi-star-fill"></i>
-                    <span>4.8/5</span>
-                  </div>
-                  <p>"Pengalaman tak terlupakan, pelayanan terbaik"</p>
-                </div>
-              </div>
-
-            </div>
-          </div><!-- End Content Column -->
-
-        </div><!-- End About Area -->
-
-        <!-- Differentiators -->
-        <div class="differentiators-area" data-aos="fade-up" data-aos-delay="200">
-          <div class="diff-header text-center">
-            <span class="label-tag-center">Why Choose Us</span>
-            <h3>Keunggulan yang Membuat Perjalanan Anda Berkesan</h3>
-            <p>Kami hadir dengan layanan terbaik untuk perjalanan wisata dan ibadah umroh yang nyaman, aman, dan penuh
-              makna.</p>
-          </div>
-
-          <div class="row g-4">
-
-            <div class="col-lg-6 col-md-6" data-aos="fade-up" data-aos-delay="250">
-              <div class="diff-card">
-                <div class="diff-icon">
-                  <i class="bi bi-compass"></i>
-                </div>
-                <div class="diff-body">
-                  <h4>Bimbingan Ahli Sepanjang Perjalanan</h4>
-                  <p>Didampingi oleh tim profesional yang berpengalaman dalam bidang travel dan umroh, memastikan setiap
-                    langkah Anda terarah dengan baik.</p>
-                </div>
-              </div>
-            </div><!-- End Differentiator Item -->
-
-            <div class="col-lg-6 col-md-6" data-aos="fade-up" data-aos-delay="300">
-              <div class="diff-card">
-                <div class="diff-icon">
-                  <i class="bi bi-heart-fill"></i>
-                </div>
-                <div class="diff-body">
-                  <h4>Pelayanan Personal yang Menyentuh Hati</h4>
-                  <p>Setiap perjalanan dirancang khusus sesuai kebutuhan dan keinginan Anda, baik untuk wisata maupun
-                    ibadah, dengan sentuhan pelayanan yang tulus.</p>
-                </div>
-              </div>
-            </div><!-- End Differentiator Item -->
-
-            <div class="col-lg-6 col-md-6" data-aos="fade-up" data-aos-delay="350">
-              <div class="diff-card">
-                <div class="diff-icon">
-                  <i class="bi bi-lightning-charge-fill"></i>
-                </div>
-                <div class="diff-body">
-                  <h4>Destinasi Dunia & Tanah Suci</h4>
-                  <p>Nikmati keindahan alam di berbagai penjuru dunia, serta kemuliaan ibadah umroh di tanah suci Mekah
-                    dan Madinah dalam satu platform terpercaya.</p>
-                </div>
-              </div>
-            </div><!-- End Differentiator Item -->
-
-            <div class="col-lg-6 col-md-6" data-aos="fade-up" data-aos-delay="400">
-              <div class="diff-card">
-                <div class="diff-icon">
-                  <i class="bi bi-globe-americas"></i>
-                </div>
-                <div class="diff-body">
-                  <h4>Reservasi Mudah & Cepat</h4>
-                  <p>Proses pemesanan yang praktis dan transparan. Dari pendaftaran hingga keberangkatan, semuanya kami
-                    urus dengan profesional tanpa ribet.</p>
-                </div>
-              </div>
-            </div><!-- End Differentiator Item -->
-
-          </div>
-        </div><!-- End Differentiators -->
-
-      </div>
-
-    </section><!-- /Why Us Section -->
-
-    <!-- Featured Destinations Section -->
-    <section id="featured-destinations" class="featured-destinations section">
-
-      <!-- Section Title -->
-      <div class="container section-title" data-aos="fade-up">
-        <h2>Destinasi Pilihan</h2>
-        <p>Jelajahi keindahan ciptaan-Nya di berbagai penjuru dunia, dari destinasi wisata eksotis hingga kemuliaan
-          tanah suci untuk ibadah umroh.</p>
-      </div><!-- End Section Title -->
-
-      <div class="container" data-aos="fade-up" data-aos-delay="100">
-
-        <div class="row g-4">
-
-          <div class="col-lg-8 col-md-7" data-aos="zoom-in" data-aos-delay="150">
-            <div class="spot-card spot-featured">
-              <img src="assets/img/travel/destination-7.webp" alt="Travel Spot" class="img-fluid" loading="lazy">
-              <div class="spot-gradient"></div>
-              <div class="spot-tags">
-                <span class="tag-pill">Trending</span>
-                <span class="tag-pill vibrant">Umrah</span>
-              </div>
-              <div class="spot-details">
-                <span class="trip-count"><i class="bi bi-compass"></i> 48 Perjalanan Ibadah</span>
-                <h3>Makkah & Madinah, Arab Saudi</h3>
-                <p>Rasakan ketenangan hati di tanah suci, tempat terbaik untuk mendekatkan diri kepada-Nya dengan ibadah
-                  umroh yang khusyuk.</p>
-                <a href="#" class="discover-link">Lihat Detail<i class="bi bi-chevron-right"></i></a>
-              </div>
-            </div>
-          </div><!-- End Spot Card -->
-
-          <div class="col-lg-4 col-md-5" data-aos="zoom-in" data-aos-delay="250">
-            <div class="spot-card spot-featured">
-              <img src="assets/img/travel/destination-14.webp" alt="Travel Spot" class="img-fluid" loading="lazy">
-              <div class="spot-gradient"></div>
-              <div class="spot-tags">
-                <span class="tag-pill special">Populer</span>
-              </div>
-              <div class="spot-details">
-                <span class="trip-count"><i class="bi bi-compass"></i> 32 Perjalanan Wisata</span>
-                <h3>Raja Ampat, Indonesia</h3>
-                <p>Nikmati keindahan surga tersembunyi di timur Indonesia dengan panorama bawah laut yang memukau dan
-                  pemandangan karst yang eksotis.</p>
-                <a href="#" class="discover-link">Lihat Detail<i class="bi bi-chevron-right"></i></a>
-              </div>
-            </div>
-          </div><!-- End Spot Card -->
-
-          <div class="col-lg-4 col-md-5" data-aos="fade-up" data-aos-delay="200">
-            <div class="spot-card">
-              <img src="assets/img/travel/destination-4.webp" alt="Travel Spot" class="img-fluid" loading="lazy">
-              <div class="spot-gradient"></div>
-              <div class="spot-tags">
-                <span class="tag-pill">Sejarah</span>
-              </div>
-              <div class="spot-details">
-                <span class="trip-count"><i class="bi bi-compass"></i> 18 Perjalanan Wisata</span>
-                <h3>Istanbul, Turki</h3>
-                <p>Jelajahi pesona kota yang menghubungkan dua benua, dengan masjid bersejarah, pasar tradisional, dan
-                  kuliner khas yang menggugah selera.</p>
-                <a href="#" class="discover-link">Lihat Detail<i class="bi bi-chevron-right"></i></a>
-              </div>
-            </div>
-          </div><!-- End Spot Card -->
-
-          <div class="col-lg-8 col-md-7" data-aos="fade-up" data-aos-delay="300">
-            <div class="spot-card">
-              <img src="assets/img/travel/destination-18.webp" alt="Travel Spot" class="img-fluid" loading="lazy">
-              <div class="spot-gradient"></div>
-              <div class="spot-tags">
-                <span class="tag-pill vibrant">Eksklusif</span>
-                <span class="tag-pill">Adventure</span>
-              </div>
-              <div class="spot-details">
-                <span class="trip-count"><i class="bi bi-compass"></i> 25 Perjalanan Wisata</span>
-                <h3>Swiss Alps, Swiss</h3>
-                <p>Rasakan keindahan pegunungan Alpen dengan pemandangan salju abadi, danau biru jernih, serta udara
-                  segar yang menenangkan jiwa.</p>
-                <a href="#" class="discover-link">Lihat Detail<i class="bi bi-chevron-right"></i></a>
-              </div>
-            </div>
-          </div><!-- End Spot Card -->
-
-          <div class="col-lg-6 col-md-6" data-aos="fade-down" data-aos-delay="250">
-            <div class="spot-card">
-              <img src="assets/img/travel/destination-10.webp" alt="Travel Spot" class="img-fluid" loading="lazy">
-              <div class="spot-gradient"></div>
-              <div class="spot-tags">
-                <span class="tag-pill">Tropis</span>
-                <span class="tag-pill special">Favorit</span>
-              </div>
-              <div class="spot-details">
-                <span class="trip-count"><i class="bi bi-compass"></i> 17 Perjalanan Wisata</span>
-                <h3>Bali, Indonesia</h3>
-                <p>Nikmati pesona pulau dewata dengan pantai eksotis, sawah terasering, dan kekayaan budaya serta
-                  spiritualitas yang mendalam.</p>
-                <a href="#" class="discover-link">Lihat Detail<i class="bi bi-chevron-right"></i></a>
-              </div>
-            </div>
-          </div><!-- End Spot Card -->
-
-          <div class="col-lg-6 col-md-6" data-aos="fade-down" data-aos-delay="350">
-            <div class="spot-card">
-              <img src="assets/img/travel/destination-2.webp" alt="Travel Spot" class="img-fluid" loading="lazy">
-              <div class="spot-gradient"></div>
-              <div class="spot-tags">
-                <span class="tag-pill">Petualangan</span>
-                <span class="tag-pill vibrant">Instagramable</span>
-              </div>
-              <div class="spot-details">
-                <span class="trip-count"><i class="bi bi-compass"></i> 11 Perjalanan Wisata</span>
-                <h3>Petra, Yordania</h3>
-                <p>Temukan keajaiban kota kuno yang terukir di batu merah, salah satu keajaiban dunia yang memukau
-                  dengan sejarah dan arsitekturnya.</p>
-                <a href="#" class="discover-link">Lihat Detail<i class="bi bi-chevron-right"></i></a>
-              </div>
-            </div>
-          </div><!-- End Spot Card -->
-
-        </div>
-
-        <div class="help-banner" data-aos="fade-up" data-aos-delay="400">
-          <div class="row align-items-center">
-            <div class="col-lg-1 col-md-2 d-none d-md-flex justify-content-center">
-              <div class="banner-icon">
-                <i class="bi bi-globe-americas"></i>
-              </div>
-            </div>
-            <div class="col-lg-7 col-md-5">
-              <div class="banner-text">
-                <h4>Sudah Siap Memulai Perjalanan Dunia & Ibadah?</h4>
-                <p>Biarkan tim profesional kami merancang itinerary perjalanan wisata atau ibadah umroh yang sesuai
-                  dengan impian dan anggaran Anda.</p>
-              </div>
-            </div>
-            <div class="col-lg-4 col-md-5 text-md-end">
-              <div class="banner-actions">
-                <a href="destinations.html" class="action-btn filled">Jelajahi Semua Destinasi</a>
-                <a href="contact.html" class="action-btn outlined">Hubungi Kami</a>
-              </div>
-            </div>
-          </div>
-        </div>
-
-      </div>
-
-    </section><!-- /Featured Destinations Section -->
-
-    <!-- Featured Tours Section -->
-    <section id="featured-tours" class="featured-tours section">
-
-      <!-- Section Title -->
-      <div class="container section-title" data-aos="fade-up">
-        <h2>Paket Perjalanan Pilihan</h2>
-        <p>Nikmati pengalaman perjalanan wisata yang tak terlupakan atau ibadah umroh yang khusyuk dengan paket terbaik
-          dari kami.</p>
-      </div><!-- End Section Title -->
-
-      <div class="container" data-aos="fade-up" data-aos-delay="100">
-
-        <div class="row g-4">
-
-          <div class="col-lg-6" data-aos="fade-right" data-aos-delay="150">
-            <div class="tour-card">
-              <div class="row g-0">
-                <div class="col-md-5">
-                  <div class="tour-img-wrap">
-                    <img src="assets/img/travel/tour-12.webp" alt="" class="img-fluid" loading="lazy">
-                    <span class="tour-label">Umroh</span>
-                  </div>
-                </div>
-                <div class="col-md-7">
-                  <div class="tour-body">
-                    <div class="tour-price-tag">Rp 29.900.000</div>
-                    <h5>Paket Umroh 12 Hari</h5>
-                    <ul class="tour-meta-list">
-                      <li><i class="bi bi-clock"></i> 12 Hari</li>
-                      <li><i class="bi bi-pin-map"></i> Mekah & Madinah</li>
-                    </ul>
-                    <p>Nikmati ibadah umroh yang khusyuk dengan bimbingan ustaz profesional dan fasilitas bintang 5 di
-                      tanah suci.</p>
-                    <div class="tour-bottom">
-                      <div class="tour-stars">
-                        <i class="bi bi-star-fill"></i>
-                        <i class="bi bi-star-fill"></i>
-                        <i class="bi bi-star-fill"></i>
-                        <i class="bi bi-star-fill"></i>
-                        <i class="bi bi-star-half"></i>
-                        <span>4.9</span>
-                      </div>
-                      <a href="booking.html" class="book-link">Lihat Detail <i class="bi bi-arrow-right"></i></a>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div><!-- End Tour Card -->
-
-          <div class="col-lg-6" data-aos="fade-left" data-aos-delay="200">
-            <div class="tour-card">
-              <div class="row g-0">
-                <div class="col-md-5">
-                  <div class="tour-img-wrap">
-                    <img src="assets/img/travel/tour-15.webp" alt="" class="img-fluid" loading="lazy">
-                    <span class="tour-label hot">Best Seller</span>
-                  </div>
-                </div>
-                <div class="col-md-7">
-                  <div class="tour-body">
-                    <div class="tour-price-tag">Rp 18.500.000</div>
-                    <h5>Jelajah Lombok & Gili</h5>
-                    <ul class="tour-meta-list">
-                      <li><i class="bi bi-clock"></i> 6 Hari</li>
-                      <li><i class="bi bi-pin-map"></i> Lombok, Indonesia</li>
-                    </ul>
-                    <p>Rasakan keindahan alam Lombok dan Gili dengan pemandangan pantai eksotis, bukit hijau, dan budaya
-                      Sasak yang kental.</p>
-                    <div class="tour-bottom">
-                      <div class="tour-stars">
-                        <i class="bi bi-star-fill"></i>
-                        <i class="bi bi-star-fill"></i>
-                        <i class="bi bi-star-fill"></i>
-                        <i class="bi bi-star-fill"></i>
-                        <i class="bi bi-star-fill"></i>
-                        <span>5.0</span>
-                      </div>
-                      <a href="booking.html" class="book-link">Lihat Detail <i class="bi bi-arrow-right"></i></a>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div><!-- End Tour Card -->
-
-          <div class="col-lg-6" data-aos="fade-right" data-aos-delay="150">
-            <div class="tour-card">
-              <div class="row g-0">
-                <div class="col-md-5">
-                  <div class="tour-img-wrap">
-                    <img src="assets/img/travel/tour-18.webp" alt="" class="img-fluid" loading="lazy">
-                    <span class="tour-label cultural">Religi</span>
-                  </div>
-                </div>
-                <div class="col-md-7">
-                  <div class="tour-body">
-                    <div class="tour-price-tag">Rp 16.400.000</div>
-                    <h5>Tur Jejak Islam Nusantara</h5>
-                    <ul class="tour-meta-list">
-                      <li><i class="bi bi-clock"></i> 9 Hari</li>
-                      <li><i class="bi bi-pin-map"></i> Sumatera & Jawa</li>
-                    </ul>
-                    <p>Jelajahi jejak sejarah Islam di Nusantara dengan mengunjungi masjid kuno, makam wali, dan pusat
-                      peradaban Islam di Sumatera dan Jawa.</p>
-                    <div class="tour-bottom">
-                      <div class="tour-stars">
-                        <i class="bi bi-star-fill"></i>
-                        <i class="bi bi-star-fill"></i>
-                        <i class="bi bi-star-fill"></i>
-                        <i class="bi bi-star-fill"></i>
-                        <i class="bi bi-star"></i>
-                        <span>4.7</span>
-                      </div>
-                      <a href="booking.html" class="book-link">Lihat Detail <i class="bi bi-arrow-right"></i></a>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div><!-- End Tour Card -->
-
-          <div class="col-lg-6" data-aos="fade-left" data-aos-delay="200">
-            <div class="tour-card">
-              <div class="row g-0">
-                <div class="col-md-5">
-                  <div class="tour-img-wrap">
-                    <img src="assets/img/travel/tour-22.webp" alt="" class="img-fluid" loading="lazy">
-                    <span class="tour-label limited">Premium</span>
-                  </div>
-                </div>
-                <div class="col-md-7">
-                  <div class="tour-body">
-                    <div class="tour-price-tag">Rp 41.200.000</div>
-                    <h5>Tur Eropa: 4 Negara</h5>
-                    <ul class="tour-meta-list">
-                      <li><i class="bi bi-clock"></i> 12 Hari</li>
-                      <li><i class="bi bi-pin-map"></i> Swiss, Prancis, Italia, Jerman</li>
-                    </ul>
-                    <p>Jelajahi keindahan empat negara Eropa dalam satu perjalanan, dengan pemandangan alam yang
-                      menakjubkan dan kuliner khas yang lezat.</p>
-                    <div class="tour-bottom">
-                      <div class="tour-stars">
-                        <i class="bi bi-star-fill"></i>
-                        <i class="bi bi-star-fill"></i>
-                        <i class="bi bi-star-fill"></i>
-                        <i class="bi bi-star-fill"></i>
-                        <i class="bi bi-star-fill"></i>
-                        <span>4.8</span>
-                      </div>
-                      <a href="booking.html" class="book-link">Lihat Detail <i class="bi bi-arrow-right"></i></a>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div><!-- End Tour Card -->
-
-          <div class="col-lg-6" data-aos="fade-right" data-aos-delay="150">
-            <div class="tour-card">
-              <div class="row g-0">
-                <div class="col-md-5">
-                  <div class="tour-img-wrap">
-                    <img src="assets/img/travel/tour-25.webp" alt="" class="img-fluid" loading="lazy">
-                    <span class="tour-label new">New</span>
-                  </div>
-                </div>
-                <div class="col-md-7">
-                  <div class="tour-body">
-                    <div class="tour-price-tag">Rp 37.500.000</div>
-                    <h5>Umroh + Tur Dubai</h5>
-                    <ul class="tour-meta-list">
-                      <li><i class="bi bi-clock"></i> 14 Hari</li>
-                      <li><i class="bi bi-pin-map"></i> Mekah, Madinah & Dubai</li>
-                    </ul>
-                    <p>Gabungan ibadah umroh di tanah suci dan liburan mewah di Dubai, dengan mengunjungi landmark
-                      ikonik dan pusat perbelanjaan dunia.</p>
-                    <div class="tour-bottom">
-                      <div class="tour-stars">
-                        <i class="bi bi-star-fill"></i>
-                        <i class="bi bi-star-fill"></i>
-                        <i class="bi bi-star-fill"></i>
-                        <i class="bi bi-star-fill"></i>
-                        <i class="bi bi-star-half"></i>
-                        <span>4.6</span>
-                      </div>
-                      <a href="booking.html" class="book-link">Lihat Detail <i class="bi bi-arrow-right"></i></a>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div><!-- End Tour Card -->
-
-          <div class="col-lg-6" data-aos="fade-left" data-aos-delay="200">
-            <div class="tour-card">
-              <div class="row g-0">
-                <div class="col-md-5">
-                  <div class="tour-img-wrap">
-                    <img src="assets/img/travel/tour-28.webp" alt="" class="img-fluid" loading="lazy">
-                    <span class="tour-label adventure">Petualangan</span>
-                  </div>
-                </div>
-                <div class="col-md-7">
-                  <div class="tour-body">
-                    <div class="tour-price-tag">Rp 21.800.000</div>
-                    <h5>Wisata Kuliner Thailand</h5>
-                    <ul class="tour-meta-list">
-                      <li><i class="bi bi-clock"></i> 6 Hari</li>
-                      <li><i class="bi bi-pin-map"></i> Bangkok, Phuket, Chiang Mai</li>
-                    </ul>
-                    <p>Manjakan lidah Anda dengan kuliner khas Thailand yang terkenal, sambil menikmati keindahan budaya
-                      dan alam negeri gajah putih.</p>
-                    <div class="tour-bottom">
-                      <div class="tour-stars">
-                        <i class="bi bi-star-fill"></i>
-                        <i class="bi bi-star-fill"></i>
-                        <i class="bi bi-star-fill"></i>
-                        <i class="bi bi-star-fill"></i>
-                        <i class="bi bi-star"></i>
-                        <span>4.5</span>
-                      </div>
-                      <a href="booking.html" class="book-link">Lihat Detail <i class="bi bi-arrow-right"></i></a>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div><!-- End Tour Card -->
-
-          <div class="col-lg-6" data-aos="fade-right" data-aos-delay="150">
-            <div class="tour-card">
-              <div class="row g-0">
-                <div class="col-md-5">
-                  <div class="tour-img-wrap">
-                    <img src="assets/img/travel/tour-20.webp" alt="" class="img-fluid" loading="lazy">
-                    <span class="tour-label popular">Populer</span>
-                  </div>
-                </div>
-                <div class="col-md-7">
-                  <div class="tour-body">
-                    <div class="tour-price-tag">Rp 25.600.000</div>
-                    <h5>Petualangan Musim Semi Jepang</h5>
-                    <ul class="tour-meta-list">
-                      <li><i class="bi bi-clock"></i> 10 Hari</li>
-                      <li><i class="bi bi-pin-map"></i> Tokyo, Osaka, Kyoto</li>
-                    </ul>
-                    <p>Saksikan keindahan bunga sakura di musim semi, jelajahi kuil-kuil bersejarah, dan nikmati
-                      teknologi modern di kota metropolitan Jepang.</p>
-                    <div class="tour-bottom">
-                      <div class="tour-stars">
-                        <i class="bi bi-star-fill"></i>
-                        <i class="bi bi-star-fill"></i>
-                        <i class="bi bi-star-fill"></i>
-                        <i class="bi bi-star-fill"></i>
-                        <i class="bi bi-star-half"></i>
-                        <span>4.7</span>
-                      </div>
-                      <a href="booking.html" class="book-link">Lihat Detail <i class="bi bi-arrow-right"></i></a>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div><!-- End Tour Card -->
-
-          <div class="col-lg-6" data-aos="fade-left" data-aos-delay="200">
-            <div class="tour-card">
-              <div class="row g-0">
-                <div class="col-md-5">
-                  <div class="tour-img-wrap">
-                    <img src="assets/img/travel/tour-17.webp" alt="" class="img-fluid" loading="lazy">
-                    <span class="tour-label luxury">Mewah</span>
-                  </div>
-                </div>
-                <div class="col-md-7">
-                  <div class="tour-body">
-                    <div class="tour-price-tag">Rp 58.900.000</div>
-                    <h5>Liburan Mewah Maladewa</h5>
-                    <ul class="tour-meta-list">
-                      <li><i class="bi bi-clock"></i> 7 Hari</li>
-                      <li><i class="bi bi-pin-map"></i> Maladewa</li>
-                    </ul>
-                    <p>Rasakan kemewahan liburan di atas air dengan villa pribadi, pantai pasir putih, dan keindahan
-                      bawah laut yang memukau.</p>
-                    <div class="tour-bottom">
-                      <div class="tour-stars">
-                        <i class="bi bi-star-fill"></i>
-                        <i class="bi bi-star-fill"></i>
-                        <i class="bi bi-star-fill"></i>
-                        <i class="bi bi-star-fill"></i>
-                        <i class="bi bi-star-fill"></i>
-                        <span>5.0</span>
-                      </div>
-                      <a href="booking.html" class="book-link">Lihat Detail <i class="bi bi-arrow-right"></i></a>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div><!-- End Tour Card -->
-
-        </div>
-
-        <div class="text-center mt-5" data-aos="zoom-in" data-aos-delay="300">
-          <a href="tours.html" class="browse-all-btn"><i class="bi bi-compass me-2"></i>Lihat Semua Paket</a>
-        </div>
-
-      </div>
-
-    </section><!-- /Featured Tours Section -->
-
-    <!-- Testimonials Home Section -->
-    <section id="testimonials-home" class="testimonials-home section">
-
-      <!-- Section Title -->
-      <div class="container section-title" data-aos="fade-up">
-        <h2>Testimoni Pelanggan</h2>
-        <p>Kepuasan dan pengalaman berharga dari para pelanggan yang telah mempercayakan perjalanan wisata dan ibadah
-          umrohnya kepada kami.</p>
-      </div><!-- End Section Title -->
-
-      <div class="container" data-aos="fade-up" data-aos-delay="100">
-
-        <div class="swiper init-swiper">
-          <script type="application/json" class="swiper-config">
-            {
-              "loop": true,
-              "speed": 600,
-              "autoplay": {
-                "delay": 5000
-              },
-              "slidesPerView": 1,
-              "spaceBetween": 30,
-              "breakpoints": {
-                "768": {
-                  "slidesPerView": 2
-                },
-                "1200": {
-                  "slidesPerView": 3
-                }
-              },
-              "pagination": {
-                "el": ".swiper-pagination",
-                "type": "bullets",
-                "clickable": true
-              },
-              "navigation": {
-                "nextEl": ".swiper-button-next",
-                "prevEl": ".swiper-button-prev"
-              }
-            }
-          </script>
-          <div class="swiper-wrapper">
-
-            <div class="swiper-slide">
-              <div class="review-card" data-aos="zoom-in" data-aos-delay="100">
-                <div class="reviewer-photo">
-                  <img src="assets/img/person/person-m-3.webp" class="img-fluid" alt="">
-                </div>
-                <div class="review-body">
-                  <i class="bi bi-quote quote-decor"></i>
-                  <p>Pengalaman umroh yang sangat berkesan! Bimbingan ustaznya jelas dan fasilitasnya luar biasa. Terima
-                    kasih atas pelayanan terbaiknya.</p>
-                  <div class="rating">
-                    <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i
-                      class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
-                  </div>
-                  <h3>Dr. Ahmad Fauzi</h3>
-                  <span class="role">Umroh 12 Hari</span>
-                </div>
-              </div>
-            </div><!-- End Review Card -->
-
-            <div class="swiper-slide">
-              <div class="review-card" data-aos="zoom-in" data-aos-delay="200">
-                <div class="reviewer-photo">
-                  <img src="assets/img/person/person-f-8.webp" class="img-fluid" alt="">
-                </div>
-                <div class="review-body">
-                  <i class="bi bi-quote quote-decor"></i>
-                  <p>Liburan ke Eropa bersama keluarga menjadi lebih menyenangkan dengan pelayanan yang profesional dan
-                    itinerary yang sangat terencana.</p>
-                  <div class="rating">
-                    <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i
-                      class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
-                  </div>
-                  <h3>Siti Rahma & Keluarga</h3>
-                  <span class="role">Tur Eropa 12 Hari</span>
-                </div>
-              </div>
-            </div><!-- End Review Card -->
-
-            <div class="swiper-slide">
-              <div class="review-card" data-aos="zoom-in" data-aos-delay="300">
-                <div class="reviewer-photo">
-                  <img src="assets/img/person/person-m-7.webp" class="img-fluid" alt="">
-                </div>
-                <div class="review-body">
-                  <i class="bi bi-quote quote-decor"></i>
-                  <p>Paket Umroh + Dubai sangat worth it! Ibadah berjalan lancar dan liburan di Dubai sungguh
-                    mengesankan. Pelayanan ramah dan profesional.</p>
-                  <div class="rating">
-                    <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i
-                      class="bi bi-star-fill"></i><i class="bi bi-star-half"></i>
-                  </div>
-                  <h3>Hendra Wijaya</h3>
-                  <span class="role">Umroh + Dubai 14 Hari</span>
-                </div>
-              </div>
-            </div><!-- End Review Card -->
-
-            <div class="swiper-slide">
-              <div class="review-card" data-aos="zoom-in" data-aos-delay="400">
-                <div class="reviewer-photo">
-                  <img src="assets/img/person/person-f-2.webp" class="img-fluid" alt="">
-                </div>
-                <div class="review-body">
-                  <i class="bi bi-quote quote-decor"></i>
-                  <p>Wisata ke Lombok dan Gili benar-benar memukau! Pemandangan alamnya indah, tour guidenya ramah dan
-                    informatif. Sangat direkomendasikan!</p>
-                  <div class="rating">
-                    <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i
-                      class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
-                  </div>
-                  <h3>Erlang Sinatrya</h3>
-                  <span class="role">Jelajah Lombok 6 Hari</span>
-                </div>
-              </div>
-            </div><!-- End Review Card -->
-
-          </div>
-          <div class="swiper-button-prev"></div>
-          <div class="swiper-button-next"></div>
-          <div class="swiper-pagination"></div>
-        </div>
-      </div>
-    </section><!-- /Testimonials Home Section -->
-
-    <!-- Call To Action Section -->
-    <section id="call-to-action" class="call-to-action section">
-
-      <div class="container" data-aos="fade-up" data-aos-delay="100">
-
-        <div class="row align-items-center gy-5">
-          <div class="col-lg-6" data-aos="fade-right" data-aos-delay="200">
-            <div class="cta-content">
-              <span class="tagline">Mulai Perjalanan Anda</span>
-              <h2>Jelajahi Dunia & Raih Kedamaian Hati</h2>
-              <p>Nikmati keindahan alam di berbagai penjuru dunia, serta kemuliaan ibadah umroh di tanah suci. Setiap perjalanan kami rancang dengan penuh perhatian untuk pengalaman terbaik bagi dunia dan akhirat Anda.</p>
-              <div class="cta-actions">
-                <a href="destinations.html" class="btn-explore">Jelajahi Destinasi</a>
-                <a href="tours.html" class="btn-outline-cta">Lihat Paket Tours</a>
-              </div>
-            </div>
-          </div>
-          <div class="col-lg-6" data-aos="fade-left" data-aos-delay="300">
-            <div class="cta-image">
-              <img src="assets/img/travel/misc-12.webp" class="img-fluid" alt="">
-              <div class="image-accent-border"></div>
-            </div>
-          </div>
-        </div>
-
-        <div class="row gy-4 mt-4" data-aos="fade-up" data-aos-delay="300">
-          <div class="col-lg-6 col-md-6">
-            <div class="highlight-card">
-              <div class="card-icon">
-                <i class="bi bi-globe2"></i>
-              </div>
-              <div class="card-text">
-                <h4>75+ Destinasi Pariwisata</h4>
-                <p>Jelajahi berbagai destinasi wisata menarik di seluruh dunia dan tanah suci untuk ibadah umroh</p>
-              </div>
-            </div>
-          </div><!-- End Highlight Card -->
-
-          <div class="col-lg-6 col-md-6">
-            <div class="highlight-card">
-              <div class="card-icon">
-                <i class="bi bi-shield-check"></i>
-              </div>
-              <div class="card-text">
-                <h4>Terverifikasi & Aman</h4>
-                <p>Perjalanan Anda terlindungi dengan program keamanan dan kenyamanan yang terpercaya</p>
-              </div>
-            </div>
-          </div><!-- End Highlight Card -->
-
-          <div class="col-lg-6 col-md-6">
-            <div class="highlight-card">
-              <div class="card-icon">
-                <i class="bi bi-headset"></i>
-              </div>
-              <div class="card-text">
-                <h4>Layanan 24/7</h4>
-                <p>Tim profesional siap membantu dan mendampingi perjalanan Anda kapan saja</p>
-              </div>
-            </div>
-          </div><!-- End Highlight Card -->
-
-          <div class="col-lg-6 col-md-6">
-            <div class="highlight-card">
-              <div class="card-icon">
-                <i class="bi bi-tag"></i>
-              </div>
-              <div class="card-text">
-                <h4>Harga Terbaik</h4>
-                <p>Pengalaman premium dengan harga bersaing dan keuntungan eksklusif untuk anggota</p>
-              </div>
-            </div>
-          </div><!-- End Highlight Card -->
-        </div>
-
-        <div class="counter-strip" data-aos="zoom-in" data-aos-delay="400">
-          <div class="row">
-            <div class="col-lg-3 col-6">
-              <div class="counter-block">
-                <i class="bi bi-people"></i>
-                <span class="counter-number purecounter" data-purecounter-start="0" data-purecounter-end="1250"
-                  data-purecounter-duration="2"></span>
-                <span class="counter-text">Pelanggan Puas</span>
-              </div>
-            </div><!-- End Counter Block -->
-
-            <div class="col-lg-3 col-6">
-              <div class="counter-block">
-                <i class="bi bi-geo-alt"></i>
-                <span class="counter-number purecounter" data-purecounter-start="0" data-purecounter-end="20"
-                  data-purecounter-duration="2"></span>
-                <span class="counter-text">Negara Dikunjungi</span>
-              </div>
-            </div><!-- End Counter Block -->
-
-            <div class="col-lg-3 col-6">
-              <div class="counter-block">
-                <i class="bi bi-star"></i>
-                <span class="counter-number purecounter" data-purecounter-start="0" data-purecounter-end="97"
-                  data-purecounter-duration="2"></span>
-                <span class="counter-text">Rating Kepuasan</span>
-              </div>
-            </div><!-- End Counter Block -->
-
-            <div class="col-lg-3 col-6">
-              <div class="counter-block">
-                <i class="bi bi-calendar-check"></i>
-                <span class="counter-number purecounter" data-purecounter-start="0" data-purecounter-end="10"
-                  data-purecounter-duration="2"></span>
-                <span class="counter-text">Tahun Pengalaman</span>
-              </div>
-            </div><!-- End Counter Block -->
-          </div>
-        </div>
-
-      </div>
-
-    </section><!-- /Call To Action Section -->
-
-  </main>
-
-  <footer id="footer" class="footer dark-background">
-
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-rihlah sticky-top">
     <div class="container">
-      <div class="row gy-3">
-        <div class="col-lg-3 col-md-6 d-flex">
-          <i class="bi bi-geo-alt icon"></i>
-          <div class="address">
-            <h4>Alamat</h4>
-            <p>Jl. Tegalsari Kidul No. 123</p>
-            <p>Banyuwangi, Code: 68484</p>
-            <p></p>
+      <a href="index.html" class="brand-mark">
+        Rihlah <span style="color:var(--gold-500)">Umrah</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMain">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navMain">
+        <ul class="navbar-nav ms-auto align-items-lg-center">
+          <li class="nav-item"><a class="nav-link active" href="index.html">Beranda</a></li>
+          <li class="nav-item"><a class="nav-link" href="tentang-kami.html">Tentang Kami</a></li>
+          <li class="nav-item"><a class="nav-link" href="paket-umrah.html">Paket Umrah</a></li>
+          <li class="nav-item"><a class="nav-link" href="galeri.html">Galeri</a></li>
+          <li class="nav-item"><a class="nav-link" href="blog.html">Blog</a></li>
+          <li class="nav-item"><a class="nav-link" href="syarat-faq.html">Syarat & FAQ</a></li>
+          <li class="nav-item"><a class="nav-link" href="kontak.html">Kontak</a></li>
+          <li class="nav-item ms-lg-2 mt-2 mt-lg-0">
+            <a class="btn btn-gold" href="daftar.html">Daftar Sekarang</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section id="beranda" class="hero">
+    <div class="container">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-7 hero-copy">
+          <span class="eyebrow" style="color:var(--gold-400)"> Portal Umrah Terpercaya</span>
+          <h1>Menuju Baitullah dengan Tenang, Terbimbing & Terencana</h1>
+          <p class="lead">Rihlah Umrah menyiapkan setiap detail perjalanan ibadah Anda,  mulai dari bimbingan manasik, hotel dekat Masjidil Haram & Nabawi, hingga pendampingan penuh selama di Tanah Suci.</p>
+          <div class="d-flex flex-wrap gap-3 mt-4">
+            <a href="paket-umrah.html" class="btn-gold"></i>Lihat Paket Umrah</a>
+            <a href="https://wa.me/6287865503625" target="_blank" class="btn-outline-emerald" style="color:var(--ivory-50); border-color:rgba(250,247,239,.5)"><i class="bi bi-whatsapp me-2"></i>Konsultasi Gratis</a>
           </div>
 
-        </div>
-
-        <div class="col-lg-3 col-md-6 d-flex">
-          <i class="bi bi-telephone icon"></i>
-          <div>
-            <h4>Contact</h4>
-            <p>
-              <strong>Phone:</strong> <span>+62 812 3456 7890</span><br>
-              <strong>Email:</strong> <span>purwoasriofficial@gmail.com</span><br>
-            </p>
+          <div class="hero-stats">
+            <div class="stat"><b>3.200+</b><span>Jamaah Diberangkatkan</span></div>
+            <div class="stat"><b>98%</b><span>Kepuasan Jamaah</span></div>
+            <div class="stat"><b>12 Thn</b><span>Pengalaman Melayani</span></div>
+            <div class="stat"><b>15+</b><span>Mitra Hotel di Tanah Suci</span></div>
           </div>
         </div>
 
-        <div class="col-lg-3 col-md-6 d-flex">
-          <i class="bi bi-clock icon"></i>
-          <div>
-            <h4>Opening Hours</h4>
-            <p>
-              <strong>Mon-Sat:</strong> <span>10:00 AM - 10:00 PM</span><br>
-              <strong>Sunday</strong>: <span>Closed</span>
-            </p>
+        <div class="col-lg-5">
+          <div class="arch-frame">
+            <img src="https://assets.pikiran-rakyat.com/crop/0x0:0x0/1200x675/photo/2024/07/11/2918954621.jpg" alt="Jamaah umrah di Masjidil Haram">
+            <div class="arch-badge"><i class="bi bi-shield-check"></i>Pembimbing Mama Gufron Maqoli Inna</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <div class="star-divider"></div>
+
+  <!-- Kenapa Kami -->
+  <section id="kenapa-kami" class="section">
+    <div class="container">
+      <div class="section-title mx-auto text-center">
+        <span class="eyebrow justify-content-center">Kenapa Rihlah Umrah</span>
+        <h2>Ibadah Nyaman, Hati Tenang, Persiapan Matang</h2>
+        <p class="mx-auto">Kami memahami umrah bukan sekadar perjalanan, setiap layanan kami rancang agar jamaah bisa fokus beribadah tanpa khawatir soal teknis.</p>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-md-6 col-lg-3">
+          <div class="trust-card">
+            <div class="icon-wrap"><i class="bi bi-mortarboard-fill"></i></div>
+            <h4>Manasik Sebelum Berangkat</h4>
+            <p>Pembekalan tata cara ibadah bersama ustaz pembimbing, agar setiap rangkaian umrah dijalankan dengan benar dan khusyuk.</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-3">
+          <div class="trust-card">
+            <div class="icon-wrap"><i class="bi bi-building"></i></div>
+            <h4>Hotel Dekat Masjid</h4>
+            <p>Akomodasi berjarak jalan kaki dari Masjidil Haram & Masjid Nabawi, dipilih agar waktu ibadah Anda lebih maksimal.</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-3">
+          <div class="trust-card">
+            <div class="icon-wrap"><i class="bi bi-person-check-fill"></i></div>
+            <h4>Pendampingan 24 Jam</h4>
+            <p>Tim muthawif dan admin siap mendampingi jamaah selama di Tanah Suci, termasuk jamaah lansia dan yang berangkat sendiri.</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-3">
+          <div class="trust-card">
+            <div class="icon-wrap"><i class="bi bi-cash-coin"></i></div>
+            <h4>Harga Transparan</h4>
+            <p>Rincian biaya jelas sejak awal, tanpa biaya tersembunyi, dengan pilihan cicilan tanpa bunga untuk memudahkan persiapan.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="legal-strip">
+        <i class="bi bi-patch-check-fill"></i>
+        <div>
+          <strong>Terdaftar resmi sebagai Penyelenggara Perjalanan Ibadah Umrah (PPIU)</strong>
+          <div style="color:var(--ink-600)">Izin Kementerian Agama RI No. 551 Tahun 2019,  dana jamaah dilindungi dan perjalanan sesuai regulasi yang berlaku.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Paket Umrah -->
+  <section id="paket" class="section" style="background:var(--ivory-100)">
+    <div class="container">
+      <div class="section-title mx-auto text-center">
+        <span class="eyebrow justify-content-center">Paket Umrah</span>
+        <h2>Pilih Paket Umrah Reguler atau Plus</h2>
+        <p class="mx-auto">Gunakan filter di bawah untuk menyesuaikan paket dengan durasi dan bujet perjalanan Anda.</p>
+      </div>
+
+      <div class="filter-bar">
+        <div class="row g-3">
+          <div class="col-md-4">
+            <div class="filter-group-label">Jenis Paket</div>
+            <div id="filterJenis">
+              <span class="chip active" data-filter-type="jenis" data-value="semua">Semua</span>
+              <span class="chip" data-filter-type="jenis" data-value="reguler">Reguler</span>
+              <span class="chip" data-filter-type="jenis" data-value="plus">Umrah Plus</span>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="filter-group-label">Durasi</div>
+            <div id="filterDurasi">
+              <span class="chip active" data-filter-type="durasi" data-value="semua">Semua</span>
+              <span class="chip" data-filter-type="durasi" data-value="9">9 Hari</span>
+              <span class="chip" data-filter-type="durasi" data-value="12">12 Hari</span>
+              <span class="chip" data-filter-type="durasi" data-value="14">14+ Hari</span>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="filter-group-label">Kisaran Harga</div>
+            <div id="filterHarga">
+              <span class="chip active" data-filter-type="harga" data-value="semua">Semua</span>
+              <span class="chip" data-filter-type="harga" data-value="rendah">&lt; Rp25 Jt</span>
+              <span class="chip" data-filter-type="harga" data-value="menengah">Rp25–35 Jt</span>
+              <span class="chip" data-filter-type="harga" data-value="tinggi">&gt; Rp35 Jt</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="row g-4" id="pkgGrid">
+
+        <div class="col-lg-4 col-md-6 pkg-item" data-jenis="reguler" data-durasi="9" data-harga="rendah">
+          <div class="pkg-card">
+            <div class="pkg-img">
+              <img src="https://picsum.photos/seed/umrah-reguler-9/500/400" alt="Paket Umrah Reguler 9 Hari">
+              <span class="pkg-badge">Reguler</span>
+            </div>
+            <div class="pkg-body">
+              <div class="pkg-price">Rp 23.500.000 <small>/ jamaah</small></div>
+              <ul class="pkg-meta">
+                <li><i class="bi bi-clock"></i>9 Hari Perjalanan</li>
+                <li><i class="bi bi-airplane"></i>Penerbangan Langsung</li>
+              </ul>
+              <div class="pkg-hotel">Hotel <b>±350m</b> dari Masjidil Haram, <b>±200m</b> dari Masjid Nabawi</div>
+              <div class="pkg-cta">
+                <a href="detail-paket.html" class="btn btn-outline-emerald">Detail</a>
+                <a href="https://wa.me/628123456789" target="_blank" class="btn btn-gold">Daftar</a>
+              </div>
+            </div>
           </div>
         </div>
 
-        <div class="col-lg-3 col-md-6">
-          <h4>Follow Us</h4>
-          <div class="social-links d-flex">
-            <a href="#" class="twitter"><i class="bi bi-twitter-x"></i></a>
-            <a href="#" class="facebook"><i class="bi bi-facebook"></i></a>
-            <a href="#" class="instagram"><i class="bi bi-instagram"></i></a>
-            <a href="#" class="linkedin"><i class="bi bi-linkedin"></i></a>
+        <div class="col-lg-4 col-md-6 pkg-item" data-jenis="reguler" data-durasi="12" data-harga="menengah">
+          <div class="pkg-card">
+            <div class="pkg-img">
+              <img src="https://picsum.photos/seed/umrah-reguler-12/500/400" alt="Paket Umrah Reguler 12 Hari">
+              <span class="pkg-badge">Reguler</span>
+            </div>
+            <div class="pkg-body">
+              <div class="pkg-price">Rp 29.900.000 <small>/ jamaah</small></div>
+              <ul class="pkg-meta">
+                <li><i class="bi bi-clock"></i>12 Hari Perjalanan</li>
+                <li><i class="bi bi-airplane"></i>Penerbangan Langsung</li>
+              </ul>
+              <div class="pkg-hotel">Hotel bintang 4, <b>±150m</b> dari Masjidil Haram & Nabawi</div>
+              <div class="pkg-cta">
+                <a href="detail-paket.html" class="btn btn-outline-emerald">Detail</a>
+                <a href="https://wa.me/628123456789" target="_blank" class="btn btn-gold">Daftar</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-4 col-md-6 pkg-item" data-jenis="plus" data-durasi="14" data-harga="tinggi">
+          <div class="pkg-card">
+            <div class="pkg-img">
+              <img src="https://picsum.photos/seed/umrah-plus-dubai/500/400" alt="Paket Umrah Plus Dubai">
+              <span class="pkg-badge plus">Umrah Plus</span>
+            </div>
+            <div class="pkg-body">
+              <div class="pkg-price">Rp 37.500.000 <small>/ jamaah</small></div>
+              <ul class="pkg-meta">
+                <li><i class="bi bi-clock"></i>14 Hari Perjalanan</li>
+                <li><i class="bi bi-geo-alt"></i>Mekah, Madinah & Dubai</li>
+              </ul>
+              <div class="pkg-hotel">Hotel bintang 5 + city tour Dubai 2 hari</div>
+              <div class="pkg-cta">
+                <a href="detail-paket.html" class="btn btn-outline-emerald">Detail</a>
+                <a href="https://wa.me/628123456789" target="_blank" class="btn btn-gold">Daftar</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-4 col-md-6 pkg-item" data-jenis="plus" data-durasi="14" data-harga="tinggi">
+          <div class="pkg-card">
+            <div class="pkg-img">
+              <img src="https://picsum.photos/seed/umrah-plus-turki/500/400" alt="Paket Umrah Plus Turki">
+              <span class="pkg-badge plus">Umrah Plus</span>
+            </div>
+            <div class="pkg-body">
+              <div class="pkg-price">Rp 39.900.000 <small>/ jamaah</small></div>
+              <ul class="pkg-meta">
+                <li><i class="bi bi-clock"></i>14 Hari Perjalanan</li>
+                <li><i class="bi bi-geo-alt"></i>Mekah, Madinah & Istanbul</li>
+              </ul>
+              <div class="pkg-hotel">Napak tilas jejak Islam di Turki, hotel bintang 5</div>
+              <div class="pkg-cta">
+                <a href="detail-paket.html" class="btn btn-outline-emerald">Detail</a>
+                <a href="https://wa.me/628123456789" target="_blank" class="btn btn-gold">Daftar</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-4 col-md-6 pkg-item" data-jenis="reguler" data-durasi="9" data-harga="menengah">
+          <div class="pkg-card">
+            <div class="pkg-img">
+              <img src="https://picsum.photos/seed/umrah-reguler-eksekutif/500/400" alt="Paket Umrah Reguler Eksekutif">
+              <span class="pkg-badge">Reguler</span>
+            </div>
+            <div class="pkg-body">
+              <div class="pkg-price">Rp 27.800.000 <small>/ jamaah</small></div>
+              <ul class="pkg-meta">
+                <li><i class="bi bi-clock"></i>9 Hari Perjalanan</li>
+                <li><i class="bi bi-airplane"></i>Kelas Ekonomi Plus</li>
+              </ul>
+              <div class="pkg-hotel">Hotel bintang 4, kamar quad dekat kedua masjid</div>
+              <div class="pkg-cta">
+                <a href="detail-paket.html" class="btn btn-outline-emerald">Detail</a>
+                <a href="https://wa.me/628123456789" target="_blank" class="btn btn-gold">Daftar</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-4 col-md-6 pkg-item" data-jenis="plus" data-durasi="12" data-harga="menengah">
+          <div class="pkg-card">
+            <div class="pkg-img">
+              <img src="https://picsum.photos/seed/umrah-plus-aqsa/500/400" alt="Paket Umrah Plus Al-Aqsa">
+              <span class="pkg-badge plus">Umrah Plus</span>
+            </div>
+            <div class="pkg-body">
+              <div class="pkg-price">Rp 34.200.000 <small>/ jamaah</small></div>
+              <ul class="pkg-meta">
+                <li><i class="bi bi-clock"></i>12 Hari Perjalanan</li>
+                <li><i class="bi bi-geo-alt"></i>Mekah, Madinah & Al-Aqsa</li>
+              </ul>
+              <div class="pkg-hotel">Ziarah Masjid Al-Aqsa, hotel bintang 4–5</div>
+              <div class="pkg-cta">
+                <a href="detail-paket.html" class="btn btn-outline-emerald">Detail</a>
+                <a href="https://wa.me/628123456789" target="_blank" class="btn btn-gold">Daftar</a>
+              </div>
+            </div>
           </div>
         </div>
 
       </div>
-    </div>
 
-    <div class="container copyright text-center mt-4">
-      <p>© <span>Copyright</span> <strong class="px-1 sitename">Travel & Umrah</strong> <span>All Rights Reserved</span></p>
-    </div>
+      <p id="pkgEmpty" class="text-center mt-4 d-none" style="color:var(--ink-600)">
+        <i class="bi bi-emoji-frown me-2"></i>Belum ada paket yang cocok dengan filter ini. Coba ubah pilihan durasi atau harga.
+      </p>
 
+      <div class="text-center mt-5">
+        <a href="paket-umrah.html" class="btn-outline-emerald d-inline-flex align-items-center gap-2"><i class="bi bi-grid-3x3-gap"></i>Lihat Semua Paket Umrah</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Jadwal Keberangkatan -->
+  <section id="jadwal" class="section">
+    <div class="container">
+      <div class="row g-5">
+        <div class="col-lg-5">
+          <span class="eyebrow">Jadwal Terdekat</span>
+          <h2 style="font-size:clamp(1.7rem,2.6vw,2.2rem); margin:.5rem 0 1rem;">Jadwal Keberangkatan Umrah</h2>
+          <p style="color:var(--ink-600)">Kuota setiap jadwal terbatas menyesuaikan kapasitas hotel dan penerbangan. Amankan tempat lebih awal, terutama menjelang musim liburan dan Ramadan.</p>
+          <a href="kontak.html" class="btn-outline-emerald d-inline-flex align-items-center gap-2"><i class="bi bi-calendar-plus"></i>Tanyakan Jadwal Lain</a>
+        </div>
+        <div class="col-lg-7">
+
+          <div class="schedule-row">
+            <div class="schedule-date">
+              <div class="date-box">14<span>SEP</span></div>
+              <div>Umrah Reguler 9 Hari<div style="font-weight:400; color:var(--ink-600); font-size:.82rem;">Berangkat dari Jakarta (CGK)</div></div>
+            </div>
+            <span class="seat-tag open">Kuota Tersedia</span>
+          </div>
+
+          <div class="schedule-row">
+            <div class="schedule-date">
+              <div class="date-box">02<span>OKT</span></div>
+              <div>Umrah Plus Turki 14 Hari<div style="font-weight:400; color:var(--ink-600); font-size:.82rem;">Berangkat dari Jakarta (CGK)</div></div>
+            </div>
+            <span class="seat-tag limited">Sisa 6 Seat</span>
+          </div>
+
+          <div class="schedule-row">
+            <div class="schedule-date">
+              <div class="date-box">20<span>OKT</span></div>
+              <div>Umrah Reguler 12 Hari<div style="font-weight:400; color:var(--ink-600); font-size:.82rem;">Berangkat dari Surabaya (SUB)</div></div>
+            </div>
+            <span class="seat-tag open">Kuota Tersedia</span>
+          </div>
+
+          <div class="schedule-row">
+            <div class="schedule-date">
+              <div class="date-box">08<span>NOV</span></div>
+              <div>Umrah Plus Dubai 14 Hari<div style="font-weight:400; color:var(--ink-600); font-size:.82rem;">Berangkat dari Jakarta (CGK)</div></div>
+            </div>
+            <span class="seat-tag limited">Sisa 3 Seat</span>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="star-divider"></div>
+
+  <!-- Testimoni -->
+  <section id="testimoni" class="section section-dark">
+    <div class="container">
+      <div class="section-title mx-auto text-center">
+        <span class="eyebrow justify-content-center">Testimoni Jamaah</span>
+        <h2>Kisah Mereka yang Sudah Berangkat</h2>
+        <p class="mx-auto">Kepercayaan jamaah adalah amanah yang kami jaga di setiap keberangkatan.</p>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-lg-4">
+          <div class="review-card">
+            <i class="bi bi-quote quote"></i>
+            <p>"Bimbingan manasiknya sangat jelas, jadi saat di Tanah Suci saya lebih tenang menjalankan setiap rukun umrah."</p>
+            <div class="review-person">
+              <img src="https://picsum.photos/seed/jamaah-ahmad/100/100" alt="">
+              <div><h6>Dr. Ahmad Fauzi</h6><span>Umrah Reguler 12 Hari</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-4">
+          <div class="review-card">
+            <i class="bi bi-quote quote"></i>
+            <p>"Hotelnya benar-benar dekat, jalan kaki ke Masjid Nabawi cuma beberapa menit. Sangat membantu ibunda saya yang lansia."</p>
+            <div class="review-person">
+              <img src="https://picsum.photos/seed/jamaah-siti/100/100" alt="">
+              <div><h6>Siti Rahma & Keluarga</h6><span>Umrah Reguler 9 Hari</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-4">
+          <div class="review-card">
+            <i class="bi bi-quote quote"></i>
+            <p>"Paket Plus Dubai worth it! Ibadah lancar, city tour-nya juga rapi terjadwal. Admin fast response terus."</p>
+            <div class="review-person">
+              <img src="https://picsum.photos/seed/jamaah-hendra/100/100" alt="">
+              <div><h6>Hendra Wijaya</h6><span>Umrah Plus Dubai 14 Hari</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Booking / Kontak -->
+  <section id="kontak" class="section" style="background:var(--ivory-100)">
+    <div class="container">
+      <div class="row g-5">
+        <div class="col-lg-7">
+          <div class="section-title">
+            <span class="eyebrow">Daftar Sekarang</span>
+            <h2>Amankan Jadwal Umrah Anda</h2>
+            <p>Isi form berikut, tim kami akan menghubungi Anda dalam 1x24 jam untuk konfirmasi jadwal dan pembayaran.</p>
+          </div>
+          <div class="booking-panel">
+            <form id="bookingForm">
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <label class="form-label">Nama Lengkap</label>
+                  <input type="text" class="form-control" placeholder="Nama sesuai KTP/Paspor" required>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">No. WhatsApp</label>
+                  <input type="tel" class="form-control" placeholder="08xx xxxx xxxx" required>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">Paket yang Diminati</label>
+                  <select class="form-select">
+                    <option>Umrah Reguler 9 Hari</option>
+                    <option>Umrah Reguler 12 Hari</option>
+                    <option>Umrah Plus Dubai 14 Hari</option>
+                    <option>Umrah Plus Turki 14 Hari</option>
+                    <option>Umrah Plus Al-Aqsa 12 Hari</option>
+                    <option>Belum yakin, minta rekomendasi</option>
+                  </select>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">Jumlah Jamaah</label>
+                  <input type="number" class="form-control" min="1" value="1">
+                </div>
+                <div class="col-12">
+                  <label class="form-label">Perkiraan Bulan Keberangkatan</label>
+                  <input type="month" class="form-control">
+                </div>
+                <div class="col-12">
+                  <label class="form-label">Pesan Tambahan (opsional)</label>
+                  <textarea class="form-control" rows="3" placeholder="Contoh: berangkat sekeluarga, ada jamaah lansia, dll."></textarea>
+                </div>
+                <div class="col-12">
+                  <button type="submit" class="btn btn-gold w-100 py-2">Kirim Pendaftaran</button>
+                </div>
+              </div>
+            </form>
+
+            <div class="form-success d-none" id="bookingFormSuccess" style="text-align:center; padding:2.4rem 1rem;">
+              <div style="width:64px; height:64px; border-radius:50%; background:var(--ivory-100); color:var(--emerald-800); display:flex; align-items:center; justify-content:center; font-size:2rem; margin:0 auto 1.2rem;"><i class="bi bi-check-lg"></i></div>
+              <h4 style="font-size:1.15rem; margin-bottom:.6rem;">Terima kasih!</h4>
+              <p style="color:var(--ink-600); font-size:.9rem; margin-bottom:1.4rem;">Pertanyaan/pendaftaran Anda sedang disampaikan ke admin. Tim kami akan menghubungi Anda melalui WhatsApp dalam 1x24 jam.</p>
+              <button type="button" class="btn-outline-emerald" id="bookingFormReset"><i class="bi bi-arrow-counterclockwise me-2"></i>Isi Form Lain</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-5">
+          <div class="contact-side p-4 p-lg-5 rounded-4 h-100" style="background:var(--emerald-950)">
+            <span class="eyebrow" style="color:var(--gold-400)">Butuh Jawaban Cepat?</span>
+            <h3 class="mt-2 mb-3" style="color:#fff; font-size:1.5rem;">Chat Langsung dengan Admin Kami</h3>
+            <p style="color:rgba(250,247,239,.75); font-size:.92rem;">Tanyakan sisa kuota, simulasi cicilan, atau perbandingan paket,  admin kami siap membantu tanpa perlu menunggu form diproses.</p>
+            <a href="https://wa.me/628123456789" target="_blank" class="wa-btn"><i class="bi bi-whatsapp fs-5"></i>Chat via WhatsApp</a>
+
+            <hr style="border-color:rgba(250,247,239,.15); margin:2rem 0;">
+
+            <div class="contact-item">
+              <i class="bi bi-geo-alt-fill"></i>
+              <div><strong>Kantor Pusat</strong><span>Jl. Tegalsari Kidul No. 123, Banyuwangi 68484</span></div>
+            </div>
+            <div class="contact-item">
+              <i class="bi bi-envelope-fill"></i>
+              <div><strong>Email</strong><span>halo@rihlahumrah.id</span></div>
+            </div>
+            <div class="contact-item">
+              <i class="bi bi-clock-fill"></i>
+              <div><strong>Jam Layanan</strong><span>Senin–Sabtu, 08.00–20.00 WIB</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-4 col-md-6">
+          <div class="brand-mark" style="color:#fff;">
+            Rihlah Umrah
+          </div>
+          <p class="mt-3" style="font-size:.9rem;">Penyelenggara Perjalanan Ibadah Umrah resmi (PPIU),  melayani jamaah dengan bimbingan penuh dari persiapan hingga pulang ke Tanah Air.</p>
+          <div class="social-links mt-3">
+            <a href="#"><i class="bi bi-instagram"></i></a>
+            <a href="#"><i class="bi bi-facebook"></i></a>
+            <a href="#"><i class="bi bi-youtube"></i></a>
+            <a href="#"><i class="bi bi-whatsapp"></i></a>
+          </div>
+        </div>
+        <div class="col-lg-2 col-md-6">
+          <h5>Navigasi</h5>
+          <div class="d-flex flex-column gap-2">
+            <a href="index.html">Beranda</a>
+            <a href="paket-umrah.html">Paket Umrah</a>
+            <a href="galeri.html">Galeri</a>
+            <a href="blog.html">Blog</a>
+            <a href="syarat-faq.html">Syarat & FAQ</a>
+            <a href="kontak.html">Kontak</a>
+          </div>
+        </div>
+        <div class="col-lg-3 col-md-6">
+          <h5>Paket Populer</h5>
+          <div class="d-flex flex-column gap-2">
+            <a href="#paket">Umrah Reguler 9 Hari</a>
+            <a href="#paket">Umrah Reguler 12 Hari</a>
+            <a href="#paket">Umrah Plus Dubai</a>
+            <a href="#paket">Umrah Plus Turki</a>
+          </div>
+        </div>
+        <div class="col-lg-3 col-md-6">
+          <h5>Kontak</h5>
+          <p style="font-size:.9rem;"><i class="bi bi-geo-alt me-2"></i>Jl. Tegalsari Kidul No. 123, Banyuwangi</p>
+          <p style="font-size:.9rem;"><i class="bi bi-telephone me-2"></i>+62 878 6550 3625</p>
+          <p style="font-size:.9rem;"><i class="bi bi-envelope me-2"></i>purwoasriofficial@gmail.com</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        © 2026 Rihlah Umrah. Seluruh hak cipta dilindungi. Izin PPIU Kemenag RI No. 551/2019.
+      </div>
+    </div>
   </footer>
 
-  <!-- Scroll Top -->
-  <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><i
-      class="bi bi-arrow-up-short"></i></a>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    (function(){
+      const state = { jenis:'semua', durasi:'semua', harga:'semua' };
+      const groups = ['jenis','durasi','harga'];
 
-  <!-- Preloader -->
-  <div id="preloader"></div>
+      groups.forEach(g=>{
+        document.querySelectorAll(`.chip[data-filter-type="${g}"]`).forEach(chip=>{
+          chip.addEventListener('click', ()=>{
+            document.querySelectorAll(`.chip[data-filter-type="${g}"]`).forEach(c=>c.classList.remove('active'));
+            chip.classList.add('active');
+            state[g] = chip.dataset.value;
+            applyFilter();
+          });
+        });
+      });
 
-  <!-- Vendor JS Files -->
-  <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
-  <script src="assets/vendor/php-email-form/validate.js"></script>
-  <script src="assets/vendor/aos/aos.js"></script>
-  <script src="assets/vendor/swiper/swiper-bundle.min.js"></script>
-  <script src="assets/vendor/purecounter/purecounter_vanilla.js"></script>
-  <script src="assets/vendor/imagesloaded/imagesloaded.pkgd.min.js"></script>
-  <script src="assets/vendor/isotope-layout/isotope.pkgd.min.js"></script>
-  <script src="assets/vendor/glightbox/js/glightbox.min.js"></script>
+      function applyFilter(){
+        const items = document.querySelectorAll('.pkg-item');
+        let visibleCount = 0;
+        items.forEach(item=>{
+          const matchJenis = state.jenis === 'semua' || item.dataset.jenis === state.jenis;
+          const matchDurasi = state.durasi === 'semua' || item.dataset.durasi === state.durasi;
+          const matchHarga = state.harga === 'semua' || item.dataset.harga === state.harga;
+          const visible = matchJenis && matchDurasi && matchHarga;
+          item.style.display = visible ? '' : 'none';
+          if(visible) visibleCount++;
+        });
+        document.getElementById('pkgEmpty').classList.toggle('d-none', visibleCount !== 0);
+      }
+    })();
 
-  <!-- Main JS File -->
-  <script src="assets/js/main.js"></script>
+    (function(){
+      const form = document.getElementById('bookingForm');
+      const successBox = document.getElementById('bookingFormSuccess');
+      const resetBtn = document.getElementById('bookingFormReset');
+      if(!form) return;
 
+      form.addEventListener('submit', function(e){
+        e.preventDefault();
+        if(!form.checkValidity()){
+          form.reportValidity();
+          return;
+        }
+        form.classList.add('d-none');
+        successBox.classList.remove('d-none');
+        successBox.scrollIntoView({ behavior:'smooth', block:'center' });
+      });
+
+      resetBtn.addEventListener('click', function(){
+        form.reset();
+        successBox.classList.add('d-none');
+        form.classList.remove('d-none');
+      });
+    })();
+  </script>
 </body>
-
 </html>

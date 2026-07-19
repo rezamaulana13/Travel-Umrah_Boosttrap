@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>Galeri — Rihlah Umrah</title>
+  <meta name="description" content="Dokumentasi foto keberangkatan jamaah Rihlah Umrah,  momen ibadah di Masjidil Haram, Masjid Nabawi, dan destinasi Umrah Plus.">
+
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@400;500;600;700&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+  <style>
+    :root{
+      --emerald-950:#0A2E22; --emerald-900:#0E3B2C; --emerald-800:#145C3F; --emerald-700:#1B7A52;
+      --gold-500:#C9A227; --gold-400:#DFC35C; --ivory-50:#FAF7EF; --ivory-100:#F2ECDC;
+      --clay-600:#A65A34; --ink-900:#1C2420; --ink-600:#4B564F;
+      --font-display:'Reem Kufi', sans-serif; --font-body:'Plus Jakarta Sans', sans-serif;
+    }
+    *{ box-sizing:border-box; }
+    body{ font-family:var(--font-body); color:var(--ink-900); background:var(--ivory-50); -webkit-font-smoothing:antialiased; }
+    h1,h2,h3,h4,.font-display{ font-family:var(--font-display); letter-spacing:.01em; }
+    a{ text-decoration:none; }
+
+    .eyebrow{ font-family:var(--font-body); font-weight:700; font-size:.72rem; letter-spacing:.18em; text-transform:uppercase; color:var(--gold-500); display:inline-flex; align-items:center; gap:.5rem; }
+    .eyebrow::before{ content:""; width:22px; height:1px; background:var(--gold-500); display:inline-block; }
+
+    .topbar{ background:var(--emerald-950); color:var(--ivory-100); font-size:.82rem; padding:.4rem 0; }
+    .topbar a{ color:var(--ivory-100); opacity:.85; }
+    .topbar a:hover{ opacity:1; color:var(--gold-400); }
+    .navbar-rihlah{ background:var(--ivory-50); padding:.9rem 0; border-bottom:1px solid rgba(10,46,34,.08); }
+    .navbar-rihlah .brand-mark{ display:flex; align-items:center; gap:.55rem; font-family:var(--font-display); font-size:1.5rem; color:var(--emerald-950); }
+    .navbar-rihlah .nav-link{ color:var(--ink-900); font-weight:600; font-size:.95rem; margin:0 .7rem; }
+    .navbar-rihlah .nav-link.active, .navbar-rihlah .nav-link:hover{ color:var(--emerald-800); }
+    .btn-gold{ background:var(--gold-500); border:1px solid var(--gold-500); color:var(--emerald-950); font-weight:700; padding:.6rem 1.3rem; border-radius:6px; transition:.2s; }
+    .btn-gold:hover{ background:var(--gold-400); color:var(--emerald-950); }
+    .btn-outline-emerald{ border:1px solid var(--emerald-800); color:var(--emerald-900); font-weight:700; padding:.6rem 1.3rem; border-radius:6px; transition:.2s; }
+    .btn-outline-emerald:hover{ background:var(--emerald-900); color:#fff; }
+
+    .page-banner{ background:radial-gradient(120% 160% at 85% 0%, var(--emerald-800) 0%, var(--emerald-950) 55%); color:var(--ivory-50); position:relative; overflow:hidden; padding:3.6rem 0 3rem; }
+    .page-banner::before{ content:""; position:absolute; inset:0; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%23DFC35C' stroke-width='0.6' opacity='0.12'%3E%3Cpath d='M60 6l10 20-10 20-10-20z'/%3E%3Cpath d='M6 60l20-10 20 10-20 10z'/%3E%3Cpath d='M114 60l-20-10-20 10 20 10z'/%3E%3Cpath d='M60 114l10-20-10-20-10 20z'/%3E%3C/g%3E%3C/svg%3E"); background-size:220px; pointer-events:none; }
+    .page-banner .breadcrumb{ position:relative; z-index:2; font-size:.85rem; }
+    .page-banner .breadcrumb a{ color:rgba(250,247,239,.7); }
+    .page-banner .breadcrumb a:hover{ color:var(--gold-400); }
+    .page-banner .breadcrumb .active{ color:var(--gold-400); }
+    .page-banner h1{ position:relative; z-index:2; font-size:clamp(2rem,3.4vw,2.7rem); margin:.6rem 0 .7rem; }
+    .page-banner p{ position:relative; z-index:2; color:rgba(250,247,239,.8); max-width:600px; }
+
+    .section{ padding:3.6rem 0; }
+
+    .filter-bar{ background:#fff; border:1px solid rgba(10,46,34,.1); border-radius:16px; padding:1.2rem 1.4rem; margin-bottom:2.2rem; box-shadow:0 20px 45px -30px rgba(10,46,34,.35); display:flex; flex-wrap:wrap; gap:.4rem; }
+    .chip{ border:1px solid rgba(10,46,34,.18); background:#fff; color:var(--ink-900); border-radius:999px; padding:.4rem 1rem; font-size:.85rem; font-weight:600; cursor:pointer; transition:.15s; }
+    .chip:hover{ border-color:var(--emerald-700); }
+    .chip.active{ background:var(--emerald-900); border-color:var(--emerald-900); color:#fff; }
+
+    /* Masonry-ish grid */
+    .gallery-grid{ column-count:3; column-gap:1rem; }
+    .gallery-item{ break-inside:avoid; margin-bottom:1rem; position:relative; border-radius:14px; overflow:hidden; cursor:pointer; }
+    .gallery-item img{ width:100%; display:block; transition:.3s; }
+    .gallery-item:hover img{ transform:scale(1.04); }
+    .gallery-item .cap{
+      position:absolute; left:0; right:0; bottom:0; padding:1rem .9rem .8rem;
+      background:linear-gradient(to top, rgba(10,46,34,.85), transparent);
+      color:#fff; font-size:.82rem; font-weight:700; opacity:0; transition:.25s;
+    }
+    .gallery-item:hover .cap{ opacity:1; }
+
+    @media (max-width:991px){ .gallery-grid{ column-count:2; } }
+    @media (max-width:575px){ .gallery-grid{ column-count:1; } }
+
+    /* Lightbox */
+    .lightbox-overlay{
+      display:none; position:fixed; inset:0; background:rgba(10,46,34,.92); z-index:1050;
+      align-items:center; justify-content:center; padding:2rem;
+    }
+    .lightbox-overlay.active{ display:flex; }
+    .lightbox-overlay img{ max-width:90vw; max-height:85vh; border-radius:10px; box-shadow:0 30px 60px rgba(0,0,0,.5); }
+    .lightbox-close{
+      position:absolute; top:1.5rem; right:1.8rem; color:#fff; font-size:2rem; cursor:pointer;
+      background:none; border:none;
+    }
+    .lightbox-cap{ position:absolute; bottom:2rem; left:0; right:0; text-align:center; color:var(--ivory-100); font-size:.9rem; }
+
+    .cta-band{ background:var(--emerald-950); color:var(--ivory-50); border-radius:24px; padding:3rem; position:relative; overflow:hidden; text-align:center; }
+    .cta-band::before{ content:""; position:absolute; inset:0; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%23DFC35C' stroke-width='0.6' opacity='0.12'%3E%3Cpath d='M60 6l10 20-10 20-10-20z'/%3E%3Cpath d='M6 60l20-10 20 10-20 10z'/%3E%3Cpath d='M114 60l-20-10-20 10 20 10z'/%3E%3Cpath d='M60 114l10-20-10-20-10 20z'/%3E%3C/g%3E%3C/svg%3E"); background-size:200px; pointer-events:none; }
+    .cta-band *{ position:relative; z-index:2; }
+    .cta-band h2{ font-size:clamp(1.6rem,2.6vw,2.2rem); margin-bottom:.8rem; }
+    .cta-band p{ color:rgba(250,247,239,.8); max-width:520px; margin:0 auto 1.6rem; }
+
+    footer.site-footer{ background:var(--emerald-950); color:rgba(250,247,239,.75); padding:3.5rem 0 1.5rem; }
+    footer.site-footer h5{ color:#fff; font-family:var(--font-display); margin-bottom:1rem; }
+    footer.site-footer a{ color:rgba(250,247,239,.75); }
+    footer.site-footer a:hover{ color:var(--gold-400); }
+    footer.site-footer .social-links a{ width:36px; height:36px; border-radius:50%; border:1px solid rgba(250,247,239,.25); display:inline-flex; align-items:center; justify-content:center; margin-right:.5rem; }
+    .footer-bottom{ border-top:1px solid rgba(250,247,239,.12); margin-top:2.5rem; padding-top:1.3rem; font-size:.82rem; text-align:center; }
+  </style>
+</head>
+
+<body>
+
+  <div class="topbar">
+    <div class="container d-flex justify-content-between align-items-center flex-wrap gap-2">
+      <div class="d-flex gap-3">
+        <a href="tel:+6287865503625"><i class="bi bi-telephone-fill me-1"></i>+62 878 6550 3625</a>
+        <a href="mailto:purwoasriofficial@gmail.com" class="d-none d-md-inline"><i class="bi bi-envelope-fill me-1"></i>purwoasriofficial@gmail.com</a>
+      </div>
+      <div class="d-flex align-items-center gap-3">
+        <span class="d-none d-sm-inline"><i class="bi bi-patch-check-fill me-1" style="color:var(--gold-400)"></i>Izin Resmi PPIU Kemenag No. 551/2019</span>
+        <a href="https://wa.me/6287865503625" target="_blank"><i class="bi bi-whatsapp me-1"></i>Chat Admin</a>
+      </div>
+    </div>
+  </div>
+
+  <nav class="navbar navbar-expand-lg navbar-rihlah sticky-top">
+    <div class="container">
+      <a href="index.html" class="brand-mark">
+        Rihlah <span style="color:var(--gold-500)">Umrah</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMain"><span class="navbar-toggler-icon"></span></button>
+      <div class="collapse navbar-collapse" id="navMain">
+        <ul class="navbar-nav ms-auto align-items-lg-center">
+          <li class="nav-item"><a class="nav-link" href="index.html#beranda">Beranda</a></li>
+          <li class="nav-item"><a class="nav-link" href="tentang-kami.html">Tentang Kami</a></li>
+          <li class="nav-item"><a class="nav-link" href="paket-umrah.html">Paket Umrah</a></li>
+          <li class="nav-item"><a class="nav-link active" href="galeri.html">Galeri</a></li>
+          <li class="nav-item"><a class="nav-link" href="blog.html">Blog</a></li>
+          <li class="nav-item"><a class="nav-link" href="syarat-faq.html">Syarat & FAQ</a></li>
+          <li class="nav-item"><a class="nav-link" href="kontak.html">Kontak</a></li>
+          <li class="nav-item ms-lg-2 mt-2 mt-lg-0"><a class="btn btn-gold" href="daftar.html"></i>Daftar Sekarang</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <section class="page-banner">
+    <div class="container">
+      <nav class="breadcrumb mb-0"><a href="index.html">Beranda</a> <span class="mx-1">/</span> <span class="active">Galeri</span></nav>
+      <h1>Galeri Perjalanan Jamaah</h1>
+      <p>Momen-momen ibadah dan kebersamaan jamaah yang telah berangkat bersama Rihlah Umrah,  dari Masjidil Haram hingga destinasi Umrah Plus.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+
+      <div class="filter-bar" id="galFilter">
+        <span class="chip active" data-cat="semua">Semua</span>
+        <span class="chip" data-cat="haram">Masjidil Haram</span>
+        <span class="chip" data-cat="nabawi">Masjid Nabawi</span>
+        <span class="chip" data-cat="plus">Umrah Plus</span>
+        <span class="chip" data-cat="jamaah">Kebersamaan Jamaah</span>
+      </div>
+
+      <div class="gallery-grid" id="galGrid">
+
+        <div class="gallery-item" data-cat="haram"><img src="https://picsum.photos/seed/gal-haram-1/500/650" alt="Jamaah di Masjidil Haram" data-cap="Tawaf bersama rombongan, Desember 2025"><div class="cap">Tawaf bersama rombongan, Desember 2025</div></div>
+        <div class="gallery-item" data-cat="nabawi"><img src="https://picsum.photos/seed/gal-nabawi-1/500/400" alt="Jamaah di Masjid Nabawi" data-cap="Salat Arbain di Masjid Nabawi"><div class="cap">Salat Arbain di Masjid Nabawi</div></div>
+        <div class="gallery-item" data-cat="jamaah"><img src="https://picsum.photos/seed/gal-jamaah-1/500/500" alt="Kebersamaan jamaah" data-cap="Sesi manasik sebelum berangkat"><div class="cap">Sesi manasik sebelum berangkat</div></div>
+        <div class="gallery-item" data-cat="plus"><img src="https://picsum.photos/seed/gal-dubai-1/500/650" alt="Umrah Plus Dubai" data-cap="City tour Dubai, rombongan Januari 2026"><div class="cap">City tour Dubai, rombongan Januari 2026</div></div>
+        <div class="gallery-item" data-cat="haram"><img src="https://picsum.photos/seed/gal-haram-2/500/400" alt="Suasana Masjidil Haram malam hari" data-cap="Suasana malam di Masjidil Haram"><div class="cap">Suasana malam di Masjidil Haram</div></div>
+        <div class="gallery-item" data-cat="nabawi"><img src="https://picsum.photos/seed/gal-nabawi-2/500/650" alt="Ziarah Raudhah" data-cap="Antrean menuju Raudhah"><div class="cap">Antrean menuju Raudhah</div></div>
+        <div class="gallery-item" data-cat="jamaah"><img src="https://picsum.photos/seed/gal-jamaah-2/500/400" alt="Foto bersama tour leader" data-cap="Foto bersama tim pembimbing"><div class="cap">Foto bersama tim pembimbing</div></div>
+        <div class="gallery-item" data-cat="plus"><img src="https://picsum.photos/seed/gal-turki-1/500/500" alt="Umrah Plus Turki" data-cap="Napak tilas jejak Islam di Istanbul"><div class="cap">Napak tilas jejak Islam di Istanbul</div></div>
+        <div class="gallery-item" data-cat="haram"><img src="https://picsum.photos/seed/gal-haram-3/500/500" alt="Sujud di Masjidil Haram" data-cap="Momen sujud syukur jamaah"><div class="cap">Momen sujud syukur jamaah</div></div>
+        <div class="gallery-item" data-cat="jamaah"><img src="https://picsum.photos/seed/gal-jamaah-3/500/650" alt="Keberangkatan dari bandara" data-cap="Pelepasan jamaah di bandara"><div class="cap">Pelepasan jamaah di bandara</div></div>
+        <div class="gallery-item" data-cat="nabawi"><img src="https://picsum.photos/seed/gal-nabawi-3/500/400" alt="Kebun Kurma Madinah" data-cap="Kunjungan ke Kebun Kurma Madinah"><div class="cap">Kunjungan ke Kebun Kurma Madinah</div></div>
+        <div class="gallery-item" data-cat="plus"><img src="https://picsum.photos/seed/gal-aqsa-1/500/500" alt="Umrah Plus Al-Aqsa" data-cap="Ziarah Masjid Al-Aqsa"><div class="cap">Ziarah Masjid Al-Aqsa</div></div>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="section pt-0">
+    <div class="container">
+      <div class="cta-band">
+        <span class="eyebrow" style="color:var(--gold-400); justify-content:center;">Ingin Jadi Bagian dari Galeri Ini?</span>
+        <h2 class="mt-2">Mulai Persiapan Umrah Anda Sekarang</h2>
+        <p>Setiap foto di sini punya cerita jamaah yang memulainya dari satu langkah kecil: mendaftar.</p>
+        <div class="d-flex justify-content-center flex-wrap gap-3">
+          <a href="paket-umrah.html" class="btn-gold"></i>Lihat Paket Umrah</a>
+          <a href="https://wa.me/6287865503625" target="_blank" class="btn-outline-emerald" style="color:var(--ivory-50); border-color:rgba(250,247,239,.5)"><i class="bi bi-whatsapp me-2"></i>Chat Admin</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-4 col-md-6">
+          <div style="color:#fff; display:flex; align-items:center; gap:.55rem; font-family:var(--font-display); font-size:1.4rem;">
+            Rihlah Umrah
+          </div>
+          <p class="mt-3" style="font-size:.9rem;">Penyelenggara Perjalanan Ibadah Umrah resmi (PPIU),  melayani jamaah dengan bimbingan penuh dari persiapan hingga pulang ke Tanah Air.</p>
+          <div class="social-links mt-3">
+            <a href="#"><i class="bi bi-instagram"></i></a>
+            <a href="#"><i class="bi bi-facebook"></i></a>
+            <a href="#"><i class="bi bi-youtube"></i></a>
+            <a href="#"><i class="bi bi-whatsapp"></i></a>
+          </div>
+        </div>
+        <div class="col-lg-2 col-md-6">
+          <h5>Navigasi</h5>
+          <div class="d-flex flex-column gap-2">
+            <a href="index.html">Beranda</a>
+            <a href="tentang-kami.html">Tentang Kami</a>
+            <a href="paket-umrah.html">Paket Umrah</a>
+            <a href="galeri.html">Galeri</a>
+            <a href="blog.html">Blog</a>
+            <a href="syarat-faq.html">Syarat & FAQ</a>
+            <a href="kontak.html">Kontak</a>
+          </div>
+        </div>
+        <div class="col-lg-3 col-md-6">
+          <h5>Paket Populer</h5>
+          <div class="d-flex flex-column gap-2">
+            <a href="paket-umrah.html">Umrah Reguler 9 Hari</a>
+            <a href="detail-paket.html">Umrah Reguler 12 Hari</a>
+            <a href="paket-umrah.html">Umrah Plus Dubai</a>
+            <a href="paket-umrah.html">Umrah Plus Turki</a>
+          </div>
+        </div>
+        <div class="col-lg-3 col-md-6">
+          <h5>Kontak</h5>
+          <p style="font-size:.9rem;"><i class="bi bi-geo-alt me-2"></i>Jl. Tegalsari Kidul No. 123, Banyuwangi</p>
+          <p style="font-size:.9rem;"><i class="bi bi-telephone me-2"></i>+62 878 6550 3625</p>
+          <p style="font-size:.9rem;"><i class="bi bi-envelope me-2"></i>purwoasriofficial@gmail.com</p>
+        </div>
+      </div>
+      <div class="footer-bottom">© 2026 Rihlah Umrah. Seluruh hak cipta dilindungi. Izin PPIU Kemenag RI No. 551/2019.</div>
+    </div>
+  </footer>
+
+  <!-- Lightbox -->
+  <div class="lightbox-overlay" id="lightbox">
+    <button class="lightbox-close" id="lightboxClose">&times;</button>
+    <img id="lightboxImg" src="" alt="">
+    <div class="lightbox-cap" id="lightboxCap"></div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // Filter
+    document.querySelectorAll('#galFilter .chip').forEach(chip=>{
+      chip.addEventListener('click', ()=>{
+        document.querySelectorAll('#galFilter .chip').forEach(c=>c.classList.remove('active'));
+        chip.classList.add('active');
+        const cat = chip.dataset.cat;
+        document.querySelectorAll('.gallery-item').forEach(item=>{
+          item.style.display = (cat === 'semua' || item.dataset.cat === cat) ? '' : 'none';
+        });
+      });
+    });
+
+    // Lightbox
+    const overlay = document.getElementById('lightbox');
+    const overlayImg = document.getElementById('lightboxImg');
+    const overlayCap = document.getElementById('lightboxCap');
+    document.querySelectorAll('.gallery-item img').forEach(img=>{
+      img.addEventListener('click', ()=>{
+        overlayImg.src = img.src;
+        overlayCap.textContent = img.dataset.cap || '';
+        overlay.classList.add('active');
+      });
+    });
+    document.getElementById('lightboxClose').addEventListener('click', ()=> overlay.classList.remove('active'));
+    overlay.addEventListener('click', (e)=>{ if(e.target === overlay) overlay.classList.remove('active'); });
+  </script>
+</body>
+</html>
