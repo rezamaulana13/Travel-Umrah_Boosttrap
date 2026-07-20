@@ -26,9 +26,6 @@
     h1,h2,h3,h4,.font-display{ font-family:var(--font-display); letter-spacing:.01em; }
     a{ text-decoration:none; }
 
-    .eyebrow{ font-family:var(--font-body); font-weight:700; font-size:.72rem; letter-spacing:.18em; text-transform:uppercase; color:var(--gold-500); display:inline-flex; align-items:center; gap:.5rem; }
-    .eyebrow::before{ content:""; width:22px; height:1px; background:var(--gold-500); display:inline-block; }
-
     .topbar{ background:var(--emerald-950); color:var(--ivory-100); font-size:.82rem; padding:.4rem 0; }
     .topbar a{ color:var(--ivory-100); opacity:.85; }
     .topbar a:hover{ opacity:1; color:var(--gold-400); }
@@ -52,34 +49,35 @@
 
     .section{ padding:3.6rem 0; }
 
-    /* Featured article */
     .featured-article{ background:#fff; border-radius:20px; overflow:hidden; border:1px solid rgba(10,46,34,.08); display:flex; flex-wrap:wrap; margin-bottom:2.6rem; box-shadow:0 25px 55px -35px rgba(10,46,34,.4); }
     .featured-article .fa-img{ flex:1 1 420px; min-height:280px; }
     .featured-article .fa-img img{ width:100%; height:100%; object-fit:cover; display:block; }
     .featured-article .fa-body{ flex:1 1 360px; padding:2rem; display:flex; flex-direction:column; justify-content:center; }
     .cat-tag{ display:inline-block; font-size:.72rem; font-weight:700; background:var(--ivory-100); color:var(--emerald-800); padding:.3rem .8rem; border-radius:999px; margin-bottom:.9rem; text-transform:uppercase; letter-spacing:.03em; width:fit-content; }
     .featured-article h2{ font-size:1.5rem; margin-bottom:.8rem; }
+    .featured-article h2 a{ color:var(--ink-900); }
+    .featured-article h2 a:hover{ color:var(--emerald-800); }
     .featured-article p.excerpt{ color:var(--ink-600); font-size:.95rem; margin-bottom:1.2rem; }
     .post-meta{ display:flex; gap:1.2rem; font-size:.8rem; color:var(--ink-600); }
     .post-meta span{ display:flex; align-items:center; gap:.4rem; }
 
-    /* Filter */
     .filter-bar{ display:flex; flex-wrap:wrap; gap:.5rem; margin-bottom:2.2rem; }
     .chip{ border:1px solid rgba(10,46,34,.18); background:#fff; color:var(--ink-900); border-radius:999px; padding:.4rem 1rem; font-size:.85rem; font-weight:600; cursor:pointer; transition:.15s; }
     .chip:hover{ border-color:var(--emerald-700); }
     .chip.active{ background:var(--emerald-900); border-color:var(--emerald-900); color:#fff; }
 
-    /* Article cards */
     .article-card{ background:#fff; border-radius:16px; overflow:hidden; border:1px solid rgba(10,46,34,.08); height:100%; display:flex; flex-direction:column; transition:.25s; }
     .article-card:hover{ transform:translateY(-5px); box-shadow:0 25px 50px -25px rgba(10,46,34,.3); }
     .article-card .art-img{ aspect-ratio:16/10; overflow:hidden; }
     .article-card .art-img img{ width:100%; height:100%; object-fit:cover; }
     .article-card .art-body{ padding:1.3rem; display:flex; flex-direction:column; flex:1; }
     .article-card h5{ font-size:1.02rem; margin:.3rem 0 .6rem; line-height:1.35; }
+    .article-card h5 a{ color:var(--ink-900); }
+    .article-card h5 a:hover{ color:var(--emerald-800); }
     .article-card p{ color:var(--ink-600); font-size:.87rem; margin-bottom:1rem; flex:1; }
     .article-card .read-more{ font-size:.85rem; font-weight:700; color:var(--emerald-800); display:inline-flex; align-items:center; gap:.3rem; }
+    .article-card .read-more:hover{ color:var(--gold-500); gap:.6rem; }
 
-    /* Newsletter */
     .newsletter-box{ background:var(--emerald-950); color:var(--ivory-50); border-radius:20px; padding:2.4rem; display:flex; flex-wrap:wrap; align-items:center; gap:1.5rem; justify-content:space-between; margin-top:3rem; }
     .newsletter-box h4{ color:#fff; font-size:1.2rem; margin-bottom:.4rem; }
     .newsletter-box p{ color:rgba(250,247,239,.75); font-size:.88rem; margin:0; max-width:380px; }
@@ -118,7 +116,7 @@
       <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMain"><span class="navbar-toggler-icon"></span></button>
       <div class="collapse navbar-collapse" id="navMain">
         <ul class="navbar-nav ms-auto align-items-lg-center">
-          <li class="nav-item"><a class="nav-link" href="index.html#beranda">Beranda</a></li>
+          <li class="nav-item"><a class="nav-link" href="index.html">Beranda</a></li>
           <li class="nav-item"><a class="nav-link" href="tentang-kami.html">Tentang Kami</a></li>
           <li class="nav-item"><a class="nav-link" href="paket-umrah.html">Paket Umrah</a></li>
           <li class="nav-item"><a class="nav-link" href="galeri.html">Galeri</a></li>
@@ -142,20 +140,10 @@
   <section class="section">
     <div class="container">
 
-      <div class="featured-article">
-        <div class="fa-img"><img src="https://picsum.photos/seed/blog-featured/700/500" alt="Checklist Persiapan Umrah Pertama Kali"></div>
-        <div class="fa-body">
-          <span class="cat-tag">Persiapan Umrah</span>
-          <h2>Checklist Lengkap untuk Jamaah yang Berangkat Umrah Pertama Kali</h2>
-          <p class="excerpt">Dari dokumen wajib, barang bawaan, hingga persiapan fisik dan mental,  panduan ini merangkum semua yang perlu disiapkan agar ibadah umrah pertama Anda berjalan lancar.</p>
-          <div class="post-meta">
-            <span><i class="bi bi-calendar3"></i>12 Juli 2026</span>
-            <span><i class="bi bi-clock"></i>6 menit baca</span>
-          </div>
-          <a href="blog-detail.html" class="btn-gold mt-3" style="width:fit-content;">Baca Selengkapnya</a>
-        </div>
-      </div>
+      <!-- Featured Article akan di-render oleh JS -->
+      <div id="featuredContainer"></div>
 
+      <!-- Filter -->
       <div class="filter-bar" id="blogFilter">
         <span class="chip active" data-cat="semua">Semua</span>
         <span class="chip" data-cat="persiapan">Persiapan Umrah</span>
@@ -164,117 +152,8 @@
         <span class="chip" data-cat="cerita">Cerita Jamaah</span>
       </div>
 
-      <div class="row g-4" id="blogGrid">
-
-        <div class="col-md-6 col-lg-4 blog-item" data-cat="manasik">
-          <div class="article-card">
-            <div class="art-img"><img src="https://picsum.photos/seed/blog-doa-talbiyah/400/260" alt="Bacaan Talbiyah dan Maknanya"></div>
-            <div class="art-body">
-              <span class="cat-tag">Doa & Manasik</span>
-              <h5>Bacaan Talbiyah dan Maknanya bagi Jamaah Umrah</h5>
-              <p>Memahami lafal dan makna talbiyah agar setiap ucapan yang dilantunkan sejak ihram lebih meresap di hati.</p>
-              <a href="blog-detail.html" class="read-more">Baca Selengkapnya <i class="bi bi-arrow-right"></i></a>
-            </div>
-          </div>
-        </div>
-
-        <div class="col-md-6 col-lg-4 blog-item" data-cat="tips">
-          <div class="article-card">
-            <div class="art-img"><img src="https://picsum.photos/seed/blog-koper/400/260" alt="Tips Packing Umrah"></div>
-            <div class="art-body">
-              <span class="cat-tag">Tips Perjalanan</span>
-              <h5>Tips Packing Praktis agar Koper Tidak Kelebihan Bagasi</h5>
-              <p>Barang wajib dibawa, barang yang sebaiknya ditinggal, dan cara menata koper agar perjalanan lebih ringkas.</p>
-              <a href="blog-detail.html" class="read-more">Baca Selengkapnya <i class="bi bi-arrow-right"></i></a>
-            </div>
-          </div>
-        </div>
-
-        <div class="col-md-6 col-lg-4 blog-item" data-cat="cerita">
-          <div class="article-card">
-            <div class="art-img"><img src="https://picsum.photos/seed/blog-cerita-lansia/400/260" alt="Cerita Jamaah Lansia"></div>
-            <div class="art-body">
-              <span class="cat-tag">Cerita Jamaah</span>
-              <h5>Kisah Haji Suto, Berangkat Umrah di Usia 72 Tahun</h5>
-              <p>Bagaimana pendampingan penuh dari tim Rihlah Umrah membuat perjalanan ibadah tetap nyaman meski di usia senja.</p>
-              <a href="blog-detail.html" class="read-more">Baca Selengkapnya <i class="bi bi-arrow-right"></i></a>
-            </div>
-          </div>
-        </div>
-
-        <div class="col-md-6 col-lg-4 blog-item" data-cat="persiapan">
-          <div class="article-card">
-            <div class="art-img"><img src="https://picsum.photos/seed/blog-vaksin/400/260" alt="Panduan Vaksin Meningitis"></div>
-            <div class="art-body">
-              <span class="cat-tag">Persiapan Umrah</span>
-              <h5>Panduan Lengkap Vaksin Meningitis untuk Jamaah Umrah</h5>
-              <p>Kapan waktu ideal vaksin, di mana bisa mendapatkannya, dan apa yang perlu disiapkan sebelum suntik.</p>
-              <a href="blog-detail.html" class="read-more">Baca Selengkapnya <i class="bi bi-arrow-right"></i></a>
-            </div>
-          </div>
-        </div>
-
-        <div class="col-md-6 col-lg-4 blog-item" data-cat="manasik">
-          <div class="article-card">
-            <div class="art-img"><img src="https://picsum.photos/seed/blog-tawaf/400/260" alt="Tata Cara Tawaf"></div>
-            <div class="art-body">
-              <span class="cat-tag">Doa & Manasik</span>
-              <h5>Tata Cara Tawaf yang Benar Sesuai Sunnah</h5>
-              <p>Urutan putaran, doa di setiap sudut, dan hal-hal yang membatalkan tawaf yang wajib diketahui jamaah.</p>
-              <a href="blog-detail.html" class="read-more">Baca Selengkapnya <i class="bi bi-arrow-right"></i></a>
-            </div>
-          </div>
-        </div>
-
-        <div class="col-md-6 col-lg-4 blog-item" data-cat="tips">
-          <div class="article-card">
-            <div class="art-img"><img src="https://picsum.photos/seed/blog-cuaca/400/260" alt="Cuaca Mekah dan Madinah"></div>
-            <div class="art-body">
-              <span class="cat-tag">Tips Perjalanan</span>
-              <h5>Menyesuaikan Diri dengan Cuaca Mekah & Madinah</h5>
-              <p>Perbedaan suhu ekstrem siang dan malam, serta cara menjaga kondisi tubuh tetap fit selama beribadah.</p>
-              <a href="blog-detail.html" class="read-more">Baca Selengkapnya <i class="bi bi-arrow-right"></i></a>
-            </div>
-          </div>
-        </div>
-
-        <div class="col-md-6 col-lg-4 blog-item" data-cat="cerita">
-          <div class="article-card">
-            <div class="art-img"><img src="https://picsum.photos/seed/blog-cerita-keluarga/400/260" alt="Cerita Umrah Sekeluarga"></div>
-            <div class="art-body">
-              <span class="cat-tag">Cerita Jamaah</span>
-              <h5>Umrah Sekeluarga: Momen yang Tak Terlupakan</h5>
-              <p>Pengalaman keluarga Pak Bambang membawa tiga generasi berangkat umrah bersama dalam satu rombongan.</p>
-              <a href="blog-detail.html" class="read-more">Baca Selengkapnya <i class="bi bi-arrow-right"></i></a>
-            </div>
-          </div>
-        </div>
-
-        <div class="col-md-6 col-lg-4 blog-item" data-cat="persiapan">
-          <div class="article-card">
-            <div class="art-img"><img src="https://picsum.photos/seed/blog-fisik/400/260" alt="Persiapan Fisik Umrah"></div>
-            <div class="art-body">
-              <span class="cat-tag">Persiapan Umrah</span>
-              <h5>5 Latihan Fisik Ringan Sebelum Berangkat Umrah</h5>
-              <p>Persiapan stamina sederhana agar kuat berjalan kaki dan tawaf tanpa mudah kelelahan di Tanah Suci.</p>
-              <a href="blog-detail.html" class="read-more">Baca Selengkapnya <i class="bi bi-arrow-right"></i></a>
-            </div>
-          </div>
-        </div>
-
-        <div class="col-md-6 col-lg-4 blog-item" data-cat="manasik">
-          <div class="article-card">
-            <div class="art-img"><img src="https://picsum.photos/seed/blog-sai/400/260" alt="Tata Cara Sa'i"></div>
-            <div class="art-body">
-              <span class="cat-tag">Doa & Manasik</span>
-              <h5>Makna di Balik Sa'i antara Shafa dan Marwah</h5>
-              <p>Kisah Siti Hajar yang menjadi latar sejarah sa'i, serta adab dan doa yang dianjurkan selama pelaksanaannya.</p>
-              <a href="blog-detail.html" class="read-more">Baca Selengkapnya <i class="bi bi-arrow-right"></i></a>
-            </div>
-          </div>
-        </div>
-
-      </div>
+      <!-- Blog Grid akan di-render oleh JS -->
+      <div class="row g-4" id="blogGrid"></div>
 
       <p id="blogEmpty" class="text-center mt-4 d-none" style="color:var(--ink-600)">
         <i class="bi bi-emoji-frown me-2"></i>Belum ada artikel di kategori ini.
@@ -324,10 +203,10 @@
         <div class="col-lg-3 col-md-6">
           <h5>Paket Populer</h5>
           <div class="d-flex flex-column gap-2">
-            <a href="paket-umrah.html">Umrah Reguler 9 Hari</a>
-            <a href="detail-paket.html">Umrah Reguler 12 Hari</a>
-            <a href="paket-umrah.html">Umrah Plus Dubai</a>
-            <a href="paket-umrah.html">Umrah Plus Turki</a>
+            <a href="detail-paket.html?id=1">Umrah Reguler Hemat</a>
+            <a href="detail-paket.html?id=2">Umrah Reguler 12 Hari</a>
+            <a href="detail-paket.html?id=3">Umrah Plus Dubai</a>
+            <a href="detail-paket.html?id=4">Umrah Plus Turki</a>
           </div>
         </div>
         <div class="col-lg-3 col-md-6">
@@ -343,20 +222,199 @@
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script>
-    document.querySelectorAll('#blogFilter .chip').forEach(chip=>{
-      chip.addEventListener('click', ()=>{
-        document.querySelectorAll('#blogFilter .chip').forEach(c=>c.classList.remove('active'));
-        chip.classList.add('active');
-        const cat = chip.dataset.cat;
-        let visible = 0;
-        document.querySelectorAll('.blog-item').forEach(item=>{
-          const show = (cat === 'semua' || item.dataset.cat === cat);
-          item.style.display = show ? '' : 'none';
-          if(show) visible++;
+    (function() {
+      // ====== DATA BLOG ======
+      const blogData = [
+        {
+          id: 1,
+          title: "Checklist Lengkap untuk Jamaah yang Berangkat Umrah Pertama Kali",
+          excerpt: "Dari dokumen wajib, barang bawaan, hingga persiapan fisik dan mental, panduan ini merangkum semua yang perlu disiapkan agar ibadah umrah pertama Anda berjalan lancar.",
+          category: "persiapan",
+          date: "12 Juli 2026",
+          readTime: "6 menit baca",
+          img: "https://www.alshatravel.com/wp-content/uploads/2026/05/Checklist-persiapan-umroh-lengkap.webp",
+          featured: true
+        },
+        {
+          id: 2,
+          title: "Bacaan Talbiyah dan Maknanya bagi Jamaah Umrah",
+          excerpt: "Memahami lafal dan makna talbiyah agar setiap ucapan yang dilantunkan sejak ihram lebih meresap di hati.",
+          category: "manasik",
+          date: "8 Juli 2026",
+          readTime: "4 menit baca",
+          img: "https://cdn1-production-images-kly.akamaized.net/upLDO6UKpmiZ-MTSvqkYKqSFu6c=/0x106:1024x683/2560x1440/filters:quality(75):strip_icc()/kly-media-production/medias/4487756/original/048574500_1688208737-20230701-Jemaah_Haji_Tawaf_Ifadah-AP-2.jpg",
+          featured: false
+        },
+        {
+          id: 3,
+          title: "Tips Packing Praktis agar Koper Tidak Kelebihan Bagasi",
+          excerpt: "Barang wajib dibawa, barang yang sebaiknya ditinggal, dan cara menata koper agar perjalanan lebih ringkas.",
+          category: "tips",
+          date: "5 Juli 2026",
+          readTime: "5 menit baca",
+          img: "https://tse4.mm.bing.net/th/id/OIP.hFHsPU9zK3YmuZ7EoDdNfQHaEO?r=0&rs=1&pid=ImgDetMain&o=7&rm=3",
+          featured: false
+        },
+        {
+          id: 4,
+          title: "Kisah Haji Suto, Berangkat Umrah di Usia 72 Tahun",
+          excerpt: "Bagaimana pendampingan penuh dari tim Rihlah Umrah membuat perjalanan ibadah tetap nyaman meski di usia senja.",
+          category: "cerita",
+          date: "1 Juli 2026",
+          readTime: "3 menit baca",
+          img: "https://asset.kompas.com/crops/OVSleh-89aiGV3WQVudkx3tlI-k=/0x0:0x0/1200x800/data/photo/2026/04/22/69e7c931ebf78.jpg",
+          featured: false
+        },
+        {
+          id: 5,
+          title: "Panduan Lengkap Vaksin Meningitis untuk Jamaah Umrah",
+          excerpt: "Kapan waktu ideal vaksin, di mana bisa mendapatkannya, dan apa yang perlu disiapkan sebelum suntik.",
+          category: "persiapan",
+          date: "28 Juni 2026",
+          readTime: "4 menit baca",
+          img: "https://cdn.antaranews.com/cache/1200x800/2022/11/08/Screenshot_20221108_133648.jpg",
+          featured: false
+        },
+        {
+          id: 6,
+          title: "Tata Cara Tawaf yang Benar Sesuai Sunnah",
+          excerpt: "Urutan putaran, doa di setiap sudut, dan hal-hal yang membatalkan tawaf yang wajib diketahui jamaah.",
+          category: "manasik",
+          date: "25 Juni 2026",
+          readTime: "5 menit baca",
+          img: "https://bpkh.go.id/storage/uploads/2024/10/cara-melakukan-tawaf.webp",
+          featured: false
+        },
+        {
+          id: 7,
+          title: "Menyesuaikan Diri dengan Cuaca Mekah & Madinah",
+          excerpt: "Perbedaan suhu ekstrem siang dan malam, serta cara menjaga kondisi tubuh tetap fit selama beribadah.",
+          category: "tips",
+          date: "20 Juni 2026",
+          readTime: "4 menit baca",
+          img: "https://mediabanten.com/wp-content/uploads/Cuaca-Makkah-Arab-Saudi.jpg?v=1686111929",
+          featured: false
+        },
+        {
+          id: 8,
+          title: "Umrah Sekeluarga: Momen yang Tak Terlupakan",
+          excerpt: "Pengalaman keluarga Pak Bambang membawa tiga generasi berangkat umrah bersama dalam satu rombongan.",
+          category: "cerita",
+          date: "18 Juni 2026",
+          readTime: "3 menit baca",
+          img: "https://tse3.mm.bing.net/th/id/OIP.3VXENkT9-K9ATo4QMeG_WAHaJO?r=0&rs=1&pid=ImgDetMain&o=7&rm=3",
+          featured: false
+        },
+        {
+          id: 9,
+          title: "5 Latihan Fisik Ringan Sebelum Berangkat Umrah",
+          excerpt: "Persiapan stamina sederhana agar kuat berjalan kaki dan tawaf tanpa mudah kelelahan di Tanah Suci.",
+          category: "persiapan",
+          date: "15 Juni 2026",
+          readTime: "4 menit baca",
+          img: "https://tse2.mm.bing.net/th/id/OIP.ugXN3897AUKkcFULl5u5TgHaEL?r=0&rs=1&pid=ImgDetMain&o=7&rm=3",
+          featured: false
+        },
+        {
+          id: 10,
+          title: "Makna di Balik Sa'i antara Shafa dan Marwah",
+          excerpt: "Kisah Siti Hajar yang menjadi latar sejarah sa'i, serta adab dan doa yang dianjurkan selama pelaksanaannya.",
+          category: "manasik",
+          date: "10 Juni 2026",
+          readTime: "5 menit baca",
+          img: "https://tse3.mm.bing.net/th/id/OIP.rvEXTRrCC0ZkdKr0Rr0pbgHaE8?r=0&rs=1&pid=ImgDetMain&o=7&rm=3",
+          featured: false
+        }
+      ];
+
+      // ====== RENDER FEATURED ======
+      function renderFeatured() {
+        const featured = blogData.find(p => p.featured) || blogData[0];
+        const container = document.getElementById('featuredContainer');
+        
+        const catLabels = {
+          persiapan: 'Persiapan Umrah',
+          manasik: 'Doa & Manasik',
+          tips: 'Tips Perjalanan',
+          cerita: 'Cerita Jamaah'
+        };
+
+        container.innerHTML = `
+          <div class="featured-article">
+            <div class="fa-img"><img src="${featured.img}" alt="${featured.title}"></div>
+            <div class="fa-body">
+              <span class="cat-tag">${catLabels[featured.category] || featured.category}</span>
+              <h2><a href="blog-details.html?id=${featured.id}">${featured.title}</a></h2>
+              <p class="excerpt">${featured.excerpt}</p>
+              <div class="post-meta">
+                <span><i class="bi bi-calendar3"></i>${featured.date}</span>
+                <span><i class="bi bi-clock"></i>${featured.readTime}</span>
+              </div>
+              <a href="blog-details.html?id=${featured.id}" class="btn-gold mt-3" style="width:fit-content;">Baca Selengkapnya</a>
+            </div>
+          </div>
+        `;
+      }
+
+      // ====== RENDER BLOG CARDS ======
+      function renderBlogCards(data) {
+        const grid = document.getElementById('blogGrid');
+        grid.innerHTML = '';
+
+        const catLabels = {
+          persiapan: 'Persiapan Umrah',
+          manasik: 'Doa & Manasik',
+          tips: 'Tips Perjalanan',
+          cerita: 'Cerita Jamaah'
+        };
+
+        data.forEach(p => {
+          const col = document.createElement('div');
+          col.className = 'col-md-6 col-lg-4 blog-item';
+          col.dataset.cat = p.category;
+
+          col.innerHTML = `
+            <div class="article-card">
+              <div class="art-img"><img src="${p.img}" alt="${p.title}" loading="lazy"></div>
+              <div class="art-body">
+                <span class="cat-tag">${catLabels[p.category] || p.category}</span>
+                <h5><a href="blog-details.html?id=${p.id}">${p.title}</a></h5>
+                <p>${p.excerpt}</p>
+                <a href="blog-details.html?id=${p.id}" class="read-more">Baca Selengkapnya <i class="bi bi-arrow-right"></i></a>
+              </div>
+            </div>
+          `;
+          grid.appendChild(col);
         });
+      }
+
+      // ====== FILTER ======
+      function applyFilter(category) {
+        const items = document.querySelectorAll('.blog-item');
+        let visible = 0;
+
+        items.forEach(item => {
+          const show = category === 'semua' || item.dataset.cat === category;
+          item.style.display = show ? '' : 'none';
+          if (show) visible++;
+        });
+
         document.getElementById('blogEmpty').classList.toggle('d-none', visible !== 0);
+      }
+
+      // ====== INIT ======
+      renderFeatured();
+      renderBlogCards(blogData);
+
+      document.querySelectorAll('#blogFilter .chip').forEach(chip => {
+        chip.addEventListener('click', () => {
+          document.querySelectorAll('#blogFilter .chip').forEach(c => c.classList.remove('active'));
+          chip.classList.add('active');
+          applyFilter(chip.dataset.cat);
+        });
       });
-    });
+
+    })();
   </script>
 </body>
 </html>

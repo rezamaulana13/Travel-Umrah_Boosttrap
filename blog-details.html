@@ -4,8 +4,8 @@
 <head>
   <meta charset="utf-8">
   <meta content="width=device-width, initial-scale=1.0" name="viewport">
-  <title>Checklist Lengkap untuk Jamaah Umrah Pertama Kali — Rihlah Umrah</title>
-  <meta name="description" content="Panduan lengkap dokumen, barang bawaan, dan persiapan fisik-mental sebelum berangkat umrah pertama kali.">
+  <title id="pageTitle">Detail Artikel — Rihlah Umrah</title>
+  <meta name="description" id="pageDesc" content="Baca artikel lengkap tentang persiapan umrah, doa, tips perjalanan, dan cerita jamaah dari Rihlah Umrah.">
 
   <link href="https://fonts.googleapis.com" rel="preconnect">
   <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
@@ -25,9 +25,6 @@
     body{ font-family:var(--font-body); color:var(--ink-900); background:var(--ivory-50); -webkit-font-smoothing:antialiased; }
     h1,h2,h3,h4,.font-display{ font-family:var(--font-display); letter-spacing:.01em; }
     a{ text-decoration:none; }
-
-    .eyebrow{ font-family:var(--font-body); font-weight:700; font-size:.72rem; letter-spacing:.18em; text-transform:uppercase; color:var(--gold-500); display:inline-flex; align-items:center; gap:.5rem; }
-    .eyebrow::before{ content:""; width:22px; height:1px; background:var(--gold-500); display:inline-block; }
 
     .topbar{ background:var(--emerald-950); color:var(--ivory-100); font-size:.82rem; padding:.4rem 0; }
     .topbar a{ color:var(--ivory-100); opacity:.85; }
@@ -82,7 +79,7 @@
 
     .share-row{ display:flex; align-items:center; gap:.7rem; margin-top:1.6rem; padding-top:1.6rem; border-top:1px solid rgba(10,46,34,.1); }
     .share-row span{ font-size:.85rem; font-weight:700; color:var(--ink-600); }
-    .share-row a{ width:36px; height:36px; border-radius:50%; background:var(--ivory-100); color:var(--emerald-800); display:inline-flex; align-items:center; justify-content:center; }
+    .share-row a{ width:36px; height:36px; border-radius:50%; background:var(--ivory-100); color:var(--emerald-800); display:inline-flex; align-items:center; justify-content:center; transition:.2s; }
     .share-row a:hover{ background:var(--emerald-900); color:#fff; }
 
     .author-box{ max-width:760px; margin:2.6rem auto 0; background:#fff; border:1px solid rgba(10,46,34,.08); border-radius:16px; padding:1.6rem; display:flex; gap:1.2rem; align-items:center; }
@@ -94,19 +91,30 @@
     .section-title{ max-width:640px; margin-bottom:2rem; }
     .section-title h2{ font-size:clamp(1.4rem,2.2vw,1.8rem); margin:.5rem 0 0; }
 
-    .article-card{ background:#fff; border-radius:16px; overflow:hidden; border:1px solid rgba(10,46,34,.08); height:100%; }
+    .article-card{ background:#fff; border-radius:16px; overflow:hidden; border:1px solid rgba(10,46,34,.08); height:100%; transition:.25s; }
+    .article-card:hover{ transform:translateY(-4px); box-shadow:0 20px 40px -20px rgba(10,46,34,.25); }
     .article-card .art-img{ aspect-ratio:16/10; overflow:hidden; }
     .article-card .art-img img{ width:100%; height:100%; object-fit:cover; }
     .article-card .art-body{ padding:1.2rem; }
+    .article-card .art-body .cat-tag{ margin-bottom:.5rem; font-size:.65rem; }
     .article-card h5{ font-size:1rem; margin:.3rem 0 .5rem; }
-    .article-card .read-more{ font-size:.85rem; font-weight:700; color:var(--emerald-800); }
+    .article-card h5 a{ color:var(--ink-900); }
+    .article-card h5 a:hover{ color:var(--emerald-800); }
+    .article-card .read-more{ font-size:.85rem; font-weight:700; color:var(--emerald-800); display:inline-flex; align-items:center; gap:.3rem; }
+    .article-card .read-more:hover{ color:var(--gold-500); gap:.6rem; }
 
     footer.site-footer{ background:var(--emerald-950); color:rgba(250,247,239,.75); padding:3.5rem 0 1.5rem; }
     footer.site-footer h5{ color:#fff; font-family:var(--font-display); margin-bottom:1rem; }
     footer.site-footer a{ color:rgba(250,247,239,.75); }
     footer.site-footer a:hover{ color:var(--gold-400); }
-    footer.site-footer .social-links a{ width:36px; height:36px; border-radius:50%; border:1px solid rgba(250,247,239,.25); display:inline-flex; align-items:center; justify-content:center; margin-right:.5rem; }
+    footer.site-footer .social-links a{ width:36px; height:36px; border-radius:50%; border:1px solid rgba(250,247,239,.25); display:inline-flex; align-items:center; justify-content:center; margin-right:.5rem; transition:.2s; }
+    footer.site-footer .social-links a:hover{ background:rgba(250,247,239,.1); }
     .footer-bottom{ border-top:1px solid rgba(250,247,239,.12); margin-top:2.5rem; padding-top:1.3rem; font-size:.82rem; text-align:center; }
+
+    .not-found{ text-align:center; padding:4rem 0; }
+    .not-found i{ font-size:4rem; color:var(--gold-500); margin-bottom:1rem; }
+    .not-found h2{ font-size:2rem; margin-bottom:.5rem; }
+    .not-found p{ color:var(--ink-600); }
   </style>
 </head>
 
@@ -115,12 +123,12 @@
   <div class="topbar">
     <div class="container d-flex justify-content-between align-items-center flex-wrap gap-2">
       <div class="d-flex gap-3">
-        <a href="tel:+628123456789"><i class="bi bi-telephone-fill me-1"></i>+62 812 3456 789</a>
-        <a href="mailto:halo@rihlahumrah.id" class="d-none d-md-inline"><i class="bi bi-envelope-fill me-1"></i>halo@rihlahumrah.id</a>
+        <a href="tel:+6287865503625"><i class="bi bi-telephone-fill me-1"></i>+62 878 6550 3625</a>
+        <a href="mailto:purwoasriofficial@gmail.com" class="d-none d-md-inline"><i class="bi bi-envelope-fill me-1"></i>purwoasriofficial@gmail.com</a>
       </div>
       <div class="d-flex align-items-center gap-3">
         <span class="d-none d-sm-inline"><i class="bi bi-patch-check-fill me-1" style="color:var(--gold-400)"></i>Izin Resmi PPIU Kemenag No. 551/2019</span>
-        <a href="https://wa.me/628123456789" target="_blank"><i class="bi bi-whatsapp me-1"></i>Chat Admin</a>
+        <a href="https://wa.me/6287865503625" target="_blank"><i class="bi bi-whatsapp me-1"></i>Chat Admin</a>
       </div>
     </div>
   </div>
@@ -128,20 +136,19 @@
   <nav class="navbar navbar-expand-lg navbar-rihlah sticky-top">
     <div class="container">
       <a href="index.html" class="brand-mark">
-        <svg width="30" height="30" viewBox="0 0 30 30" fill="none"><path d="M15 2 L18 11 L27 11 L20 16.5 L22.5 26 L15 20.5 L7.5 26 L10 16.5 L3 11 L12 11 Z" fill="#C9A227"/></svg>
         Rihlah <span style="color:var(--gold-500)">Umrah</span>
       </a>
       <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMain"><span class="navbar-toggler-icon"></span></button>
       <div class="collapse navbar-collapse" id="navMain">
         <ul class="navbar-nav ms-auto align-items-lg-center">
-          <li class="nav-item"><a class="nav-link" href="index.html#beranda">Beranda</a></li>
+          <li class="nav-item"><a class="nav-link" href="index.html">Beranda</a></li>
           <li class="nav-item"><a class="nav-link" href="tentang-kami.html">Tentang Kami</a></li>
           <li class="nav-item"><a class="nav-link" href="paket-umrah.html">Paket Umrah</a></li>
           <li class="nav-item"><a class="nav-link" href="galeri.html">Galeri</a></li>
           <li class="nav-item"><a class="nav-link active" href="blog.html">Blog</a></li>
           <li class="nav-item"><a class="nav-link" href="syarat-faq.html">Syarat & FAQ</a></li>
           <li class="nav-item"><a class="nav-link" href="kontak.html">Kontak</a></li>
-          <li class="nav-item ms-lg-2 mt-2 mt-lg-0"><a class="btn btn-gold" href="index.html#kontak"><i class="bi bi-calendar-check me-1"></i>Daftar Sekarang</a></li>
+          <li class="nav-item ms-lg-2 mt-2 mt-lg-0"><a class="btn btn-gold" href="daftar.html">Daftar Sekarang</a></li>
         </ul>
       </div>
     </div>
@@ -151,128 +158,73 @@
     <div class="container">
       <a href="index.html">Beranda</a> <span class="mx-1">/</span>
       <a href="blog.html">Blog</a> <span class="mx-1">/</span>
-      <span class="active">Checklist Persiapan Umrah Pertama Kali</span>
+      <span class="active" id="breadcrumbTitle">Memuat artikel...</span>
     </div>
   </div>
 
-  <div class="container">
-    <div class="article-header">
-      <span class="cat-tag">Persiapan Umrah</span>
-      <h1>Checklist Lengkap untuk Jamaah yang Berangkat Umrah Pertama Kali</h1>
-      <div class="post-meta">
-        <span><i class="bi bi-person-circle"></i>Ustazah Nadia Rahmah</span>
-        <span><i class="bi bi-calendar3"></i>12 Juli 2026</span>
-        <span><i class="bi bi-clock"></i>6 menit baca</span>
+  <!-- MAIN CONTENT -->
+  <div id="mainContent">
+    <div class="container">
+      <div class="article-header">
+        <span class="cat-tag" id="articleCategory">Loading...</span>
+        <h1 id="articleTitle">Memuat artikel...</h1>
+        <div class="post-meta">
+          <span><i class="bi bi-person-circle"></i><span id="articleAuthor">Penulis</span></span>
+          <span><i class="bi bi-calendar3"></i><span id="articleDate">Tanggal</span></span>
+          <span><i class="bi bi-clock"></i><span id="articleReadTime">Durasi baca</span></span>
+        </div>
       </div>
-    </div>
 
-    <div class="article-hero">
-      <img src="https://picsum.photos/seed/blog-detail-hero/1000/500" alt="Persiapan koper dan dokumen umrah">
-    </div>
-
-    <div class="article-body">
-      <p>Bagi banyak orang, umrah pertama kali adalah momen yang dinanti bertahun-tahun. Namun perasaan gembira sering bercampur dengan kekhawatiran: dokumen apa saja yang perlu disiapkan, barang apa yang wajib dibawa, dan bagaimana menjaga kondisi fisik selama perjalanan ibadah yang cukup padat ini. Artikel ini merangkum checklist praktis yang bisa Anda ikuti langkah demi langkah.</p>
-
-      <h3>1. Pastikan Dokumen Sudah Lengkap Jauh-Jauh Hari</h3>
-      <p>Dokumen adalah hal pertama yang harus diselesaikan, karena beberapa di antaranya butuh waktu proses yang tidak sebentar.</p>
-      <ul>
-        <li>Paspor dengan masa berlaku minimal 8 bulan sejak keberangkatan</li>
-        <li>Kartu vaksin meningitis yang sudah diperbarui minimal 2 minggu sebelum berangkat</li>
-        <li>Pas foto terbaru latar putih, ukuran 4x6</li>
-        <li>Fotokopi KTP dan Kartu Keluarga</li>
-      </ul>
-      <p>Semakin awal dokumen ini diurus, semakin tenang Anda menjelang hari keberangkatan.</p>
-
-      <div class="pull-quote">"Persiapan yang matang bukan soal takut, tapi bentuk rasa hormat kita kepada ibadah yang akan dijalani."</div>
-
-      <h3>2. Susun Barang Bawaan Secukupnya</h3>
-      <p>Godaan membawa banyak barang selalu ada, tapi ingat bahwa Anda akan banyak berjalan kaki dan berpindah tempat. Prioritaskan barang yang benar-benar dibutuhkan:</p>
-      <ol>
-        <li>Perlengkapan ihram (untuk jamaah pria) dan pakaian menutup aurat yang nyaman (untuk jamaah wanita)</li>
-        <li>Sandal jepit yang mudah dilepas-pasang untuk masuk masjid</li>
-        <li>Obat-obatan pribadi dan vitamin</li>
-        <li>Tas kecil untuk barang penting yang dibawa selama di masjid (dompet, HP, mushaf kecil)</li>
-      </ol>
-
-      <figure class="mid-image">
-        <img src="https://picsum.photos/seed/blog-detail-mid/900/500" alt="Jamaah bersiap menuju Masjidil Haram">
-        <figcaption>Bersiap menuju Masjidil Haram — bawa hanya yang benar-benar diperlukan.</figcaption>
-      </figure>
-
-      <h3>3. Jaga Kondisi Fisik Sebelum Berangkat</h3>
-      <p>Ibadah umrah menuntut banyak berjalan kaki, terutama saat tawaf dan sa'i. Mulailah membiasakan diri berjalan kaki rutin beberapa minggu sebelum keberangkatan, cukup tidur, dan jaga pola makan agar stamina tetap prima selama di Tanah Suci.</p>
-
-      <h3>4. Siapkan Mental dan Perbanyak Doa</h3>
-      <p>Selain persiapan fisik, persiapan hati juga tidak kalah penting. Perbanyak istighfar, luruskan niat, dan pelajari tata cara manasik agar setiap rukun umrah dapat dijalankan dengan pemahaman yang benar — bukan sekadar mengikuti rombongan.</p>
-
-      <p>Dengan persiapan yang matang, insyaAllah perjalanan umrah pertama Anda akan menjadi pengalaman yang membekas dan penuh makna. Tim pembimbing Rihlah Umrah akan selalu mendampingi setiap langkah, dari sesi manasik hingga pulang ke Tanah Air.</p>
-
-      <div class="tag-row">
-        <a href="blog.html">#PersiapanUmrah</a>
-        <a href="blog.html">#UmrahPertamaKali</a>
-        <a href="blog.html">#ChecklistUmrah</a>
+      <div class="article-hero">
+        <img id="articleHeroImg" src="" alt="">
       </div>
+
+      <div class="article-body" id="articleBody">
+        <p>Memuat konten artikel...</p>
+      </div>
+
+      <div class="tag-row" id="articleTags"></div>
 
       <div class="share-row">
         <span>Bagikan:</span>
-        <a href="#"><i class="bi bi-whatsapp"></i></a>
-        <a href="#"><i class="bi bi-facebook"></i></a>
-        <a href="#"><i class="bi bi-twitter-x"></i></a>
-        <a href="#"><i class="bi bi-link-45deg"></i></a>
+        <a href="#" id="shareWA" target="_blank"><i class="bi bi-whatsapp"></i></a>
+        <a href="#" id="shareFB" target="_blank"><i class="bi bi-facebook"></i></a>
+        <a href="#" id="shareTwitter" target="_blank"><i class="bi bi-twitter-x"></i></a>
+        <a href="#" id="shareCopy"><i class="bi bi-link-45deg"></i></a>
       </div>
     </div>
 
-    <div class="author-box">
-      <img src="https://picsum.photos/seed/ustazah-nadia/120/120" alt="Ustazah Nadia Rahmah">
-      <div>
-        <h5>Ustazah Nadia Rahmah</h5>
-        <p>Pembimbing Jamaah Wanita di Rihlah Umrah, aktif menulis panduan persiapan ibadah untuk calon jamaah.</p>
+    <div class="container">
+      <div class="author-box" id="authorBox">
+        <img id="authorImg" src="" alt="Penulis">
+        <div>
+          <h5 id="authorName">Nama Penulis</h5>
+          <p id="authorBio">Bio penulis</p>
+        </div>
       </div>
+    </div>
+  </div>
+
+  <!-- NOT FOUND -->
+  <div id="notFound" class="container d-none">
+    <div class="not-found">
+      <i class="bi bi-file-earmark-x"></i>
+      <h2>Artikel Tidak Ditemukan</h2>
+      <p>Maaf, artikel yang Anda cari tidak tersedia atau telah dihapus.</p>
+      <a href="blog.html" class="btn btn-gold mt-3"><i class="bi bi-arrow-left me-2"></i>Kembali ke Blog</a>
     </div>
   </div>
 
   <!-- Related -->
-  <section class="section">
+  <section class="section" id="relatedSection">
     <div class="container">
       <div class="section-title">
-        <span class="eyebrow">Baca Juga</span>
+        <span class="eyebrow" style="font-family:var(--font-body); font-weight:700; font-size:.72rem; letter-spacing:.18em; text-transform:uppercase; color:var(--gold-500); display:inline-flex; align-items:center; gap:.5rem;">
+          <span style="width:22px; height:1px; background:var(--gold-500); display:inline-block;"></span>Baca Juga
+        </span>
         <h2>Artikel Terkait</h2>
       </div>
-      <div class="row g-4">
-        <div class="col-md-4">
-          <div class="article-card">
-            <div class="art-img"><img src="https://picsum.photos/seed/blog-vaksin/400/260" alt="Panduan Vaksin Meningitis"></div>
-            <div class="art-body">
-              <span class="cat-tag">Persiapan Umrah</span>
-              <h5>Panduan Lengkap Vaksin Meningitis untuk Jamaah Umrah</h5>
-              <a href="blog-detail.html" class="read-more">Baca Selengkapnya <i class="bi bi-arrow-right"></i></a>
-            </div>
-          </div>
-        </div>
-        <div class="col-md-4">
-          <div class="article-card">
-            <div class="art-img"><img src="https://picsum.photos/seed/blog-koper/400/260" alt="Tips Packing Umrah"></div>
-            <div class="art-body">
-              <span class="cat-tag">Tips Perjalanan</span>
-              <h5>Tips Packing Praktis agar Koper Tidak Kelebihan Bagasi</h5>
-              <a href="blog-detail.html" class="read-more">Baca Selengkapnya <i class="bi bi-arrow-right"></i></a>
-            </div>
-          </div>
-        </div>
-        <div class="col-md-4">
-          <div class="article-card">
-            <div class="art-img"><img src="https://picsum.photos/seed/blog-fisik/400/260" alt="Persiapan Fisik Umrah"></div>
-            <div class="art-body">
-              <span class="cat-tag">Persiapan Umrah</span>
-              <h5>5 Latihan Fisik Ringan Sebelum Berangkat Umrah</h5>
-              <a href="blog-detail.html" class="read-more">Baca Selengkapnya <i class="bi bi-arrow-right"></i></a>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="text-center mt-4">
-        <a href="blog.html" class="btn-outline-emerald d-inline-flex align-items-center gap-2"><i class="bi bi-grid-3x3-gap"></i>Lihat Semua Artikel</a>
-      </div>
+      <div class="row g-4" id="relatedGrid"></div>
     </div>
   </section>
 
@@ -281,7 +233,6 @@
       <div class="row g-4">
         <div class="col-lg-4 col-md-6">
           <div style="color:#fff; display:flex; align-items:center; gap:.55rem; font-family:var(--font-display); font-size:1.4rem;">
-            <svg width="26" height="26" viewBox="0 0 30 30" fill="none"><path d="M15 2 L18 11 L27 11 L20 16.5 L22.5 26 L15 20.5 L7.5 26 L10 16.5 L3 11 L12 11 Z" fill="#C9A227"/></svg>
             Rihlah Umrah
           </div>
           <p class="mt-3" style="font-size:.9rem;">Penyelenggara Perjalanan Ibadah Umrah resmi (PPIU) — melayani jamaah dengan bimbingan penuh dari persiapan hingga pulang ke Tanah Air.</p>
@@ -295,7 +246,7 @@
         <div class="col-lg-2 col-md-6">
           <h5>Navigasi</h5>
           <div class="d-flex flex-column gap-2">
-            <a href="index.html#beranda">Beranda</a>
+            <a href="index.html">Beranda</a>
             <a href="tentang-kami.html">Tentang Kami</a>
             <a href="paket-umrah.html">Paket Umrah</a>
             <a href="galeri.html">Galeri</a>
@@ -307,17 +258,17 @@
         <div class="col-lg-3 col-md-6">
           <h5>Paket Populer</h5>
           <div class="d-flex flex-column gap-2">
-            <a href="paket-umrah.html">Umrah Reguler 9 Hari</a>
-            <a href="detail-paket.html">Umrah Reguler 12 Hari</a>
-            <a href="paket-umrah.html">Umrah Plus Dubai</a>
-            <a href="paket-umrah.html">Umrah Plus Turki</a>
+            <a href="detail-paket.html?id=1">Umrah Reguler Hemat</a>
+            <a href="detail-paket.html?id=2">Umrah Reguler 12 Hari</a>
+            <a href="detail-paket.html?id=3">Umrah Plus Dubai</a>
+            <a href="detail-paket.html?id=4">Umrah Plus Turki</a>
           </div>
         </div>
         <div class="col-lg-3 col-md-6">
           <h5>Kontak</h5>
           <p style="font-size:.9rem;"><i class="bi bi-geo-alt me-2"></i>Jl. Tegalsari Kidul No. 123, Banyuwangi</p>
-          <p style="font-size:.9rem;"><i class="bi bi-telephone me-2"></i>+62 812 3456 789</p>
-          <p style="font-size:.9rem;"><i class="bi bi-envelope me-2"></i>halo@rihlahumrah.id</p>
+          <p style="font-size:.9rem;"><i class="bi bi-telephone me-2"></i>+62 878 6550 3625</p>
+          <p style="font-size:.9rem;"><i class="bi bi-envelope me-2"></i>purwoasriofficial@gmail.com</p>
         </div>
       </div>
       <div class="footer-bottom">© 2026 Rihlah Umrah. Seluruh hak cipta dilindungi. Izin PPIU Kemenag RI No. 551/2019.</div>
@@ -325,5 +276,477 @@
   </footer>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    (function(){
+      // ====== DATA BLOG (SAMA PERSIS DENGAN blog.html) ======
+      const blogData = [
+        {
+          id: 1,
+          title: "Checklist Lengkap untuk Jamaah yang Berangkat Umrah Pertama Kali",
+          excerpt: "Dari dokumen wajib, barang bawaan, hingga persiapan fisik dan mental, panduan ini merangkum semua yang perlu disiapkan agar ibadah umrah pertama Anda berjalan lancar.",
+          category: "persiapan",
+          date: "12 Juli 2026",
+          readTime: "6 menit baca",
+          img: "https://www.alshatravel.com/wp-content/uploads/2026/05/Checklist-persiapan-umroh-lengkap.webp",
+          featured: true,
+          author: "Ustazah Nadia Rahmah",
+          authorImg: "https://picsum.photos/seed/ustazah-nadia/120/120",
+          authorBio: "Pembimbing Jamaah Wanita di Rihlah Umrah, aktif menulis panduan persiapan ibadah untuk calon jamaah.",
+          tags: ["#PersiapanUmrah", "#UmrahPertamaKali", "#ChecklistUmrah"],
+          content: `
+            <p>Bagi banyak orang, umrah pertama kali adalah momen yang dinanti bertahun-tahun. Namun perasaan gembira sering bercampur dengan kekhawatiran: dokumen apa saja yang perlu disiapkan, barang apa yang wajib dibawa, dan bagaimana menjaga kondisi fisik selama perjalanan ibadah yang cukup padat ini. Artikel ini merangkum checklist praktis yang bisa Anda ikuti langkah demi langkah.</p>
+
+            <h3>1. Pastikan Dokumen Sudah Lengkap Jauh-Jauh Hari</h3>
+            <p>Dokumen adalah hal pertama yang harus diselesaikan, karena beberapa di antaranya butuh waktu proses yang tidak sebentar.</p>
+            <ul>
+              <li>Paspor dengan masa berlaku minimal 8 bulan sejak keberangkatan</li>
+              <li>Kartu vaksin meningitis yang sudah diperbarui minimal 2 minggu sebelum berangkat</li>
+              <li>Pas foto terbaru latar putih, ukuran 4x6</li>
+              <li>Fotokopi KTP dan Kartu Keluarga</li>
+            </ul>
+            <p>Semakin awal dokumen ini diurus, semakin tenang Anda menjelang hari keberangkatan.</p>
+
+            <div class="pull-quote">"Persiapan yang matang bukan soal takut, tapi bentuk rasa hormat kita kepada ibadah yang akan dijalani."</div>
+
+            <h3>2. Susun Barang Bawaan Secukupnya</h3>
+            <p>Godaan membawa banyak barang selalu ada, tapi ingat bahwa Anda akan banyak berjalan kaki dan berpindah tempat. Prioritaskan barang yang benar-benar dibutuhkan:</p>
+            <ol>
+              <li>Perlengkapan ihram (untuk jamaah pria) dan pakaian menutup aurat yang nyaman (untuk jamaah wanita)</li>
+              <li>Sandal jepit yang mudah dilepas-pasang untuk masuk masjid</li>
+              <li>Obat-obatan pribadi dan vitamin</li>
+              <li>Tas kecil untuk barang penting yang dibawa selama di masjid (dompet, HP, mushaf kecil)</li>
+            </ol>
+
+            <figure class="mid-image">
+              <img src="https://picsum.photos/seed/blog-detail-mid/900/500" alt="Jamaah bersiap menuju Masjidil Haram">
+              <figcaption>Bersiap menuju Masjidil Haram — bawa hanya yang benar-benar diperlukan.</figcaption>
+            </figure>
+
+            <h3>3. Jaga Kondisi Fisik Sebelum Berangkat</h3>
+            <p>Ibadah umrah menuntut banyak berjalan kaki, terutama saat tawaf dan sa'i. Mulailah membiasakan diri berjalan kaki rutin beberapa minggu sebelum keberangkatan, cukup tidur, dan jaga pola makan agar stamina tetap prima selama di Tanah Suci.</p>
+
+            <h3>4. Siapkan Mental dan Perbanyak Doa</h3>
+            <p>Selain persiapan fisik, persiapan hati juga tidak kalah penting. Perbanyak istighfar, luruskan niat, dan pelajari tata cara manasik agar setiap rukun umrah dapat dijalankan dengan pemahaman yang benar — bukan sekadar mengikuti rombongan.</p>
+
+            <p>Dengan persiapan yang matang, insyaAllah perjalanan umrah pertama Anda akan menjadi pengalaman yang membekas dan penuh makna. Tim pembimbing Rihlah Umrah akan selalu mendampingi setiap langkah, dari sesi manasik hingga pulang ke Tanah Air.</p>
+          `
+        },
+        {
+          id: 2,
+          title: "Bacaan Talbiyah dan Maknanya bagi Jamaah Umrah",
+          excerpt: "Memahami lafal dan makna talbiyah agar setiap ucapan yang dilantunkan sejak ihram lebih meresap di hati.",
+          category: "manasik",
+          date: "8 Juli 2026",
+          readTime: "4 menit baca",
+          img: "https://cdn1-production-images-kly.akamaized.net/upLDO6UKpmiZ-MTSvqkYKqSFu6c=/0x106:1024x683/2560x1440/filters:quality(75):strip_icc()/kly-media-production/medias/4487756/original/048574500_1688208737-20230701-Jemaah_Haji_Tawaf_Ifadah-AP-2.jpg",
+          featured: false,
+          author: "Ustaz Ahmad Farhan",
+          authorImg: "https://picsum.photos/seed/ustaz-ahmad/120/120",
+          authorBio: "Pembimbing Manasik Umrah & Haji, alumni Universitas Islam Madinah.",
+          tags: ["#Talbiyah", "#DoaUmrah", "#Manasik"],
+          content: `
+            <p>Talbiyah adalah salah satu amalan yang sangat dianjurkan saat melaksanakan ibadah haji dan umrah. Bacaan ini dilantunkan sejak seorang jamaah memasuki miqat dan mengenakan ihram. Talbiyah adalah bentuk panggilan dan jawaban seorang hamba kepada panggilan Allah SWT.</p>
+
+            <h3>Lafal Talbiyah</h3>
+            <p dir="rtl" style="font-size:1.2rem; text-align:center; font-family:'Amiri', serif;">لَبَّيْكَ اللَّهُمَّ لَبَّيْكَ، لَبَّيْكَ لاَ شَرِيكَ لَكَ لَبَّيْكَ، إِنَّ الْحَمْدَ وَالنِّعْمَةَ لَكَ وَالْمُلْكَ، لاَ شَرِيكَ لَكَ</p>
+            <p><strong>Artinya:</strong> "Aku datang memenuhi panggilan-Mu, ya Allah, aku datang memenuhi panggilan-Mu. Tiada sekutu bagi-Mu, aku datang memenuhi panggilan-Mu. Sesungguhnya segala puji, nikmat, dan kerajaan adalah milik-Mu, tiada sekutu bagi-Mu."</p>
+
+            <div class="pull-quote">"Talbiyah adalah penegasan bahwa kita datang dengan penuh ketundukan, mengesakan Allah, dan melepaskan segala kepentingan duniawi."</div>
+
+            <h3>Keutamaan Membaca Talbiyah</h3>
+            <ul>
+              <li>Talbiyah adalah syiar haji dan umrah yang menunjukkan keesaan Allah</li>
+              <li>Setiap bacaan talbiyah akan mendatangkan pahala dan kebaikan</li>
+              <li>Talbiyah mengingatkan jamaah bahwa ibadah ini hanya ditujukan kepada Allah semata</li>
+            </ul>
+            <p>Membaca talbiyah dengan penuh penghayatan akan membawa ketenangan hati dan semakin mendekatkan diri kepada Allah SWT.</p>
+          `
+        },
+        {
+          id: 3,
+          title: "Tips Packing Praktis agar Koper Tidak Kelebihan Bagasi",
+          excerpt: "Barang wajib dibawa, barang yang sebaiknya ditinggal, dan cara menata koper agar perjalanan lebih ringkas.",
+          category: "tips",
+          date: "5 Juli 2026",
+          readTime: "5 menit baca",
+          img: "https://tse4.mm.bing.net/th/id/OIP.hFHsPU9zK3YmuZ7EoDdNfQHaEO?r=0&rs=1&pid=ImgDetMain&o=7&rm=3",
+          featured: false,
+          author: "Tim Rihlah Umrah",
+          authorImg: "https://picsum.photos/seed/rihlah-team/120/120",
+          authorBio: "Tim travel dan logistik Rihlah Umrah, berpengalaman mendampingi ribuan jamaah.",
+          tags: ["#Packing", "#TipsPerjalanan", "#Bagasi"],
+          content: `
+            <p>Setiap jamaah pasti pernah khawatir dengan masalah bagasi — apakah koper terlalu berat, apakah barang yang dibawa cukup, atau justru berlebihan. Berikut tips praktis packing untuk perjalanan umrah agar koper tidak kelebihan bagasi.</p>
+
+            <h3>1. Timbang Koper Sebelum Berangkat</h3>
+            <p>Sebelum berangkat ke bandara, pastikan Anda sudah menimbang koper di rumah. Batas bagasi maskapai biasanya 20–30 kg. Jika sudah mendekati batas, segera kurangi barang yang tidak terlalu penting.</p>
+
+            <h3>2. Bawa Pakaian Secukupnya</h3>
+            <p>Untuk perjalanan 9–14 hari, cukup bawa 4–5 set pakaian. Anda bisa mencuci pakaian di hotel atau menggunakan laundry service yang tersedia di Makkah dan Madinah.</p>
+
+            <h3>3. Gunakan Kemasan Vakum</h3>
+            <p>Kemasan vakum bisa menghemat ruang di koper hingga 50%. Sangat berguna untuk pakaian ihram dan jaket tebal.</p>
+
+            <div class="pull-quote">"Koper yang ringan bukan hanya soal kenyamanan, tapi juga ibadah — karena Anda tidak perlu repot-repot membawa barang yang tidak dibutuhkan."</div>
+
+            <h3>4. Barang yang Wajib Dibawa</h3>
+            <ul>
+              <li>Dokumen perjalanan (paspor, visa, tiket, kartu vaksin)</li>
+              <li>Perlengkapan ihram (untuk pria: 2 helai kain ihram; untuk wanita: pakaian menutup aurat)</li>
+              <li>Obat-obatan pribadi (bawa di tas kabin)</li>
+              <li>Sandal jepit yang nyaman</li>
+              <li>Mushaf kecil dan buku doa</li>
+            </ul>
+            <p>Dengan packing yang efisien, perjalanan umrah Anda akan lebih nyaman dan fokus pada ibadah.</p>
+          `
+        },
+        {
+          id: 4,
+          title: "Kisah Haji Suto, Berangkat Umrah di Usia 72 Tahun",
+          excerpt: "Bagaimana pendampingan penuh dari tim Rihlah Umrah membuat perjalanan ibadah tetap nyaman meski di usia senja.",
+          category: "cerita",
+          date: "1 Juli 2026",
+          readTime: "3 menit baca",
+          img: "https://asset.kompas.com/crops/OVSleh-89aiGV3WQVudkx3tlI-k=/0x0:0x0/1200x800/data/photo/2026/04/22/69e7c931ebf78.jpg",
+          featured: false,
+          author: "Tim Rihlah Umrah",
+          authorImg: "https://picsum.photos/seed/rihlah-team/120/120",
+          authorBio: "Tim pendamping jamaah Rihlah Umrah, fokus pada pelayanan ramah lansia.",
+          tags: ["#CeritaJamaah", "#Lansia", "#Inspirasi"],
+          content: `
+            <p>Haji Suto adalah seorang kakek berusia 72 tahun yang telah lama bercita-cita menunaikan umrah. Dengan keterbatasan fisik karena usianya, beliau sempat ragu apakah bisa menjalani perjalanan ibadah yang cukup panjang ini. Namun semua keraguan itu sirna setelah didaftarkan ke Rihlah Umrah.</p>
+
+            <h3>Pendampingan dari Awal hingga Akhir</h3>
+            <p>Tim Rihlah Umrah memberikan pendampingan ekstra untuk jamaah lansia. Mulai dari bantuan kursi roda di bandara, pendampingan saat tawaf dan sa'i, hingga bantuan medis ringan selama di Tanah Suci.</p>
+
+            <div class="pull-quote">"Saya kira umrah itu berat, ternyata dengan pendampingan yang baik, semua terasa ringan. Saya bisa fokus beribadah tanpa khawatir." — Haji Suto</div>
+
+            <h3>Pelajaran Berharga</h3>
+            <p>Kisah Haji Suto menjadi inspirasi bahwa usia bukanlah penghalang untuk beribadah. Dengan niat yang kuat dan pendampingan yang tepat, setiap jamaah bisa merasakan kebahagiaan beribadah di Tanah Suci.</p>
+            <p>Rihlah Umrah berkomitmen memberikan pelayanan terbaik untuk semua jamaah, termasuk yang membutuhkan perhatian khusus seperti lansia dan jamaah dengan keterbatasan fisik.</p>
+          `
+        },
+        {
+          id: 5,
+          title: "Panduan Lengkap Vaksin Meningitis untuk Jamaah Umrah",
+          excerpt: "Kapan waktu ideal vaksin, di mana bisa mendapatkannya, dan apa yang perlu disiapkan sebelum suntik.",
+          category: "persiapan",
+          date: "28 Juni 2026",
+          readTime: "4 menit baca",
+          img: "https://cdn.antaranews.com/cache/1200x800/2022/11/08/Screenshot_20221108_133648.jpg",
+          featured: false,
+          author: "dr. Faisal Rahman",
+          authorImg: "https://picsum.photos/seed/dr-faisal/120/120",
+          authorBio: "Dokter tim medis Rihlah Umrah, spesialis kesehatan perjalanan.",
+          tags: ["#Vaksin", "#Kesehatan", "#PersiapanUmrah"],
+          content: `
+            <p>Vaksin meningitis adalah salah satu syarat wajib bagi jamaah umrah dan haji yang ditetapkan oleh Pemerintah Arab Saudi. Selain sebagai syarat administratif, vaksin ini juga melindungi jamaah dari risiko penyakit meningitis yang dapat menular di lingkungan padat seperti Masjidil Haram.</p>
+
+            <h3>Kapan Harus Vaksin?</h3>
+            <p>Vaksin meningitis harus dilakukan minimal 2 minggu sebelum keberangkatan dan maksimal 3 tahun sebelum keberangkatan. Idealnya, vaksin dilakukan 3-4 minggu sebelum berangkat agar antibodi terbentuk sempurna.</p>
+
+            <h3>Di Mana Mendapatkan Vaksin?</h3>
+            <ul>
+              <li>Puskesmas atau klinik kesehatan terdekat</li>
+              <li>Rumah sakit yang menyediakan layanan vaksin perjalanan</li>
+              <li>Klinik KKP (Kantor Kesehatan Pelabuhan) di bandara</li>
+            </ul>
+
+            <h3>Dokumen yang Dibutuhkan</h3>
+            <ul>
+              <li>Kartu vaksin yang sudah diisi dan ditandatangani dokter</li>
+              <li>Bawa paspor untuk pengisian data di kartu vaksin</li>
+            </ul>
+
+            <div class="pull-quote">"Vaksin meningitis bukan hanya syarat administratif, tapi bentuk perlindungan diri dan sesama jamaah dari penyakit berbahaya."</div>
+
+            <p>Pastikan Anda melakukan vaksin meningitis jauh-jauh hari agar tidak terburu-buru menjelang keberangkatan.</p>
+          `
+        },
+        {
+          id: 6,
+          title: "Tata Cara Tawaf yang Benar Sesuai Sunnah",
+          excerpt: "Urutan putaran, doa di setiap sudut, dan hal-hal yang membatalkan tawaf yang wajib diketahui jamaah.",
+          category: "manasik",
+          date: "25 Juni 2026",
+          readTime: "5 menit baca",
+          img: "https://bpkh.go.id/storage/uploads/2024/10/cara-melakukan-tawaf.webp",
+          featured: false,
+          author: "Ustaz Ahmad Farhan",
+          authorImg: "https://picsum.photos/seed/ustaz-ahmad/120/120",
+          authorBio: "Pembimbing Manasik Umrah & Haji, alumni Universitas Islam Madinah.",
+          tags: ["#Tawaf", "#Manasik", "#Umrah"],
+          content: `
+            <p>Tawaf adalah salah satu rukun umrah yang dilakukan dengan mengelilingi Ka'bah sebanyak 7 putaran. Tawaf menjadi momen yang sangat sakral dan menjadi inti dari ibadah umrah. Berikut tata cara tawaf yang benar sesuai sunnah.</p>
+
+            <h3>1. Memulai Tawaf dari Hajar Aswad</h3>
+            <p>Tawaf dimulai dengan menghadap Hajar Aswad (batu hitam) dan mengucapkan <strong>"Bismillahi Allahu Akbar"</strong>. Kemudian usap atau isyaratkan tangan ke arah Hajar Aswad. Ini disebut dengan istilam.</p>
+
+            <h3>2. Jumlah Putaran</h3>
+            <p>Tawaf dilakukan sebanyak 7 putaran. Setiap putaran dihitung setelah melewati Hajar Aswad dan kembali lagi ke titik tersebut.</p>
+
+            <h3>3. Posisi Ka'bah di Sisi Kiri</h3>
+            <p>Dalam tawaf, posisi Ka'bah harus berada di sisi kiri jamaah. Ini adalah ketentuan yang harus diperhatikan agar tawaf sah.</p>
+
+            <div class="pull-quote">"Tawaf adalah simbol bahwa hati seorang muslim hanya berpusat kepada Allah, mengelilingi Baitullah sebagai bentuk pengagungan."</div>
+
+            <h3>4. Hal yang Membatalkan Tawaf</h3>
+            <ul>
+              <li>Meninggalkan lebih dari 3 putaran tawaf (kecuali udzur syar'i)</li>
+              <li>Berbicara selain doa dan zikir</li>
+              <li>Menghadapkan selain ke Ka'bah saat tawaf (sengaja)</li>
+            </ul>
+            <p>Semoga tawaf kita diterima dan menjadi ibadah yang sempurna di sisi Allah SWT.</p>
+          `
+        },
+        {
+          id: 7,
+          title: "Menyesuaikan Diri dengan Cuaca Mekah & Madinah",
+          excerpt: "Perbedaan suhu ekstrem siang dan malam, serta cara menjaga kondisi tubuh tetap fit selama beribadah.",
+          category: "tips",
+          date: "20 Juni 2026",
+          readTime: "4 menit baca",
+          img: "https://mediabanten.com/wp-content/uploads/Cuaca-Makkah-Arab-Saudi.jpg?v=1686111929",
+          featured: false,
+          author: "Tim Rihlah Umrah",
+          authorImg: "https://picsum.photos/seed/rihlah-team/120/120",
+          authorBio: "Tim pendamping jamaah Rihlah Umrah, fokus pada kesehatan dan kenyamanan jamaah.",
+          tags: ["#Cuaca", "#Kesehatan", "#TipsPerjalanan"],
+          content: `
+            <p>Mekah dan Madinah memiliki iklim gurun yang sangat berbeda dengan Indonesia. Suhu bisa sangat panas di siang hari (hingga 45°C) dan dingin di malam hari. Berikut tips menyesuaikan diri dengan cuaca di Tanah Suci.</p>
+
+            <h3>1. Minum Air yang Cukup</h3>
+            <p>Dehidrasi adalah ancaman utama di cuaca panas. Pastikan Anda minum air minimal 2-3 liter per hari. Air zam-zam juga sangat baik untuk diminum sebagai ibadah dan menjaga hidrasi.</p>
+
+            <h3>2. Gunakan Pakaian yang Tepat</h3>
+            <p>Gunakan pakaian berbahan katun tipis yang menyerap keringat. Untuk jamaah wanita, pilih pakaian yang longgar dan menutup aurat namun tetap nyaman.</p>
+
+            <h3>3. Hindari Aktivitas Berat di Siang Hari</h3>
+            <p>Jika memungkinkan, lakukan ibadah seperti tawaf dan sa'i di pagi hari atau malam hari saat suhu lebih sejuk. Manfaatkan waktu siang untuk istirahat dan beribadah di dalam hotel.</p>
+
+            <div class="pull-quote">"Menjaga kesehatan di Tanah Suci adalah bagian dari ibadah — karena dengan tubuh yang fit, ibadah bisa dilakukan dengan lebih khusyuk."</div>
+
+            <h3>4. Bawa Jaket Tipis</h3>
+            <p>Meskipun siang hari panas, malam hari di Makkah dan Madinah bisa sangat dingin, terutama di area Masjidil Haram yang terbuka. Siapkan jaket tipis untuk menghangatkan tubuh.</p>
+          `
+        },
+        {
+          id: 8,
+          title: "Umrah Sekeluarga: Momen yang Tak Terlupakan",
+          excerpt: "Pengalaman keluarga Pak Bambang membawa tiga generasi berangkat umrah bersama dalam satu rombongan.",
+          category: "cerita",
+          date: "18 Juni 2026",
+          readTime: "3 menit baca",
+          img: "https://tse3.mm.bing.net/th/id/OIP.3VXENkT9-K9ATo4QMeG_WAHaJO?r=0&rs=1&pid=ImgDetMain&o=7&rm=3",
+          featured: false,
+          author: "Tim Rihlah Umrah",
+          authorImg: "https://picsum.photos/seed/rihlah-team/120/120",
+          authorBio: "Tim pendamping jamaah Rihlah Umrah, fokus pada pengalaman umrah keluarga.",
+          tags: ["#Keluarga", "#CeritaJamaah", "#Inspirasi"],
+          content: `
+            <p>Pak Bambang dan istri memiliki impian untuk membawa orang tua dan anak-anak mereka berangkat umrah bersama. Setelah bertahun-tahun merencanakan, akhirnya mereka mewujudkannya bersama Rihlah Umrah.</p>
+
+            <h3>Perjalanan Tiga Generasi</h3>
+            <p>Rombongan ini terdiri dari 3 generasi — kakek-nenek, orang tua, dan anak-anak. Dengan pendampingan khusus dari tim Rihlah Umrah, semua berjalan dengan lancar.</p>
+
+            <div class="pull-quote">"Melihat anak cucu berdoa bersama di Masjidil Haram adalah kebahagiaan yang tidak bisa dijelaskan dengan kata-kata." — Ibu Siti, nenek dari rombongan</div>
+
+            <h3>Tips Umrah Keluarga</h3>
+            <ul>
+              <li>Pilih paket yang ramah keluarga dengan kamar quad</li>
+              <li>Persiapkan anak-anak dengan cerita tentang umrah sebelum berangkat</li>
+              <li>Bawa camilan dan mainan kecil untuk mengisi waktu anak-anak</li>
+            </ul>
+            <p>Umrah sekeluarga adalah momen yang akan selalu dikenang sepanjang hayat.</p>
+          `
+        },
+        {
+          id: 9,
+          title: "5 Latihan Fisik Ringan Sebelum Berangkat Umrah",
+          excerpt: "Persiapan stamina sederhana agar kuat berjalan kaki dan tawaf tanpa mudah kelelahan di Tanah Suci.",
+          category: "persiapan",
+          date: "15 Juni 2026",
+          readTime: "4 menit baca",
+          img: "https://tse2.mm.bing.net/th/id/OIP.ugXN3897AUKkcFULl5u5TgHaEL?r=0&rs=1&pid=ImgDetMain&o=7&rm=3",
+          featured: false,
+          author: "dr. Faisal Rahman",
+          authorImg: "https://picsum.photos/seed/dr-faisal/120/120",
+          authorBio: "Dokter tim medis Rihlah Umrah, spesialis kesehatan perjalanan.",
+          tags: ["#Kesehatan", "#PersiapanFisik", "#Latihan"],
+          content: `
+            <p>Umrah adalah ibadah yang menuntut fisik yang prima. Banyak berjalan kaki, tawaf 7 putaran, dan sa'i antara Shafa dan Marwah membutuhkan stamina yang cukup. Berikut 5 latihan ringan yang bisa dilakukan sebelum berangkat.</p>
+
+            <h3>1. Jalan Kaki 20-30 Menit Setiap Hari</h3>
+            <p>Biasakan berjalan kaki setiap hari, minimal 20-30 menit. Ini akan melatih otot kaki dan meningkatkan stamina untuk berjalan di Tanah Suci.</p>
+
+            <h3>2. Naik Turun Tangga</h3>
+            <p>Latihan naik turun tangga akan sangat berguna karena hotel di Makkah dan Madinah seringkali memiliki akses tangga yang perlu dilalui.</p>
+
+            <h3>3. Peregangan Ringan</h3>
+            <p>Lakukan peregangan otot setiap pagi untuk menghindari kram dan cedera saat tawaf dan sa'i.</p>
+
+            <div class="pull-quote">"Latihan fisik adalah bentuk kesiapan kita untuk beribadah. Tubuh yang sehat akan membuat ibadah lebih khusyuk."</div>
+
+            <h3>4. Latihan Pernapasan</h3>
+            <p>Latihan pernapasan dalam dapat membantu menjaga ketenangan saat berada di tengah kerumunan jamaah di Masjidil Haram.</p>
+
+            <h3>5. Istirahat Cukup</h3>
+            <p>Pastikan Anda tidur minimal 7-8 jam per hari sebelum keberangkatan. Stamina yang baik sangat penting untuk ibadah umrah.</p>
+          `
+        },
+        {
+          id: 10,
+          title: "Makna di Balik Sa'i antara Shafa dan Marwah",
+          excerpt: "Kisah Siti Hajar yang menjadi latar sejarah sa'i, serta adab dan doa yang dianjurkan selama pelaksanaannya.",
+          category: "manasik",
+          date: "10 Juni 2026",
+          readTime: "5 menit baca",
+          img: "https://tse3.mm.bing.net/th/id/OIP.rvEXTRrCC0ZkdKr0Rr0pbgHaE8?r=0&rs=1&pid=ImgDetMain&o=7&rm=3",
+          featured: false,
+          author: "Ustaz Ahmad Farhan",
+          authorImg: "https://picsum.photos/seed/ustaz-ahmad/120/120",
+          authorBio: "Pembimbing Manasik Umrah & Haji, alumni Universitas Islam Madinah.",
+          tags: ["#Sai", "#Manasik", "#Sejarah"],
+          content: `
+            <p>Sa'i adalah berjalan dan berlari kecil antara bukit Shafa dan Marwah sebanyak 7 kali. Ibadah ini mengingatkan kita pada perjuangan Siti Hajar yang mencari air untuk putranya, Nabi Ismail AS.</p>
+
+            <h3>Sejarah Sa'i</h3>
+            <p>Ketika Nabi Ibrahim AS meninggalkan Siti Hajar dan Ismail AS di lembah yang gersang, Siti Hajar berlari bolak-balik antara Shafa dan Marwah untuk mencari air. Dari perjuangan itulah kemudian muncul mata air zam-zam yang menjadi berkah hingga kini.</p>
+
+            <h3>Tata Cara Sa'i</h3>
+            <ul>
+              <li>Mulai dari bukit Shafa dan berakhir di bukit Marwah</li>
+              <li>Lakukan 7 kali perjalanan (Shafa ke Marwah = 1 kali)</li>
+              <li>Perbanyak doa dan dzikir selama sa'i</li>
+            </ul>
+
+            <div class="pull-quote">"Sa'i mengajarkan kita tentang kesabaran, keteguhan, dan tawakal kepada Allah dalam setiap keadaan."</div>
+
+            <h3>Doa yang Dianjurkan</h3>
+            <p>Selama sa'i, perbanyaklah membaca doa dan zikir. Tidak ada bacaan khusus yang diwajibkan, namun dianjurkan membaca doa-doa yang diajarkan Rasulullah SAW.</p>
+            <p>Semoga sa'i kita diterima dan menjadi penghapus dosa-dosa kita.</p>
+          `
+        }
+      ];
+
+      // ====== AMBIL ID DARI URL ======
+      const params = new URLSearchParams(window.location.search);
+      const id = parseInt(params.get('id'));
+      const article = blogData.find(p => p.id === id);
+
+      // ====== ELEMEN ======
+      const mainContent = document.getElementById('mainContent');
+      const notFound = document.getElementById('notFound');
+      const relatedSection = document.getElementById('relatedSection');
+
+      // Mapping category ke label
+      const catLabels = {
+        persiapan: 'Persiapan Umrah',
+        manasik: 'Doa & Manasik',
+        tips: 'Tips Perjalanan',
+        cerita: 'Cerita Jamaah'
+      };
+
+      function renderRelated(currentId, category) {
+        const grid = document.getElementById('relatedGrid');
+        grid.innerHTML = '';
+        const related = blogData.filter(p => p.id !== currentId && p.category === category).slice(0, 3);
+        if (related.length < 3) {
+          const others = blogData.filter(p => p.id !== currentId && p.category !== category);
+          const needed = 3 - related.length;
+          for (let i = 0; i < needed && i < others.length; i++) {
+            related.push(others[i]);
+          }
+        }
+        related.slice(0, 3).forEach(p => {
+          const col = document.createElement('div');
+          col.className = 'col-md-4';
+          col.innerHTML = `
+            <div class="article-card">
+              <div class="art-img"><img src="${p.img}" alt="${p.title}" loading="lazy"></div>
+              <div class="art-body">
+                <span class="cat-tag">${catLabels[p.category] || p.category}</span>
+                <h5><a href="blog-details.html?id=${p.id}">${p.title}</a></h5>
+                <a href="blog-details.html?id=${p.id}" class="read-more">Baca Selengkapnya <i class="bi bi-arrow-right"></i></a>
+              </div>
+            </div>
+          `;
+          grid.appendChild(col);
+        });
+      }
+
+      if (article) {
+        // Tampilkan artikel
+        mainContent.classList.remove('d-none');
+        notFound.classList.add('d-none');
+        relatedSection.classList.remove('d-none');
+
+        // Title & Meta
+        document.title = `${article.title} — Rihlah Umrah`;
+        document.getElementById('pageTitle').textContent = `${article.title} — Rihlah Umrah`;
+        document.getElementById('pageDesc').content = article.excerpt;
+        document.getElementById('breadcrumbTitle').textContent = article.title;
+
+        // Header
+        document.getElementById('articleCategory').textContent = catLabels[article.category] || article.category;
+        document.getElementById('articleTitle').textContent = article.title;
+        document.getElementById('articleAuthor').textContent = article.author;
+        document.getElementById('articleDate').textContent = article.date;
+        document.getElementById('articleReadTime').textContent = article.readTime;
+
+        // Hero
+        document.getElementById('articleHeroImg').src = article.img;
+        document.getElementById('articleHeroImg').alt = article.title;
+
+        // Body
+        document.getElementById('articleBody').innerHTML = article.content;
+
+        // Tags
+        const tagsContainer = document.getElementById('articleTags');
+        tagsContainer.innerHTML = '';
+        if (article.tags) {
+          article.tags.forEach(tag => {
+            const a = document.createElement('a');
+            a.href = 'blog.html';
+            a.textContent = tag;
+            tagsContainer.appendChild(a);
+          });
+        }
+
+        // Share Links
+        const url = encodeURIComponent(window.location.href);
+        const title = encodeURIComponent(article.title);
+        document.getElementById('shareWA').href = `https://wa.me/?text=${title}%20-%20${url}`;
+        document.getElementById('shareFB').href = `https://www.facebook.com/sharer/sharer.php?u=${url}`;
+        document.getElementById('shareTwitter').href = `https://twitter.com/intent/tweet?text=${title}&url=${url}`;
+        document.getElementById('shareCopy').addEventListener('click', function(e) {
+          e.preventDefault();
+          navigator.clipboard.writeText(window.location.href).then(() => {
+            const original = this.innerHTML;
+            this.innerHTML = '<i class="bi bi-check"></i>';
+            setTimeout(() => this.innerHTML = original, 2000);
+          });
+        });
+
+        // Author
+        document.getElementById('authorImg').src = article.authorImg || 'https://picsum.photos/seed/default/120/120';
+        document.getElementById('authorName').textContent = article.author;
+        document.getElementById('authorBio').textContent = article.authorBio || 'Kontributor Rihlah Umrah';
+
+        // Related
+        renderRelated(article.id, article.category);
+
+      } else {
+        // Tampilkan not found
+        mainContent.classList.add('d-none');
+        notFound.classList.remove('d-none');
+        relatedSection.classList.add('d-none');
+        document.title = 'Artikel Tidak Ditemukan — Rihlah Umrah';
+        document.getElementById('pageTitle').textContent = 'Artikel Tidak Ditemukan — Rihlah Umrah';
+        document.getElementById('breadcrumbTitle').textContent = 'Artikel Tidak Ditemukan';
+      }
+
+    })();
+  </script>
 </body>
 </html>

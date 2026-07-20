@@ -4,8 +4,8 @@
 <head>
   <meta charset="utf-8">
   <meta content="width=device-width, initial-scale=1.0" name="viewport">
-  <title>Umrah Reguler Nyaman 12 Hari — Rihlah Umrah</title>
-  <meta name="description" content="Detail paket Umrah Reguler Nyaman 12 Hari: itinerary lengkap, fasilitas, pilihan tipe kamar, dan jadwal keberangkatan.">
+  <title id="pageTitle">Detail Paket — Rihlah Umrah</title>
+  <meta name="description" content="Detail lengkap paket umrah: itinerary, fasilitas hotel, jadwal keberangkatan, dan harga per jamaah dari Rihlah Umrah.">
 
   <link href="https://fonts.googleapis.com" rel="preconnect">
   <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
@@ -26,9 +26,6 @@
     h1,h2,h3,h4,.font-display{ font-family:var(--font-display); letter-spacing:.01em; }
     a{ text-decoration:none; }
 
-    .eyebrow{ font-family:var(--font-body); font-weight:700; font-size:.72rem; letter-spacing:.18em; text-transform:uppercase; color:var(--gold-500); display:inline-flex; align-items:center; gap:.5rem; }
-    .eyebrow::before{ content:""; width:22px; height:1px; background:var(--gold-500); display:inline-block; }
-
     .topbar{ background:var(--emerald-950); color:var(--ivory-100); font-size:.82rem; padding:.4rem 0; }
     .topbar a{ color:var(--ivory-100); opacity:.85; }
     .topbar a:hover{ opacity:1; color:var(--gold-400); }
@@ -41,82 +38,70 @@
     .btn-outline-emerald{ border:1px solid var(--emerald-800); color:var(--emerald-900); font-weight:700; padding:.6rem 1.3rem; border-radius:6px; transition:.2s; }
     .btn-outline-emerald:hover{ background:var(--emerald-900); color:#fff; }
 
-    .breadcrumb-strip{ background:var(--ivory-100); padding:1rem 0; font-size:.85rem; }
-    .breadcrumb-strip a{ color:var(--ink-600); }
-    .breadcrumb-strip a:hover{ color:var(--emerald-800); }
-    .breadcrumb-strip .active{ color:var(--emerald-900); font-weight:700; }
+    .page-banner{ background:radial-gradient(120% 160% at 85% 0%, var(--emerald-800) 0%, var(--emerald-950) 55%); color:var(--ivory-50); position:relative; overflow:hidden; padding:2.6rem 0 2.2rem; }
+    .page-banner::before{ content:""; position:absolute; inset:0; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%23DFC35C' stroke-width='0.6' opacity='0.12'%3E%3Cpath d='M60 6l10 20-10 20-10-20z'/%3E%3Cpath d='M6 60l20-10 20 10-20 10z'/%3E%3Cpath d='M114 60l-20-10-20 10 20 10z'/%3E%3Cpath d='M60 114l10-20-10-20-10 20z'/%3E%3C/g%3E%3C/svg%3E"); background-size:220px; pointer-events:none; }
+    .page-banner .breadcrumb{ position:relative; z-index:2; font-size:.85rem; }
+    .page-banner .breadcrumb a{ color:rgba(250,247,239,.7); }
+    .page-banner .breadcrumb a:hover{ color:var(--gold-400); }
+    .page-banner .breadcrumb .active{ color:var(--gold-400); }
+    .page-banner h1{ position:relative; z-index:2; font-size:clamp(1.6rem,2.8vw,2.2rem); margin:.5rem 0 0; }
+
+    .section{ padding:3rem 0; }
 
     /* Gallery */
-    .gallery-wrap{ padding:2rem 0 0; }
-    .gallery-main{ border-radius:18px; overflow:hidden; aspect-ratio:16/9; }
-    .gallery-main img{ width:100%; height:100%; object-fit:cover; display:block; }
-    .gallery-thumbs{ display:grid; grid-template-columns:repeat(4,1fr); gap:.7rem; margin-top:.7rem; }
-    .gallery-thumbs img{ width:100%; aspect-ratio:1/1; object-fit:cover; border-radius:10px; cursor:pointer; border:2px solid transparent; transition:.15s; }
-    .gallery-thumbs img:hover{ border-color:var(--gold-500); }
+    .detail-hero-img{ border-radius:16px; overflow:hidden; aspect-ratio:16/9; position:relative; }
+    .detail-hero-img img{ width:100%; height:100%; object-fit:cover; }
+    .detail-badge{ position:absolute; top:1rem; left:1rem; background:var(--gold-500); color:var(--emerald-950); font-size:.75rem; font-weight:700; padding:.35rem .8rem; border-radius:999px; text-transform:uppercase; letter-spacing:.04em; }
+    .detail-badge.plus{ background:var(--emerald-900); color:#fff; }
+    .detail-rating{ position:absolute; top:1rem; right:1rem; background:rgba(10,46,34,.75); color:#fff; font-size:.8rem; font-weight:700; padding:.3rem .7rem; border-radius:999px; display:flex; align-items:center; gap:.35rem; }
 
-    /* Header info */
-    .pkg-header{ padding:1.8rem 0 0; }
-    .pkg-badges{ display:flex; gap:.5rem; flex-wrap:wrap; margin-bottom:.7rem; }
-    .badge-pill{ font-size:.72rem; font-weight:700; padding:.3rem .8rem; border-radius:999px; text-transform:uppercase; letter-spacing:.04em; }
-    .badge-pill.jenis{ background:var(--emerald-900); color:#fff; }
-    .badge-pill.rating{ background:var(--ivory-100); color:var(--emerald-900); display:inline-flex; align-items:center; gap:.3rem; }
-    .pkg-header h1{ font-size:clamp(1.7rem,2.8vw,2.3rem); margin-bottom:.6rem; }
-    .quick-meta{ display:flex; flex-wrap:wrap; gap:1.3rem; color:var(--ink-600); font-size:.9rem; margin-bottom:1.2rem; }
-    .quick-meta span{ display:flex; align-items:center; gap:.4rem; }
-    .quick-meta i{ color:var(--emerald-800); }
+    /* Tabs / sections */
+    .section-title{ font-size:1.25rem; margin-bottom:1rem; color:var(--emerald-950); }
+    .highlight-list{ list-style:none; padding:0; margin:0; display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:.7rem; }
+    .highlight-list li{ display:flex; align-items:flex-start; gap:.6rem; font-size:.92rem; color:var(--ink-900); background:#fff; border:1px solid rgba(10,46,34,.08); border-radius:10px; padding:.7rem .9rem; }
+    .highlight-list i{ color:var(--gold-500); margin-top:.15rem; }
 
-    /* Sections */
-    .section{ padding:2.4rem 0; }
-    .content-card{ background:#fff; border:1px solid rgba(10,46,34,.08); border-radius:16px; padding:1.8rem; margin-bottom:1.6rem; }
-    .content-card h3{ font-size:1.2rem; margin-bottom:1rem; display:flex; align-items:center; gap:.6rem; }
-    .content-card h3 i{ color:var(--gold-500); }
+    .itinerary-item{ border:1px solid rgba(10,46,34,.1); border-radius:14px; background:#fff; margin-bottom:.9rem; overflow:hidden; }
+    .itinerary-head{ display:flex; align-items:center; gap:.9rem; padding:.9rem 1.1rem; cursor:pointer; }
+    .itinerary-day{ flex-shrink:0; width:42px; height:42px; border-radius:50%; background:var(--emerald-900); color:#fff; font-family:var(--font-display); display:flex; align-items:center; justify-content:center; font-size:.95rem; }
+    .itinerary-title{ font-weight:700; font-size:.96rem; flex:1; }
+    .itinerary-toggle{ color:var(--ink-600); transition:.2s; }
+    .itinerary-item.open .itinerary-toggle{ transform:rotate(180deg); }
+    .itinerary-body{ display:none; padding:0 1.1rem 1.1rem 4.4rem; font-size:.88rem; color:var(--ink-600); }
+    .itinerary-item.open .itinerary-body{ display:block; }
 
-    /* Itinerary accordion */
-    .accordion-item{ border:1px solid rgba(10,46,34,.1); border-radius:10px !important; margin-bottom:.7rem; overflow:hidden; }
-    .accordion-button{ font-weight:700; font-size:.95rem; color:var(--emerald-950); }
-    .accordion-button:not(.collapsed){ background:var(--ivory-100); color:var(--emerald-950); box-shadow:none; }
-    .accordion-button:focus{ box-shadow:none; }
-    .accordion-body{ font-size:.9rem; color:var(--ink-600); }
-    .accordion-body ul{ padding-left:1.1rem; margin:.4rem 0 0; }
+    .fasilitas-card{ background:#fff; border:1px solid rgba(10,46,34,.08); border-radius:14px; padding:1.2rem 1.3rem; height:100%; }
+    .fasilitas-card h6{ font-weight:700; margin-bottom:.8rem; display:flex; align-items:center; gap:.5rem; }
+    .fasilitas-card ul{ list-style:none; padding:0; margin:0; font-size:.88rem; }
+    .fasilitas-card li{ display:flex; align-items:flex-start; gap:.5rem; margin-bottom:.55rem; color:var(--ink-900); }
+    .fasilitas-card.included li i{ color:var(--emerald-700); }
+    .fasilitas-card.excluded li i{ color:var(--clay-600); }
 
-    /* Fasilitas */
-    .fasilitas-list{ list-style:none; padding:0; margin:0; }
-    .fasilitas-list li{ display:flex; gap:.6rem; margin-bottom:.6rem; font-size:.9rem; }
-    .fasilitas-list.included i{ color:var(--emerald-800); }
-    .fasilitas-list.excluded i{ color:var(--clay-600); }
+    .hotel-info{ background:var(--ivory-100); border-radius:14px; padding:1.2rem 1.3rem; font-size:.9rem; color:var(--ink-900); }
 
-    /* Harga kamar table */
-    .table-harga{ width:100%; border-collapse:separate; border-spacing:0; font-size:.9rem; }
-    .table-harga th{ background:var(--emerald-950); color:#fff; padding:.8rem 1rem; text-align:left; font-family:var(--font-body); font-weight:700; }
-    .table-harga th:first-child{ border-radius:10px 0 0 0; }
-    .table-harga th:last-child{ border-radius:0 10px 0 0; }
-    .table-harga td{ padding:.8rem 1rem; border-bottom:1px solid rgba(10,46,34,.08); }
-    .table-harga tr:last-child td{ border-bottom:none; }
-    .table-harga .price-cell{ font-weight:700; color:var(--emerald-900); }
+    /* Sticky booking box */
+    .book-box{ background:#fff; border:1px solid rgba(10,46,34,.1); border-radius:16px; padding:1.5rem; box-shadow:0 25px 55px -35px rgba(10,46,34,.4); position:sticky; top:100px; }
+    .book-box .price{ font-family:var(--font-display); font-size:1.6rem; color:var(--emerald-900); }
+    .book-box .price small{ font-family:var(--font-body); font-size:.75rem; color:var(--ink-600); font-weight:600; display:block; }
+    .book-box hr{ border-color:rgba(10,46,34,.1); }
+    .book-box .meta-row{ display:flex; justify-content:space-between; font-size:.88rem; padding:.4rem 0; color:var(--ink-600); }
+    .book-box .meta-row b{ color:var(--ink-900); }
+    .book-box .btn{ width:100%; margin-top:.5rem; }
+    .jadwal-list{ list-style:none; padding:0; margin:0; font-size:.85rem; }
+    .jadwal-list li{ display:flex; justify-content:space-between; padding:.45rem 0; border-bottom:1px dashed rgba(10,46,34,.12); }
+    .jadwal-list li:last-child{ border-bottom:0; }
+    .kuota-tag{ font-size:.72rem; font-weight:700; padding:.15rem .5rem; border-radius:999px; }
+    .kuota-tag.tersedia{ background:rgba(27,122,82,.12); color:var(--emerald-800); }
+    .kuota-tag.terbatas{ background:rgba(201,162,39,.15); color:#8a6c14; }
 
-    /* Syarat */
-    .syarat-list{ list-style:none; padding:0; margin:0; }
-    .syarat-list li{ display:flex; gap:.7rem; margin-bottom:.8rem; font-size:.9rem; }
-    .syarat-list .num{ width:26px; height:26px; border-radius:50%; background:var(--ivory-100); color:var(--emerald-900); font-weight:700; font-size:.78rem; display:flex; align-items:center; justify-content:center; flex-shrink:0; font-family:var(--font-display); }
+    .helpbox{ background:var(--ivory-100); border-radius:16px; padding:1.8rem; display:flex; align-items:center; gap:1.2rem; flex-wrap:wrap; justify-content:space-between; margin-top:2.4rem; }
+    .helpbox .icon-wrap{ width:52px; height:52px; border-radius:12px; background:#fff; display:flex; align-items:center; justify-content:center; color:var(--emerald-800); font-size:1.5rem; flex-shrink:0; }
 
-    /* Sidebar booking */
-    .sticky-side{ position:sticky; top:100px; }
-    .booking-mini{ background:#fff; border:1px solid rgba(10,46,34,.1); border-radius:18px; padding:1.7rem; box-shadow:0 25px 50px -30px rgba(10,46,34,.35); }
-    .booking-mini .price-big{ font-family:var(--font-display); font-size:1.7rem; color:var(--emerald-900); }
-    .booking-mini .price-big small{ font-family:var(--font-body); font-size:.72rem; color:var(--ink-600); font-weight:600; }
-    .booking-mini .form-label{ font-size:.8rem; font-weight:700; }
-    .booking-mini .form-control, .booking-mini .form-select{ border-radius:8px; border:1px solid rgba(10,46,34,.18); padding:.55rem .75rem; font-size:.9rem; }
-    .booking-mini .form-control:focus, .booking-mini .form-select:focus{ border-color:var(--emerald-700); box-shadow:0 0 0 .2rem rgba(20,92,63,.15); }
-    .seat-info{ display:flex; align-items:center; gap:.5rem; font-size:.82rem; color:var(--clay-600); font-weight:700; margin:.6rem 0 1rem; }
-    .wa-btn{ display:flex; align-items:center; justify-content:center; gap:.6rem; background:#25D366; color:#fff; font-weight:700; padding:.7rem 1.2rem; border-radius:10px; width:100%; margin-top:.6rem; }
-    .wa-btn:hover{ background:#1EBE5D; color:#fff; }
-
-    /* Related */
-    .related-card{ background:#fff; border-radius:14px; overflow:hidden; border:1px solid rgba(10,46,34,.08); height:100%; }
+    .related-card{ background:#fff; border-radius:14px; overflow:hidden; border:1px solid rgba(10,46,34,.08); height:100%; display:flex; flex-direction:column; transition:.2s; }
+    .related-card:hover{ transform:translateY(-4px); box-shadow:0 20px 40px -28px rgba(10,46,34,.35); }
     .related-card img{ width:100%; aspect-ratio:4/3; object-fit:cover; }
-    .related-body{ padding:1rem 1.1rem; }
-    .related-body h6{ font-size:.95rem; margin-bottom:.3rem; }
-    .related-body .price{ color:var(--emerald-900); font-weight:700; font-family:var(--font-display); font-size:1rem; }
+    .related-card .body{ padding:1rem; }
+    .related-card .price{ font-family:var(--font-display); color:var(--emerald-900); font-size:1.05rem; }
 
     footer.site-footer{ background:var(--emerald-950); color:rgba(250,247,239,.75); padding:3.5rem 0 1.5rem; }
     footer.site-footer h5{ color:#fff; font-family:var(--font-display); margin-bottom:1rem; }
@@ -125,7 +110,7 @@
     footer.site-footer .social-links a{ width:36px; height:36px; border-radius:50%; border:1px solid rgba(250,247,239,.25); display:inline-flex; align-items:center; justify-content:center; margin-right:.5rem; }
     .footer-bottom{ border-top:1px solid rgba(250,247,239,.12); margin-top:2.5rem; padding-top:1.3rem; font-size:.82rem; text-align:center; }
 
-    @media (max-width:991px){ .sticky-side{ position:static; margin-top:2rem; } }
+    @media (max-width: 991px){ .book-box{ position:static; margin-top:1.5rem; } }
   </style>
 </head>
 
@@ -134,297 +119,125 @@
   <div class="topbar">
     <div class="container d-flex justify-content-between align-items-center flex-wrap gap-2">
       <div class="d-flex gap-3">
-        <a href="tel:+628123456789"><i class="bi bi-telephone-fill me-1"></i>+62 812 3456 789</a>
-        <a href="mailto:halo@rihlahumrah.id" class="d-none d-md-inline"><i class="bi bi-envelope-fill me-1"></i>halo@rihlahumrah.id</a>
+        <a href="tel:+6287865503625"><i class="bi bi-telephone-fill me-1"></i>+62 878 6550 3625</a>
+        <a href="mailto:purwoasriofficial@gmail.com" class="d-none d-md-inline"><i class="bi bi-envelope-fill me-1"></i>purwoasriofficial@gmail.com</a>
       </div>
       <div class="d-flex align-items-center gap-3">
         <span class="d-none d-sm-inline"><i class="bi bi-patch-check-fill me-1" style="color:var(--gold-400)"></i>Izin Resmi PPIU Kemenag No. 551/2019</span>
-        <a href="index.html#kontak"><i class="bi bi-whatsapp me-1"></i>Chat Admin</a>
+        <a href="kontak.html"><i class="bi bi-whatsapp me-1"></i>Chat Admin</a>
       </div>
     </div>
   </div>
 
   <nav class="navbar navbar-expand-lg navbar-rihlah sticky-top">
     <div class="container">
-      <a href="index.html" class="brand-mark">
-        <svg width="30" height="30" viewBox="0 0 30 30" fill="none"><path d="M15 2 L18 11 L27 11 L20 16.5 L22.5 26 L15 20.5 L7.5 26 L10 16.5 L3 11 L12 11 Z" fill="#C9A227"/></svg>
-        Rihlah <span style="color:var(--gold-500)">Umrah</span>
-      </a>
+      <a href="index.html" class="brand-mark">Rihlah <span style="color:var(--gold-500)">Umrah</span></a>
       <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMain"><span class="navbar-toggler-icon"></span></button>
       <div class="collapse navbar-collapse" id="navMain">
         <ul class="navbar-nav ms-auto align-items-lg-center">
-          <li class="nav-item"><a class="nav-link" href="index.html#beranda">Beranda</a></li>
+          <li class="nav-item"><a class="nav-link" href="index.html">Beranda</a></li>
           <li class="nav-item"><a class="nav-link" href="tentang-kami.html">Tentang Kami</a></li>
           <li class="nav-item"><a class="nav-link active" href="paket-umrah.html">Paket Umrah</a></li>
-          <li class="nav-item"><a class="nav-link" href="index.html#jadwal">Jadwal</a></li>
           <li class="nav-item"><a class="nav-link" href="galeri.html">Galeri</a></li>
           <li class="nav-item"><a class="nav-link" href="blog.html">Blog</a></li>
           <li class="nav-item"><a class="nav-link" href="syarat-faq.html">Syarat & FAQ</a></li>
           <li class="nav-item"><a class="nav-link" href="kontak.html">Kontak</a></li>
-          <li class="nav-item ms-lg-2 mt-2 mt-lg-0"><a class="btn btn-gold" href="#booking"><i class="bi bi-calendar-check me-1"></i>Daftar Sekarang</a></li>
+          <li class="nav-item ms-lg-2 mt-2 mt-lg-0"><a class="btn btn-gold" href="daftar.html">Daftar Sekarang</a></li>
         </ul>
       </div>
     </div>
   </nav>
 
-  <div class="breadcrumb-strip">
+  <section class="page-banner">
     <div class="container">
-      <a href="index.html">Beranda</a> <span class="mx-1">/</span>
-      <a href="paket-umrah.html">Paket Umrah</a> <span class="mx-1">/</span>
-      <span class="active">Umrah Reguler Nyaman 12 Hari</span>
+      <nav class="breadcrumb mb-0"><a href="index.html">Beranda</a> <span class="mx-1">/</span> <a href="paket-umrah.html">Paket Umrah</a> <span class="mx-1">/</span> <span class="active" id="crumbTitle">Detail Paket</span></nav>
+      <h1 id="bannerTitle">Memuat paket…</h1>
     </div>
-  </div>
+  </section>
 
-  <!-- Gallery -->
-  <div class="container gallery-wrap">
-    <div class="gallery-main">
-      <img id="mainImg" src="https://picsum.photos/seed/umrah-reguler-12-main/1000/560" alt="Umrah Reguler Nyaman 12 Hari">
-    </div>
-    <div class="gallery-thumbs">
-      <img src="https://picsum.photos/seed/umrah-reguler-12-1/300/300" onclick="document.getElementById('mainImg').src=this.src" alt="Foto hotel">
-      <img src="https://picsum.photos/seed/umrah-reguler-12-2/300/300" onclick="document.getElementById('mainImg').src=this.src" alt="Foto kamar">
-      <img src="https://picsum.photos/seed/umrah-reguler-12-3/300/300" onclick="document.getElementById('mainImg').src=this.src" alt="Foto pesawat">
-      <img src="https://picsum.photos/seed/umrah-reguler-12-4/300/300" onclick="document.getElementById('mainImg').src=this.src" alt="Foto jamaah">
-    </div>
-  </div>
+  <section class="section">
+    <div class="container">
+      <div class="row g-4">
 
-  <!-- Header info -->
-  <div class="container pkg-header">
-    <div class="pkg-badges">
-      <span class="badge-pill jenis">Umrah Reguler</span>
-      <span class="badge-pill rating"><i class="bi bi-star-fill" style="color:var(--gold-500)"></i>4.9 (186 ulasan)</span>
-    </div>
-    <h1>Umrah Reguler Nyaman 12 Hari</h1>
-    <div class="quick-meta">
-      <span><i class="bi bi-clock"></i>12 Hari Perjalanan</span>
-      <span><i class="bi bi-airplane"></i>Penerbangan Langsung (Garuda Indonesia)</span>
-      <span><i class="bi bi-geo-alt"></i>Mekah & Madinah</span>
-      <span><i class="bi bi-building"></i>Hotel Bintang 4, ±150m dari Masjidil Haram & Nabawi</span>
-    </div>
-  </div>
+        <!-- KOLOM KIRI: konten detail -->
+        <div class="col-lg-8">
 
-  <!-- Content + Sidebar -->
-  <div class="container section">
-    <div class="row g-4">
-      <div class="col-lg-8">
-
-        <div class="content-card">
-          <h3><i class="bi bi-info-circle-fill"></i>Tentang Paket Ini</h3>
-          <p style="color:var(--ink-600); margin:0;">Paket Umrah Reguler Nyaman dirancang untuk jamaah yang menginginkan keseimbangan antara harga terjangkau dan kenyamanan. Hotel dipilih sedekat mungkin dengan kedua masjid agar waktu ibadah lebih maksimal, dengan bimbingan manasik penuh sebelum keberangkatan dan pendampingan ustaz selama di Tanah Suci.</p>
-        </div>
-
-        <div class="content-card">
-          <h3><i class="bi bi-map-fill"></i>Itinerary Perjalanan</h3>
-          <div class="accordion" id="itineraryAccordion">
-
-            <div class="accordion-item">
-              <h2 class="accordion-header">
-                <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#day1">Hari 1–2 — Keberangkatan & Kedatangan di Madinah</button>
-              </h2>
-              <div id="day1" class="accordion-collapse collapse show" data-bs-parent="#itineraryAccordion">
-                <div class="accordion-body">
-                  Penerbangan dari Jakarta menuju Madinah. Tiba di Bandara Amir Muhammad bin Abdulaziz, check-in hotel, istirahat, dan persiapan menuju Masjid Nabawi.
-                </div>
-              </div>
-            </div>
-
-            <div class="accordion-item">
-              <h2 class="accordion-header">
-                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#day2">Hari 3–6 — Ibadah di Madinah</button>
-              </h2>
-              <div id="day2" class="accordion-collapse collapse" data-bs-parent="#itineraryAccordion">
-                <div class="accordion-body">
-                  Salat Arbain di Masjid Nabawi, ziarah Raudhah, kunjungan ke Jabal Uhud, Masjid Quba, dan Kebun Kurma. Bimbingan tata cara ziarah oleh ustaz pendamping.
-                </div>
-              </div>
-            </div>
-
-            <div class="accordion-item">
-              <h2 class="accordion-header">
-                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#day3">Hari 7 — Perjalanan Menuju Mekah</button>
-              </h2>
-              <div id="day3" class="accordion-collapse collapse" data-bs-parent="#itineraryAccordion">
-                <div class="accordion-body">
-                  Miqat di Bir Ali, perjalanan darat menuju Mekah, check-in hotel, dan pelaksanaan umrah pertama dibimbing langsung oleh ustaz pembimbing.
-                </div>
-              </div>
-            </div>
-
-            <div class="accordion-item">
-              <h2 class="accordion-header">
-                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#day4">Hari 8–11 — Ibadah di Mekah</button>
-              </h2>
-              <div id="day4" class="accordion-collapse collapse" data-bs-parent="#itineraryAccordion">
-                <div class="accordion-body">
-                  Salat berjamaah di Masjidil Haram, tawaf sunnah, ziarah Jabal Rahmah, Muzdalifah, dan Museum Kabah. Waktu bebas untuk ibadah pribadi dan belanja oleh-oleh.
-                </div>
-              </div>
-            </div>
-
-            <div class="accordion-item">
-              <h2 class="accordion-header">
-                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#day5">Hari 12 — Kepulangan</button>
-              </h2>
-              <div id="day5" class="accordion-collapse collapse" data-bs-parent="#itineraryAccordion">
-                <div class="accordion-body">
-                  Tawaf wada (perpisahan), check-out hotel, dan penerbangan kembali menuju Jakarta.
-                </div>
-              </div>
-            </div>
-
+          <div class="detail-hero-img mb-4">
+            <img id="heroImg" src="" alt="">
+            <span class="detail-badge" id="heroBadge"></span>
+            <span class="detail-rating"><i class="bi bi-star-fill" style="color:#DFC35C"></i><span id="heroRating"></span></span>
           </div>
-        </div>
 
-        <div class="content-card">
-          <h3><i class="bi bi-clipboard-check-fill"></i>Fasilitas</h3>
-          <div class="row g-4">
+          <h2 class="section-title" id="titleDetail"></h2>
+          <p id="descDetail" class="mb-4" style="color:var(--ink-600)"></p>
+
+          <h3 class="section-title">Keunggulan Paket</h3>
+          <ul class="highlight-list mb-5" id="highlightList"></ul>
+
+          <h3 class="section-title">Rencana Perjalanan (Itinerary)</h3>
+          <div id="itineraryList" class="mb-5"></div>
+
+          <h3 class="section-title">Fasilitas</h3>
+          <div class="row g-3 mb-5">
             <div class="col-md-6">
-              <div class="filter-group-label" style="color:var(--emerald-800); font-size:.78rem; font-weight:700; margin-bottom:.6rem;">TERMASUK</div>
-              <ul class="fasilitas-list included">
-                <li><i class="bi bi-check-circle-fill"></i>Tiket pesawat PP kelas ekonomi</li>
-                <li><i class="bi bi-check-circle-fill"></i>Hotel bintang 4 di Mekah & Madinah</li>
-                <li><i class="bi bi-check-circle-fill"></i>Visa umrah & handling bandara</li>
-                <li><i class="bi bi-check-circle-fill"></i>Transportasi bus ber-AC selama di Tanah Suci</li>
-                <li><i class="bi bi-check-circle-fill"></i>Makan 3x sehari (prasmanan)</li>
-                <li><i class="bi bi-check-circle-fill"></i>Pembimbing ustaz & manasik sebelum berangkat</li>
-                <li><i class="bi bi-check-circle-fill"></i>Perlengkapan umrah (koper, ihram, kain seragam)</li>
-                <li><i class="bi bi-check-circle-fill"></i>Asuransi perjalanan</li>
-              </ul>
+              <div class="fasilitas-card included">
+                <h6><i class="bi bi-check-circle-fill" style="color:var(--emerald-700)"></i>Sudah Termasuk</h6>
+                <ul id="includeList"></ul>
+              </div>
             </div>
             <div class="col-md-6">
-              <div class="filter-group-label" style="color:var(--clay-600); font-size:.78rem; font-weight:700; margin-bottom:.6rem;">TIDAK TERMASUK</div>
-              <ul class="fasilitas-list excluded">
-                <li><i class="bi bi-x-circle-fill"></i>Vaksin meningitis (diurus mandiri sebelum berangkat)</li>
-                <li><i class="bi bi-x-circle-fill"></i>Pengeluaran pribadi (laundry, oleh-oleh, dll.)</li>
-                <li><i class="bi bi-x-circle-fill"></i>Kelebihan bagasi di luar ketentuan maskapai</li>
-                <li><i class="bi bi-x-circle-fill"></i>Dam / fidyah bila diperlukan</li>
-              </ul>
+              <div class="fasilitas-card excluded">
+                <h6><i class="bi bi-x-circle-fill" style="color:var(--clay-600)"></i>Belum Termasuk</h6>
+                <ul id="excludeList"></ul>
+              </div>
             </div>
           </div>
+
+          <h3 class="section-title">Akomodasi Hotel</h3>
+          <div class="hotel-info mb-5" id="hotelInfo"></div>
+
         </div>
 
-        <div class="content-card">
-          <h3><i class="bi bi-cash-stack"></i>Pilihan Harga per Tipe Kamar</h3>
-          <div class="table-responsive">
-            <table class="table-harga">
-              <thead>
-                <tr><th>Tipe Kamar</th><th>Isi per Kamar</th><th>Harga / Jamaah</th></tr>
-              </thead>
-              <tbody>
-                <tr><td>Quad</td><td>4 orang</td><td class="price-cell">Rp 29.900.000</td></tr>
-                <tr><td>Triple</td><td>3 orang</td><td class="price-cell">Rp 32.500.000</td></tr>
-                <tr><td>Double</td><td>2 orang</td><td class="price-cell">Rp 36.200.000</td></tr>
-              </tbody>
-            </table>
+        <!-- KOLOM KANAN: booking box -->
+        <div class="col-lg-4">
+          <div class="book-box">
+            <div class="price"><span id="priceDetail"></span><small>per jamaah, kamar quad</small></div>
+            <hr>
+            <div class="meta-row"><span>Durasi</span><b id="metaDurasi"></b></div>
+            <div class="meta-row"><span>Jenis Paket</span><b id="metaJenis"></b></div>
+            <div class="meta-row"><span>Rating Jamaah</span><b id="metaRating"></b></div>
+            <hr>
+            <div class="filter-group-label mb-2" style="font-size:.72rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--ink-600);">Jadwal Keberangkatan</div>
+            <ul class="jadwal-list" id="jadwalList"></ul>
+            <a href="https://wa.me/6287865503625" target="_blank" class="btn btn-gold"><i class="bi bi-whatsapp me-2"></i>Daftar via WhatsApp</a>
+            <a href="daftar.html" class="btn btn-outline-emerald">Isi Formulir Pendaftaran</a>
           </div>
-        </div>
-
-        <div class="content-card mb-0">
-          <h3><i class="bi bi-file-earmark-text-fill"></i>Syarat Pendaftaran</h3>
-          <ul class="syarat-list">
-            <li><span class="num">1</span><div>Paspor asli minimal berlaku 8 bulan sejak tanggal keberangkatan</div></li>
-            <li><span class="num">2</span><div>Kartu vaksin meningitis (meningokokus) yang masih berlaku</div></li>
-            <li><span class="num">3</span><div>Pas foto terbaru latar putih ukuran 4x6, sebanyak 4 lembar</div></li>
-            <li><span class="num">4</span><div>Fotokopi KTP dan Kartu Keluarga</div></li>
-            <li><span class="num">5</span><div>Uang muka pendaftaran, pelunasan paling lambat 30 hari sebelum keberangkatan</div></li>
-          </ul>
         </div>
 
       </div>
 
-      <!-- Sidebar -->
-      <div class="col-lg-4">
-        <div class="sticky-side" id="booking">
-          <div class="booking-mini">
-            <div class="price-big">Rp 29.900.000 <small>mulai dari / jamaah</small></div>
-            <div class="seat-info"><i class="bi bi-exclamation-circle-fill"></i>Sisa 9 seat untuk jadwal 20 Okt 2026</div>
-
-            <form id="miniBookingForm">
-              <div class="mb-2">
-                <label class="form-label">Nama Lengkap</label>
-                <input type="text" class="form-control" placeholder="Nama sesuai KTP/Paspor" required>
-              </div>
-              <div class="mb-2">
-                <label class="form-label">No. WhatsApp</label>
-                <input type="tel" class="form-control" placeholder="08xx xxxx xxxx" required>
-              </div>
-              <div class="mb-2">
-                <label class="form-label">Tipe Kamar</label>
-                <select class="form-select">
-                  <option>Quad — Rp 29.900.000</option>
-                  <option>Triple — Rp 32.500.000</option>
-                  <option>Double — Rp 36.200.000</option>
-                </select>
-              </div>
-              <div class="mb-3">
-                <label class="form-label">Jumlah Jamaah</label>
-                <input type="number" class="form-control" min="1" value="1">
-              </div>
-              <button type="submit" class="btn btn-gold w-100 py-2"><i class="bi bi-send-check me-2"></i>Ajukan Pendaftaran</button>
-            </form>
-
-            <div class="form-success d-none" id="miniBookingSuccess" style="text-align:center; padding:1.6rem 0;">
-              <div style="width:52px; height:52px; border-radius:50%; background:var(--ivory-100); color:var(--emerald-800); display:flex; align-items:center; justify-content:center; font-size:1.6rem; margin:0 auto .9rem;"><i class="bi bi-check-lg"></i></div>
-              <h4 style="font-size:1rem; margin-bottom:.5rem;">Terima kasih!</h4>
-              <p style="color:var(--ink-600); font-size:.85rem; margin-bottom:1rem;">Pertanyaan Anda sedang disampaikan ke admin. Kami akan menghubungi via WhatsApp dalam 1x24 jam.</p>
-              <button type="button" class="btn btn-outline-emerald w-100" id="miniBookingReset"><i class="bi bi-arrow-counterclockwise me-2"></i>Isi Form Lain</button>
-            </div>
-
-            <a href="https://wa.me/628123456789" target="_blank" class="wa-btn"><i class="bi bi-whatsapp fs-5"></i>Tanya Admin via WhatsApp</a>
+      <div class="helpbox">
+        <div class="d-flex align-items-center gap-3">
+          <div class="icon-wrap"><i class="bi bi-headset"></i></div>
+          <div>
+            <strong style="display:block;">Masih ada pertanyaan soal paket ini?</strong>
+            <span style="color:var(--ink-600); font-size:.9rem;">Tim kami siap bantu jelaskan detail, jadwal, dan cara cicilan pembayaran.</span>
           </div>
         </div>
+        <a href="https://wa.me/628123456789" target="_blank" class="btn btn-gold"><i class="bi bi-whatsapp me-2"></i>Konsultasi Gratis</a>
       </div>
+
+      <h3 class="section-title mt-5 mb-4">Paket Lainnya yang Mungkin Anda Suka</h3>
+      <div class="row g-4" id="relatedGrid"></div>
+
     </div>
-  </div>
-
-  <!-- Related packages -->
-  <div class="container section pt-0">
-    <div class="section-title mb-3">
-      <span class="eyebrow">Mungkin Anda Suka</span>
-      <h2 style="font-size:clamp(1.4rem,2.2vw,1.8rem); margin:.5rem 0 0;">Paket Umrah Lainnya</h2>
-    </div>
-    <div class="row g-4">
-      <div class="col-md-4">
-        <div class="related-card">
-          <img src="https://picsum.photos/seed/umrah-reguler-9/400/300" alt="Umrah Reguler Hemat 9 Hari">
-          <div class="related-body">
-            <h6>Umrah Reguler Hemat</h6>
-            <div class="price">Rp 23.500.000</div>
-          </div>
-        </div>
-      </div>
-      <div class="col-md-4">
-        <div class="related-card">
-          <img src="https://picsum.photos/seed/umrah-plus-dubai/400/300" alt="Umrah Plus Dubai">
-          <div class="related-body">
-            <h6>Umrah Plus Dubai</h6>
-            <div class="price">Rp 37.500.000</div>
-          </div>
-        </div>
-      </div>
-      <div class="col-md-4">
-        <div class="related-card">
-          <img src="https://picsum.photos/seed/umrah-plus-turki/400/300" alt="Umrah Plus Turki">
-          <div class="related-body">
-            <h6>Umrah Plus Turki</h6>
-            <div class="price">Rp 39.900.000</div>
-          </div>
-        </div>
-      </div>
-    </div>
-    <div class="text-center mt-4">
-      <a href="paket-umrah.html" class="btn-outline-emerald d-inline-flex align-items-center gap-2"><i class="bi bi-grid-3x3-gap"></i>Lihat Semua Paket</a>
-    </div>
-  </div>
+  </section>
 
   <footer class="site-footer">
     <div class="container">
       <div class="row g-4">
         <div class="col-lg-4 col-md-6">
-          <div style="color:#fff; display:flex; align-items:center; gap:.55rem; font-family:var(--font-display); font-size:1.4rem;">
-            <svg width="26" height="26" viewBox="0 0 30 30" fill="none"><path d="M15 2 L18 11 L27 11 L20 16.5 L22.5 26 L15 20.5 L7.5 26 L10 16.5 L3 11 L12 11 Z" fill="#C9A227"/></svg>
-            Rihlah Umrah
-          </div>
+          <div style="color:#fff; display:flex; align-items:center; gap:.55rem; font-family:var(--font-display); font-size:1.4rem;">Rihlah Umrah</div>
           <p class="mt-3" style="font-size:.9rem;">Penyelenggara Perjalanan Ibadah Umrah resmi (PPIU) — melayani jamaah dengan bimbingan penuh dari persiapan hingga pulang ke Tanah Air.</p>
           <div class="social-links mt-3">
             <a href="#"><i class="bi bi-instagram"></i></a>
@@ -439,7 +252,6 @@
             <a href="index.html#beranda">Beranda</a>
             <a href="tentang-kami.html">Tentang Kami</a>
             <a href="paket-umrah.html">Paket Umrah</a>
-            <a href="index.html#jadwal">Jadwal</a>
             <a href="galeri.html">Galeri</a>
             <a href="blog.html">Blog</a>
             <a href="syarat-faq.html">Syarat & FAQ</a>
@@ -449,17 +261,17 @@
         <div class="col-lg-3 col-md-6">
           <h5>Paket Populer</h5>
           <div class="d-flex flex-column gap-2">
-            <a href="paket-umrah.html">Umrah Reguler 9 Hari</a>
-            <a href="detail-paket.html">Umrah Reguler 12 Hari</a>
-            <a href="paket-umrah.html">Umrah Plus Dubai</a>
-            <a href="paket-umrah.html">Umrah Plus Turki</a>
+            <a href="detail-paket.html?id=2">Umrah Reguler 12 Hari</a>
+            <a href="detail-paket.html?id=3">Umrah Plus Dubai</a>
+            <a href="detail-paket.html?id=4">Umrah Plus Turki</a>
+            <a href="paket-umrah.html">Lihat Semua Paket</a>
           </div>
         </div>
         <div class="col-lg-3 col-md-6">
           <h5>Kontak</h5>
           <p style="font-size:.9rem;"><i class="bi bi-geo-alt me-2"></i>Jl. Tegalsari Kidul No. 123, Banyuwangi</p>
-          <p style="font-size:.9rem;"><i class="bi bi-telephone me-2"></i>+62 812 3456 789</p>
-          <p style="font-size:.9rem;"><i class="bi bi-envelope me-2"></i>halo@rihlahumrah.id</p>
+          <p style="font-size:.9rem;"><i class="bi bi-telephone me-2"></i>+62 878 6550 3625</p>
+          <p style="font-size:.9rem;"><i class="bi bi-envelope me-2"></i>purwoasriofficial@gmail.com</p>
         </div>
       </div>
       <div class="footer-bottom">© 2026 Rihlah Umrah. Seluruh hak cipta dilindungi. Izin PPIU Kemenag RI No. 551/2019.</div>
@@ -468,28 +280,238 @@
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script>
-    (function(){
-      const form = document.getElementById('miniBookingForm');
-      const successBox = document.getElementById('miniBookingSuccess');
-      const resetBtn = document.getElementById('miniBookingReset');
-      if(!form) return;
+  (function(){
 
-      form.addEventListener('submit', function(e){
-        e.preventDefault();
-        if(!form.checkValidity()){
-          form.reportValidity();
-          return;
-        }
-        form.classList.add('d-none');
-        successBox.classList.remove('d-none');
-      });
+    // ====== DATA SEMUA PAKET (samakan dengan paket-umrah.html) ======
+    const paketData = {
+      1:{ title:"Umrah Reguler Hemat", jenis:"reguler", durasi:9, harga:23500000, rating:4.7,
+          img:"https://arrayyan.travel/wp-content/uploads/2023/08/WhatsApp-Image-2023-08-14-at-11.17.12.jpeg",
+          desc:"Paket umrah 9 hari dengan harga bersahabat, penerbangan langsung tanpa transit, dan hotel yang tetap dekat dengan Masjidil Haram maupun Masjid Nabawi. Cocok untuk jamaah yang ingin ibadah khusyuk tanpa perjalanan panjang.",
+          hotel:"Hotel bintang 3 berjarak <b>±350m</b> dari Masjidil Haram (Makkah) dan <b>±200m</b> dari Masjid Nabawi (Madinah). Kamar ber-AC dengan pilihan quad/triple, sarapan & makan malam prasmanan.",
+          highlights:["Penerbangan langsung, tanpa transit","Hotel dekat kedua Masjid","Bimbingan manasik 2x sebelum berangkat","Muthawif berpengalaman mendampingi selama di tanah suci"],
+          include:["Tiket pesawat PP kelas ekonomi","Visa umrah","Hotel selama di Makkah & Madinah","Makan 3x sehari (prasmanan)","Transportasi bus AC antar kota","Manasik umrah & perlengkapan (koper, ihram, kain)","Muthawif & tour leader"],
+          exclude:["Paspor & suntik meningitis","Kelebihan bagasi","Pengeluaran pribadi (laundry, telepon, dll)","Tips muthawif & sopir","Suntik vaksin tambahan jika diperlukan"],
+          jadwal:[{tgl:"12 Sep 2026",status:"tersedia"},{tgl:"03 Okt 2026",status:"tersedia"},{tgl:"21 Nov 2026",status:"terbatas"}] },
 
-      resetBtn.addEventListener('click', function(){
-        form.reset();
-        successBox.classList.add('d-none');
-        form.classList.remove('d-none');
-      });
-    })();
+      2:{ title:"Umrah Reguler Nyaman", jenis:"reguler", durasi:12, harga:29900000, rating:4.9,
+          img:"https://i.ytimg.com/vi/uGhmI71l1OI/maxresdefault.jpg",
+          desc:"Paket 12 hari dengan hotel bintang 4 yang jauh lebih dekat ke kedua masjid, waktu ibadah lebih leluasa, dan penerbangan langsung. Pilihan favorit jamaah yang mengutamakan kenyamanan.",
+          hotel:"Hotel bintang 4 berjarak <b>±150m</b> dari Masjidil Haram maupun Masjid Nabawi. Kamar lebih luas, sarapan & makan malam prasmanan menu Indonesia.",
+          highlights:["Hotel bintang 4 super dekat masjid","Waktu ibadah lebih leluasa (12 hari)","Penerbangan langsung","City tour singkat Makkah & Madinah"],
+          include:["Tiket pesawat PP kelas ekonomi","Visa umrah","Hotel bintang 4 di Makkah & Madinah","Makan 3x sehari","Transportasi bus AC full AC","City tour Makkah & Madinah","Manasik umrah & perlengkapan","Muthawif & tour leader"],
+          exclude:["Paspor & suntik meningitis","Kelebihan bagasi","Pengeluaran pribadi","Tips muthawif & sopir"],
+          jadwal:[{tgl:"18 Sep 2026",status:"tersedia"},{tgl:"09 Okt 2026",status:"tersedia"},{tgl:"28 Nov 2026",status:"tersedia"}] },
+
+      3:{ title:"Umrah Plus Dubai", jenis:"plus", durasi:14, harga:37500000, rating:4.6,
+          img:"https://cdn0-production-images-kly.akamaized.net/wa0gd-BeZh3PLWLpIcTwkJOlm6o=/1360x766/smart/filters:quality(75):strip_icc():format(webp)/kly-media-production/medias/5060884/original/016197500_1734781275-Nikita_Willy_MOTF.jpg",
+          desc:"Kombinasi ibadah umrah dengan wisata modern kota Dubai selama 2 hari — Burj Khalifa, Dubai Mall, hingga desert safari. Cocok bagi keluarga yang ingin pengalaman lengkap dalam satu perjalanan.",
+          hotel:"Hotel bintang 5 di Makkah & Madinah, dilanjutkan menginap di hotel bintang 5 kawasan Downtown Dubai selama city tour.",
+          highlights:["City tour Dubai 2 hari penuh","Hotel bintang 5 sepanjang perjalanan","Kunjungan Burj Khalifa & Dubai Mall","Desert safari (opsional)"],
+          include:["Tiket pesawat PP kelas ekonomi","Visa umrah & visa transit Dubai","Hotel bintang 5 (Makkah, Madinah, Dubai)","Makan 3x sehari","City tour Dubai + tiket masuk","Transportasi bus AC","Manasik umrah & perlengkapan","Muthawif & tour leader"],
+          exclude:["Paspor & suntik meningitis","Kelebihan bagasi","Desert safari (jika dipilih)","Pengeluaran pribadi","Tips muthawif & sopir"],
+          jadwal:[{tgl:"25 Sep 2026",status:"terbatas"},{tgl:"16 Okt 2026",status:"tersedia"},{tgl:"12 Des 2026",status:"tersedia"}] },
+
+      4:{ title:"Umrah Plus Turki", jenis:"plus", durasi:14, harga:39900000, rating:4.8,
+          img:"https://armitafibri.com/wp-content/uploads/2023/01/wisata-musim-semi-di-Turki.jpg",
+          desc:"Napak tilas jejak peradaban Islam di Istanbul — Hagia Sophia, Masjid Biru, hingga Topkapi Palace — sebelum atau sesudah menunaikan ibadah umrah di tanah suci.",
+          hotel:"Hotel bintang 5 di Makkah & Madinah, serta hotel bintang 5 kawasan Sultanahmet, Istanbul selama tur sejarah.",
+          highlights:["Napak tilas sejarah Islam di Istanbul","Kunjungan Hagia Sophia & Masjid Biru","Hotel bintang 5 sepanjang perjalanan","Pemandu lokal berbahasa Indonesia"],
+          include:["Tiket pesawat PP kelas ekonomi","Visa umrah & visa Turki","Hotel bintang 5 (Makkah, Madinah, Istanbul)","Makan 3x sehari","Tur sejarah Istanbul + tiket masuk","Transportasi bus AC","Manasik umrah & perlengkapan","Muthawif & tour leader"],
+          exclude:["Paspor & suntik meningitis","Kelebihan bagasi","Pengeluaran pribadi","Tips muthawif & sopir"],
+          jadwal:[{tgl:"02 Okt 2026",status:"tersedia"},{tgl:"23 Okt 2026",status:"terbatas"},{tgl:"18 Des 2026",status:"tersedia"}] },
+
+      5:{ title:"Umrah Reguler Eksekutif", jenis:"reguler", durasi:9, harga:27800000, rating:4.8,
+          img:"https://selaraswisata.com/images/umrah-reguler/umrah-reguler.jpeg",
+          desc:"Paket 9 hari dengan kelas penerbangan ekonomi plus dan hotel bintang 4 berkamar quad dekat kedua masjid — pilihan tepat untuk perjalanan singkat namun tetap nyaman.",
+          hotel:"Hotel bintang 4 dekat Masjidil Haram & Masjid Nabawi, kamar quad dengan fasilitas lengkap.",
+          highlights:["Kelas Ekonomi Plus (bagasi & kursi lebih lega)","Hotel bintang 4 dekat kedua masjid","Rombongan terbatas, lebih personal","Manasik intensif sebelum berangkat"],
+          include:["Tiket pesawat PP kelas ekonomi plus","Visa umrah","Hotel bintang 4 di Makkah & Madinah","Makan 3x sehari","Transportasi bus AC","Manasik umrah & perlengkapan","Muthawif & tour leader"],
+          exclude:["Paspor & suntik meningitis","Kelebihan bagasi","Pengeluaran pribadi","Tips muthawif & sopir"],
+          jadwal:[{tgl:"14 Sep 2026",status:"tersedia"},{tgl:"05 Okt 2026",status:"tersedia"},{tgl:"24 Nov 2026",status:"tersedia"}] },
+
+      6:{ title:"Umrah Plus Al-Aqsa", jenis:"plus", durasi:12, harga:34200000, rating:4.7,
+          img:"https://media-cdn.tripadvisor.com/media/attractions-splice-spp-720x480/0b/32/72/43.jpg",
+          desc:"Melengkapi ibadah umrah dengan ziarah ke Masjid Al-Aqsa di Yerusalem — pengalaman spiritual yang jarang tersedia dalam satu paket perjalanan.",
+          hotel:"Hotel bintang 4–5 di Makkah, Madinah, dan kawasan kota tua saat ziarah Al-Aqsa.",
+          highlights:["Ziarah Masjid Al-Aqsa","Pemandu religi berpengalaman","Hotel bintang 4–5 sepanjang perjalanan","Rombongan didampingi tour leader senior"],
+          include:["Tiket pesawat PP kelas ekonomi","Visa umrah & dokumen ziarah","Hotel bintang 4–5 (Makkah, Madinah, Al-Aqsa)","Makan 3x sehari","Transportasi darat & tiket masuk ziarah","Manasik umrah & perlengkapan","Muthawif & tour leader"],
+          exclude:["Paspor & suntik meningitis","Kelebihan bagasi","Pengeluaran pribadi","Tips muthawif & sopir"],
+          jadwal:[{tgl:"20 Sep 2026",status:"terbatas"},{tgl:"11 Okt 2026",status:"tersedia"},{tgl:"29 Nov 2026",status:"tersedia"}] },
+
+      7:{ title:"Umrah Reguler Keluarga", jenis:"reguler", durasi:12, harga:24900000, rating:4.6,
+          img:"https://i.ytimg.com/vi/BB_lbde0Z5k/maxresdefault.jpg",
+          desc:"Dirancang khusus untuk keberangkatan sekeluarga dengan kamar quad dan diskon menarik untuk rombongan minimal 4 orang.",
+          hotel:"Hotel dengan kamar quad yang nyaman untuk keluarga, dekat dengan Masjidil Haram & Masjid Nabawi.",
+          highlights:["Diskon rombongan min. 4 orang","Kamar quad ramah keluarga","Pendampingan ekstra untuk anak & lansia","Jadwal ibadah fleksibel untuk keluarga"],
+          include:["Tiket pesawat PP kelas ekonomi","Visa umrah","Hotel selama di Makkah & Madinah","Makan 3x sehari","Transportasi bus AC","Manasik umrah & perlengkapan","Muthawif & tour leader"],
+          exclude:["Paspor & suntik meningitis","Kelebihan bagasi","Pengeluaran pribadi","Tips muthawif & sopir"],
+          jadwal:[{tgl:"27 Sep 2026",status:"tersedia"},{tgl:"18 Okt 2026",status:"tersedia"},{tgl:"06 Des 2026",status:"tersedia"}] },
+
+      8:{ title:"Umrah Plus Mesir", jenis:"plus", durasi:14, harga:41200000, rating:4.8,
+          img:"https://panoramaumroh.com/wp-content/uploads/2025/08/jamaah_umroh_mesir_hyperrealistic.png",
+          desc:"Jelajahi jejak peradaban Islam di Kairo — Universitas Al-Azhar hingga Piramida Giza — dilengkapi ibadah umrah penuh berkah di Makkah dan Madinah.",
+          hotel:"Hotel bintang 5 di Makkah & Madinah, serta hotel bintang 5 di Kairo dekat kawasan bersejarah.",
+          highlights:["Kunjungan Al-Azhar & Piramida Giza","Hotel bintang 5 sepanjang perjalanan","Pemandu sejarah Islam berpengalaman","Rombongan eksklusif"],
+          include:["Tiket pesawat PP kelas ekonomi","Visa umrah & visa Mesir","Hotel bintang 5 (Makkah, Madinah, Kairo)","Makan 3x sehari","Tur Kairo + tiket masuk situs bersejarah","Transportasi bus AC","Manasik umrah & perlengkapan","Muthawif & tour leader"],
+          exclude:["Paspor & suntik meningitis","Kelebihan bagasi","Pengeluaran pribadi","Tips muthawif & sopir"],
+          jadwal:[{tgl:"04 Okt 2026",status:"terbatas"},{tgl:"25 Okt 2026",status:"tersedia"},{tgl:"20 Des 2026",status:"tersedia"}] },
+
+      9:{ title:"Umrah Reguler Ekonomis", jenis:"reguler", durasi:9, harga:22800000, rating:4.5,
+          img:"https://i.pinimg.com/736x/c5/16/e7/c516e7052a44177b4be6c1ad9bc2c1d7.jpg",
+          desc:"Paket paling terjangkau dengan durasi 9 hari. Cocok untuk jamaah dengan bujet terbatas namun tetap ingin ibadah umrah yang layak dan terbimbing.",
+          hotel:"Hotel bintang 3 berjarak <b>±500m</b> dari kedua masjid, kamar quad/triple dengan fasilitas standar.",
+          highlights:["Harga paling terjangkau","Tetap dekat dengan kedua masjid","Bimbingan manasik lengkap","Cocok untuk jamaah individu maupun rombongan kecil"],
+          include:["Tiket pesawat PP kelas ekonomi (transit 1x)","Visa umrah","Hotel bintang 3 di Makkah & Madinah","Makan 3x sehari","Transportasi bus AC","Manasik umrah & perlengkapan","Muthawif & tour leader"],
+          exclude:["Paspor & suntik meningitis","Kelebihan bagasi","Pengeluaran pribadi","Tips muthawif & sopir"],
+          jadwal:[{tgl:"09 Sep 2026",status:"tersedia"},{tgl:"30 Okt 2026",status:"tersedia"},{tgl:"14 Nov 2026",status:"tersedia"}] },
+
+      10:{ title:"Umrah Plus Yordania", jenis:"plus", durasi:12, harga:33500000, rating:4.7,
+          img:"https://tse1.mm.bing.net/th/id/OIP.XJbsy0i7FOmB7yZ5w6fwuwHaEc?r=0&rs=1&pid=ImgDetMain&o=7&rm=3",
+          desc:"Jelajahi kota kuno Petra yang menakjubkan sebagai pelengkap perjalanan ibadah umrah Anda — perpaduan spiritual dan wisata sejarah dunia.",
+          hotel:"Hotel bintang 4 di Makkah, Madinah, dan Amman selama kunjungan Petra.",
+          highlights:["Kunjungan situs warisan dunia Petra","Hotel bintang 4 sepanjang perjalanan","Pemandu lokal berbahasa Indonesia","Rombongan terbimbing penuh"],
+          include:["Tiket pesawat PP kelas ekonomi","Visa umrah & visa Yordania","Hotel bintang 4 (Makkah, Madinah, Amman)","Makan 3x sehari","Tur Petra + tiket masuk","Transportasi bus AC","Manasik umrah & perlengkapan","Muthawif & tour leader"],
+          exclude:["Paspor & suntik meningitis","Kelebihan bagasi","Pengeluaran pribadi","Tips muthawif & sopir"],
+          jadwal:[{tgl:"15 Sep 2026",status:"tersedia"},{tgl:"06 Nov 2026",status:"terbatas"},{tgl:"08 Des 2026",status:"tersedia"}] },
+
+      11:{ title:"Umrah Reguler Ramah Lansia", jenis:"reguler", durasi:14, harga:32800000, rating:4.9,
+          img:"https://bb71d2eac085c69b0.nos.wjv-1.neo.id/1691768872-931626/17149780848788-siBp01Smze2v2UhFVCKJFpwgn5rVpsZoquRFEEI3.jpg",
+          desc:"Dirancang dengan tempo perjalanan lebih santai untuk jamaah lansia, lengkap dengan kursi roda, pendamping khusus, dan hotel dengan akses ramah lansia.",
+          hotel:"Hotel bintang 5 dengan lift dan akses ramah lansia, dekat dengan kedua masjid.",
+          highlights:["Tempo perjalanan lebih santai (14 hari)","Kursi roda & pendamping khusus tersedia","Hotel dengan akses ramah lansia (lift, tanpa tangga)","Tim medis pendamping selama perjalanan"],
+          include:["Tiket pesawat PP kelas ekonomi","Visa umrah","Hotel bintang 5 di Makkah & Madinah","Makan 3x sehari (menu sesuai kebutuhan lansia)","Kursi roda & pendamping khusus","Transportasi bus AC","Manasik umrah & perlengkapan","Muthawif & tour leader"],
+          exclude:["Paspor & suntik meningitis","Kelebihan bagasi","Pengeluaran pribadi","Tips muthawif & sopir"],
+          jadwal:[{tgl:"22 Sep 2026",status:"tersedia"},{tgl:"13 Okt 2026",status:"tersedia"},{tgl:"01 Des 2026",status:"tersedia"}] },
+
+      12:{ title:"Umrah Plus Thaif", jenis:"plus", durasi:9, harga:31500000, rating:4.6,
+          img:"https://thumbs.dreamstime.com/z/pilgrims-group-jabal-thur-makkah-saudi-arabia-nov-muslim-malaysia-indonesia-visiting-historical-place-prophet-96880193.jpg",
+          desc:"Paket singkat namun berkesan, dilengkapi ziarah ke kota sejuk Thaif — tempat bersejarah dalam perjalanan dakwah Rasulullah ﷺ.",
+          hotel:"Hotel bintang 4 di Makkah & Madinah, dengan perjalanan sehari ke Thaif.",
+          highlights:["Ziarah kota sejuk Thaif","Perjalanan singkat namun berkesan","Hotel bintang 4 sepanjang perjalanan","Pemandu religi berpengalaman"],
+          include:["Tiket pesawat PP kelas ekonomi","Visa umrah","Hotel bintang 4 di Makkah & Madinah","Makan 3x sehari","Tur Thaif + transportasi","Manasik umrah & perlengkapan","Muthawif & tour leader"],
+          exclude:["Paspor & suntik meningitis","Kelebihan bagasi","Pengeluaran pribadi","Tips muthawif & sopir"],
+          jadwal:[{tgl:"11 Sep 2026",status:"terbatas"},{tgl:"02 Okt 2026",status:"tersedia"},{tgl:"27 Nov 2026",status:"tersedia"}] }
+    };
+
+    // ====== ITINERARY GENERIK (menyesuaikan durasi & jenis paket) ======
+    function buildItinerary(p){
+      const items = [];
+      items.push({title:"Keberangkatan dari Tanah Air", desc:"Jamaah berkumpul di titik keberangkatan, check-in penerbangan, dan terbang menuju Arab Saudi."});
+      items.push({title:"Tiba di Madinah & Ziarah Masjid Nabawi", desc:"Check-in hotel, istirahat, dan mulai memperbanyak ibadah di Masjid Nabawi serta ziarah Raudhah."});
+      items.push({title:"Ziarah Kota Madinah", desc:"Mengunjungi tempat-tempat bersejarah seperti Masjid Quba, Jabal Uhud, dan kebun kurma."});
+      items.push({title:"Perjalanan menuju Makkah", desc:"Mengambil miqat, berihram, lalu melaksanakan umrah pertama (tawaf, sa'i, tahallul)."});
+      items.push({title:"Ibadah di Masjidil Haram", desc:"Memperbanyak shalat berjamaah, tawaf sunnah, dan dzikir di Masjidil Haram."});
+      if(p.jenis === 'plus'){
+        const destinasi = p.title.split(' ').pop();
+        items.push({title:"City Tour / Ziarah "+destinasi, desc:"Kunjungan wisata & religi ke destinasi tambahan sesuai jenis paket plus ini."});
+      } else {
+        items.push({title:"Ziarah Kota Makkah", desc:"Mengunjungi Jabal Rahmah, Jabal Tsur, Muzdalifah, dan tempat bersejarah lainnya."});
+      }
+      items.push({title:"Waktu Ibadah Bebas", desc:"Waktu untuk memperbanyak ibadah pribadi, umrah sunnah tambahan, atau belanja oleh-oleh."});
+      items.push({title:"Persiapan Kepulangan", desc:"Tawaf wada' (perpisahan), packing, dan persiapan menuju bandara."});
+      items.push({title:"Kembali ke Tanah Air", desc:"Penerbangan pulang dan tiba kembali di titik keberangkatan awal."});
+      return items;
+    }
+
+    // ====== AMBIL ID DARI URL ======
+    const params = new URLSearchParams(window.location.search);
+    let id = parseInt(params.get('id'));
+    if(!paketData[id]) id = 1;
+    const p = paketData[id];
+
+    // ====== ISI HALAMAN ======
+    document.title = p.title + " — Rihlah Umrah";
+    document.getElementById('pageTitle').textContent = p.title + " — Rihlah Umrah";
+    document.getElementById('crumbTitle').textContent = p.title;
+    document.getElementById('bannerTitle').textContent = p.title;
+    document.getElementById('titleDetail').textContent = p.title;
+    document.getElementById('descDetail').textContent = p.desc;
+
+    document.getElementById('heroImg').src = p.img;
+    document.getElementById('heroImg').alt = p.title;
+    const badgeEl = document.getElementById('heroBadge');
+    badgeEl.textContent = p.jenis === 'plus' ? 'Umrah Plus' : 'Reguler';
+    if(p.jenis === 'plus') badgeEl.classList.add('plus');
+    document.getElementById('heroRating').textContent = p.rating.toFixed(1);
+
+    document.getElementById('priceDetail').textContent = 'Rp ' + p.harga.toLocaleString('id-ID');
+    document.getElementById('metaDurasi').textContent = p.durasi + ' Hari';
+    document.getElementById('metaJenis').textContent = p.jenis === 'plus' ? 'Umrah Plus' : 'Reguler';
+    document.getElementById('metaRating').textContent = p.rating.toFixed(1) + ' / 5.0';
+
+    // Highlights
+    const hlEl = document.getElementById('highlightList');
+    p.highlights.forEach(h=>{
+      const li = document.createElement('li');
+      li.innerHTML = `<i class="bi bi-check2-circle"></i><span>${h}</span>`;
+      hlEl.appendChild(li);
+    });
+
+    // Itinerary (accordion)
+    const itnEl = document.getElementById('itineraryList');
+    buildItinerary(p).forEach((step, idx)=>{
+      const item = document.createElement('div');
+      item.className = 'itinerary-item' + (idx === 0 ? ' open' : '');
+      item.innerHTML = `
+        <div class="itinerary-head">
+          <div class="itinerary-day">${idx+1}</div>
+          <div class="itinerary-title">${step.title}</div>
+          <i class="bi bi-chevron-down itinerary-toggle"></i>
+        </div>
+        <div class="itinerary-body">${step.desc}</div>`;
+      item.querySelector('.itinerary-head').addEventListener('click', ()=> item.classList.toggle('open'));
+      itnEl.appendChild(item);
+    });
+
+    // Include / Exclude
+    const incEl = document.getElementById('includeList');
+    p.include.forEach(t=>{
+      const li = document.createElement('li');
+      li.innerHTML = `<i class="bi bi-check-circle-fill"></i><span>${t}</span>`;
+      incEl.appendChild(li);
+    });
+    const excEl = document.getElementById('excludeList');
+    p.exclude.forEach(t=>{
+      const li = document.createElement('li');
+      li.innerHTML = `<i class="bi bi-x-circle-fill"></i><span>${t}</span>`;
+      excEl.appendChild(li);
+    });
+
+    // Hotel info
+    document.getElementById('hotelInfo').innerHTML = `<i class="bi bi-building me-2" style="color:var(--emerald-800)"></i>${p.hotel}`;
+
+    // Jadwal keberangkatan
+    const jdEl = document.getElementById('jadwalList');
+    p.jadwal.forEach(j=>{
+      const li = document.createElement('li');
+      li.innerHTML = `<span>${j.tgl}</span><span class="kuota-tag ${j.status}">${j.status === 'tersedia' ? 'Kuota Tersedia' : 'Kuota Terbatas'}</span>`;
+      jdEl.appendChild(li);
+    });
+
+    // Paket lainnya (related): ambil 3 paket lain selain yang sedang dibuka
+    const relEl = document.getElementById('relatedGrid');
+    const otherIds = Object.keys(paketData).map(Number).filter(k=> k !== id);
+    // prioritaskan jenis yang sama dulu
+    otherIds.sort((a,b)=> (paketData[b].jenis === p.jenis) - (paketData[a].jenis === p.jenis));
+    otherIds.slice(0,3).forEach(oid=>{
+      const o = paketData[oid];
+      const col = document.createElement('div');
+      col.className = 'col-lg-4 col-md-6';
+      col.innerHTML = `
+        <a href="detail-paket.html?id=${oid}" style="color:inherit;">
+          <div class="related-card">
+            <img src="${o.img}" alt="${o.title}">
+            <div class="body">
+              <div style="font-weight:700; font-size:.95rem; margin-bottom:.3rem;">${o.title}</div>
+              <div class="price">Rp ${o.harga.toLocaleString('id-ID')}</div>
+              <div style="font-size:.8rem; color:var(--ink-600); margin-top:.3rem;"><i class="bi bi-clock me-1"></i>${o.durasi} Hari · ${o.jenis === 'plus' ? 'Umrah Plus' : 'Reguler'}</div>
+            </div>
+          </div>
+        </a>`;
+      relEl.appendChild(col);
+    });
+
+  })();
   </script>
 </body>
 </html>
